@@ -1,0 +1,64 @@
+---
+import Default from '@astrojs/starlight/components/Header.astro';
+---
+
+<div class="custom-header-wrapper">
+  <Default {...Astro.props} />
+</div>
+
+<script>
+  // Inserta el menú de enlaces justo a la derecha del buscador de Starlight
+  function injectTopLinks() {
+    const searchWrapper = document.querySelector('site-search');
+    if (!searchWrapper || document.querySelector('.top-nav-links')) return;
+
+    const nav = document.createElement('nav');
+    nav.className = 'top-nav-links';
+    nav.setAttribute('aria-label', 'Enlaces externos');
+
+    nav.innerHTML = `
+      <a href="https://aulasciclos2627.castillalamancha.es/my/courses.php" target="_blank" rel="noopener noreferrer">
+        Aula Virtual CLM ↗
+      </a>
+    `;
+
+    // Coloca el enlace justo después del buscador
+    searchWrapper.insertAdjacentElement('afterend', nav);
+  }
+
+  injectTopLinks();
+  document.addEventListener('astro:after-swap', injectTopLinks);
+</script>
+
+<style is:global>
+  .top-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-left: 0.75rem;
+  }
+
+  .top-nav-links a {
+    color: var(--sl-color-text);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 4px;
+    white-space: nowrap;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .top-nav-links a:hover {
+    border-color: var(--paper-border-strong, var(--sl-color-text));
+    background-color: var(--sl-color-bg-inline-code);
+  }
+
+  /* En pantallas muy pequeñas ocultamos el texto largo para no tapar el título */
+  @media (max-width: 50rem) {
+    .top-nav-links {
+      display: none;
+    }
+  }
+</style>

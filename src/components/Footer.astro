@@ -1,0 +1,107 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+
+{/* Mantiene la navegación "Anterior / Siguiente" de Starlight encima del pie */}
+<Default {...Astro.props} />
+
+<footer class="academic-footer">
+  <div class="footer-section">
+    <p class="footer-title">0373. Lenguajes de marcas y sistemas de gestión de información</p>
+    <p class="footer-line"><strong>Curso:</strong> 26/27</p>
+    <p class="footer-line"><strong>Ciclos formativos:</strong> ASIR, DAM y DAW</p>
+    <p class="footer-line"><strong>Profesor:</strong> Juan Encinas</p>
+  </div>
+
+  <div class="footer-section">
+    <p class="footer-heading">Contacto</p>
+    <ul class="footer-list">
+      <li>
+        <strong>Mail:</strong>
+        <a href="mailto:juan.informatica@cifpvirgendegracia.com">
+          juan.informatica@cifpvirgendegracia.com
+        </a>
+      </li>
+      <li>
+        <strong>LinkedIn:</strong>
+        <a href="https://www.linkedin.com/in/juan-antonio-encinas/" target="_blank" rel="noopener noreferrer">
+          https://www.linkedin.com/in/juan-antonio-encinas/ ↗
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="footer-section">
+    <p class="footer-heading">GitHub</p>
+    <ul class="footer-list">
+      <li>
+        <strong>Repositorios:</strong>
+        <a href="https://github.com/juan-fpinf/" target="_blank" rel="noopener noreferrer">
+          https://github.com/juan-fpinf/ ↗
+        </a>
+      </li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .academic-footer {
+    margin-top: 3.5rem;
+    padding: 2rem 0 1.5rem;
+    border-top: 2px solid var(--paper-border-strong, var(--sl-color-text));
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: var(--sl-color-text);
+  }
+
+  .footer-section {
+    margin-bottom: 1.4rem;
+  }
+
+  .footer-section:last-child {
+    margin-bottom: 0;
+  }
+
+  .footer-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem 0;
+    color: var(--sl-color-white);
+  }
+
+  .footer-heading {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sl-color-gray-3);
+    margin: 0 0 0.35rem 0;
+    font-weight: 700;
+  }
+
+  .footer-line {
+    margin: 0.25rem 0;
+    color: var(--sl-color-gray-1);
+  }
+
+  .footer-list {
+    list-style: disc;
+    padding-left: 1.35rem;
+    margin: 0;
+  }
+
+  .footer-list li {
+    margin: 0.3rem 0;
+  }
+
+  .footer-list a {
+    color: var(--sl-color-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin-left: 0.25rem;
+    word-break: break-all;
+  }
+
+  .footer-list a:hover {
+    color: var(--sl-color-white);
+  }
+</style>
