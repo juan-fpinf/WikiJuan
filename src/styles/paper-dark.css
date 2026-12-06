@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root,
+:root[data-theme='dark'],
+:root[data-theme='light'] {
+  /* Fondo negro puro y contraste alto */
+  --sl-color-bg: #000000;
+  --sl-color-bg-nav: #050505;
+  --sl-color-bg-sidebar: #050505;
+  --sl-color-bg-inline-code: #141414;
+  --sl-color-hairline: #262626;
+  --sl-color-hairline-light: #1f1f1f;
+
+  /* Texto blanco estilo paper invertido */
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #f5f5f5;
+  --sl-color-gray-2: #e0e0e0;
+  --sl-color-gray-3: #a3a3a3;
+  --sl-color-text: #f5f5f5;
+  --sl-color-text-accent: #ffffff;
+
+  /* Tipografía académica serif tipo LaTeX */
+  --sl-font: 'STIX Two Text', 'Times New Roman', Georgia, serif;
+  --sl-font-mono: 'JetBrains Mono', monospace;
+}
+
+/* Ocultar selector de tema para mantener siempre fondo negro */
+.sl-theme-select {
+  display: none;
+}
+
+/* Maquetación de lectura estilo documento científico */
+.sl-markdown-content {
+  font-size: 1.12rem;
+  line-height: 1.75;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  border-bottom: 1px solid #262626;
+  padding-bottom: 0.3rem;
+}
+
+/* Tablas estilo "booktabs" de LaTeX */
+.sl-markdown-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.5rem 0;
+}
+.sl-markdown-content th {
+  border-top: 2px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  background: transparent;
+  color: #ffffff;
+}
+.sl-markdown-content td {
+  border: none;
+  border-bottom: 1px solid #222222;
+}
+.sl-markdown-content tr:last-child td {
+  border-bottom: 2px solid #ffffff;
+}
