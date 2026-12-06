@@ -16,8 +16,20 @@ jobs:
     steps:
       - name: Checkout del código
         uses: actions/checkout@v4
-      - name: Compilar Astro
-        uses: withastro/action@v3
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+      - name: Instalar dependencias y compilar
+        run: |
+          npm install
+          npm run build
+      - name: Subir artefacto de Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
