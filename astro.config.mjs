@@ -4,6 +4,10 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
 export default defineConfig({
+  // Sustituye TU_USUARIO por tu usuario de GitHub
+  site: 'https://juan-fpinf.github.io',
+  // Debe coincidir exactamente con el nombre de tu repositorio
+  base: '/aula-virtual',
   markdown: {
     remarkPlugins: [remarkMath],
     rehypePlugins: [rehypeKatex],
