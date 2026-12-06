@@ -30,13 +30,3 @@ Un DTD define formalmente la gramática libre de contexto $G = (V, \Sigma, R, S)
 | `*` | Cero o más veces | $[0, \infty)$ |
 | `?` | Cero o una vez | $[0, 1]$ |
 | `+` | Una o más veces | $[1, \infty)$ |
-
-
-
-## 3. Factores de repetición
-
-| Carácter | Descripción | Cardinalidad formal |
-| :--- | :--- | :--- |
-| `*` | Cero o más veces | $[0, \infty)$ |
-| `?` | Cero o una vez | $[0, 1]$ |
-| `+` | Una o más veces | $[1, \infty)$ |

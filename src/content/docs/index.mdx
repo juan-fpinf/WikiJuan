@@ -1,11 +1,33 @@
 ---
 title: Aula Virtual
-description: Apuntes técnicos, tutoriales y documentación formal.
+description: Documentación técnica, lenguajes de marcado y estándares web.
 template: splash
 hero:
-  tagline: Documentación técnica, lenguajes de marcado y fundamentos formales.
+  tagline: Apuntes técnicos, sintaxis formal y tutoriales paso a paso.
   actions:
-    - text: Empezar con Tutorial DTD
-      link: /aula-virtual/xml/tutorial-dtd/
+    - text: Empezar por XML
+      link: /aula-virtual/xml/introduccion/
       icon: right-arrow
 ---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Áreas temáticas
+
+<CardGrid>
+  <LinkCard
+    title="HTML"
+    description="Estructura semántica, etiquetas fundamentales y estándares de documentos web."
+    href="/aula-virtual/html/introduccion/"
+  />
+  <LinkCard
+    title="CSS"
+    description="Hojas de estilo en cascada, selectores, modelos de caja y maquetación."
+    href="/aula-virtual/css/introduccion/"
+  />
+  <LinkCard
+    title="XML"
+    description="Lenguaje de marcado extensible, gramáticas DTD, consultas XPath y esquemas XSD."
+    href="/aula-virtual/xml/introduccion/"
+  />
+</CardGrid>

@@ -4,9 +4,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
 export default defineConfig({
-  // Sustituye TU_USUARIO por tu usuario de GitHub
   site: 'https://juan-fpinf.github.io',
-  // Debe coincidir exactamente con el nombre de tu repositorio
   base: '/aula-virtual',
   markdown: {
     remarkPlugins: [remarkMath],
@@ -22,9 +20,24 @@ export default defineConfig({
       ],
       sidebar: [
         {
-          label: 'XML y otros formatos',
+          label: 'HTML',
           items: [
-            { label: 'Tutorial DTD', link: '/xml/tutorial-dtd/' },
+            { label: 'Introducción a HTML', link: '/1.html/1.1.introduccion_HTML/' },
+          ],
+        },
+        {
+          label: 'CSS',
+          items: [
+            { label: 'Introducción a CSS', link: '/2.css/2.1.introduccion_CSS/' },
+          ],
+        },
+        {
+          label: 'XML',
+          items: [
+            { label: '1. XML', link: '/3.xml/3.1.introduccion_XML/' },
+            { label: '2. DTD', link: '/3.xml/tutorial-dtd/' },
+            { label: '3. XPath', link: '/3.xml/xpath/' },
+            { label: '4. XSD', link: '/3.xml/xsd/' },
           ],
         },
       ],
