@@ -1,18 +1,19 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
 export default defineConfig({
   site: 'https://juan-fpinf.github.io',
-  base: '/aula-virtual',
-  markdown: {
+  base: '/temario-virtual-LLMM',
+  markdown: unified({
     remarkPlugins: [remarkMath],
     rehypePlugins: [rehypeKatex],
-  },
+  }),
   integrations: [
     starlight({
-      title: 'Aula Virtual',
+      title: 'Temario Virtual LLMM',
       defaultLocale: 'es',
       customCss: [
         'katex/dist/katex.min.css',
@@ -20,25 +21,16 @@ export default defineConfig({
       ],
       sidebar: [
         {
-          label: 'HTML',
-          items: [
-            { label: 'Introducción a HTML', link: '/1.html/1.1.introduccion_HTML/' },
-          ],
+          label: '1. HTML',
+          items: [{ autogenerate: { directory: '1-html' } }],
         },
         {
-          label: 'CSS',
-          items: [
-            { label: 'Introducción a CSS', link: '/2.css/2.1.introduccion_CSS/' },
-          ],
+          label: '2. CSS',
+          items: [{ autogenerate: { directory: '2-css' } }],
         },
         {
-          label: 'XML',
-          items: [
-            { label: '1. XML', link: '/3.xml/3.1.introduccion_XML/' },
-            { label: '2. DTD', link: '/3.xml/tutorial-dtd/' },
-            { label: '3. XPath', link: '/3.xml/xpath/' },
-            { label: '4. XSD', link: '/3.xml/xsd/' },
-          ],
+          label: '3. XML',
+          items: [{ autogenerate: { directory: '3-xml' } }],
         },
       ],
     }),
