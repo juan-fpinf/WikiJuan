@@ -1,10 +1,12 @@
 ---
-title: 3.1. Introducción a XML (eXtensible Markup Language)
+title: 1. Introducción a XML (eXtensible Markup Language)
 description: Conceptos fundamentales y sintaxis utilizada para crear documentos XML bien formados.
 sidebar:
-  label: 3.1. Introducción a XML
+  label: 1. Introducción a XML
   order: 1
 ---
+
+![Infografía explicativa de los conceptos básicos de XML](../../../assets/xml/xml1.jpg)
 
 En este curso de XML se explican los conceptos fundamentales y la sintaxis utilizada para crear documentos XML bien formados.
 

@@ -20,20 +20,36 @@ export default defineConfig({
         Header: "./src/components/Header.astro",
         Footer: "./src/components/Footer.astro",
       },
-      
+
       customCss: ["katex/dist/katex.min.css", "./src/styles/paper-dark.css"],
       sidebar: [
+
+        /*
+
         {
-          label: "1. HTML",
+          label: "Introducción a los Lenguajes de Marcas",
+          items: [{ autogenerate: { directory: "0-llmm" } }],
+        },
+         {
+          label: "HTML",
           items: [{ autogenerate: { directory: "1-html" } }],
         },
+
+        */
         {
-          label: "2. CSS",
-          items: [{ autogenerate: { directory: "2-css" } }],
+          label: "XML",
+          items: [{ autogenerate: { directory: "2-xml" } }],
         },
+
+        
         {
-          label: "3. XML",
-          items: [{ autogenerate: { directory: "3-xml" } }],
+          label: "CSS",
+          items: [{ autogenerate: { directory: "3-css" } }],
+        },
+        
+                {
+          label: "DTD",
+          items: [{ autogenerate: { directory: "4-dtd" } }],
         },
       ],
     }),

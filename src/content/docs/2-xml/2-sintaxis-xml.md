@@ -1,14 +1,14 @@
 ---
-title: 3.2. Cómo se escribe un documento XML. Sintaxis
+title: 2. Cómo se escribe un documento XML. Sintaxis
 description: Jerarquía de elementos, declaración XML, atributos, comentarios y reglas sintácticas.
 sidebar:
-  label: 3.2. Sintaxis XML
+  label: 2. Sintaxis XML
   order: 2
 ---
 
 Un documento XML está formado por una jerarquía de elementos. Veamos punto por punto cómo se escribe un documento XML.
 
-## 3.2.1. Declaración XML
+## 2.1. Declaración XML
 
 La **declaración XML** (*XML declaration*) es una instrucción que se coloca al comienzo de un documento XML para indicar que el archivo sigue la sintaxis y reglas del lenguaje XML. La sintaxis básica de una declaración XML es la siguiente:
 
@@ -35,7 +35,7 @@ El atributo `standalone` es opcional y se utiliza para indicar si el documento X
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 ```
 
-## 3.2.2. Elementos
+## 2.2. Elementos
 
 Un documento XML está formado por una jerarquía de elementos a partir de un elemento raíz único. Los elementos constan de una etiqueta de inicio `<nombreetiqueta>`, un valor y una etiqueta de fin `</nombreetiqueta>`.
 
@@ -56,7 +56,7 @@ Los elementos se han definido utilizando etiquetas. Por ejemplo, `<element1>` y 
 
 Como ves, los elementos pueden tener atributos, que se definen dentro de la etiqueta de apertura (por ejemplo, `<element2 atributo="valor">`). Además, los elementos pueden contener texto entre las etiquetas de apertura y cierre, y también otros elementos, formando una estructura jerárquica.
 
-## 3.2.3. Nombres de los elementos y sintaxis
+## 2.3. Nombres de los elementos y sintaxis
 
 El nombre de un elemento o *tag* debe empezar por una letra o el guion bajo (`_`), seguido por letras, dígitos, el carácter punto (`.`), el carácter guion medio (`-`) o el carácter guion bajo (`_`). Además, el nombre no deberá comenzar por la cadena `XML`, ya sea en mayúsculas o en minúsculas.
 
@@ -77,7 +77,7 @@ Los nombres de los elementos son definidos por el desarrollador o desarrolladora
 </profesor>
 ```
 
-## 3.2.4. Espacios en blanco y saltos de línea
+## 2.4. Espacios en blanco y saltos de línea
 
 Detrás del nombre de una etiqueta se permite escribir un espacio en blanco (*blank space*) o un salto de línea (*line break*). Por ejemplo, sintácticamente es correcto escribir:
 
@@ -99,7 +99,7 @@ Sin embargo, no puede haber un salto de línea o un espacio en blanco antes o en
 </nombre>
 ```
 
-## 3.2.5. Elementos vacíos
+## 2.5. Elementos vacíos
 
 En un documento XML, un elemento puede no contener ningún valor, es lo que se llama **elemento vacío** (*empty element*):
 
@@ -113,7 +113,7 @@ El código anterior se puede escribir de la siguiente manera:
 <nombre/>
 ```
 
-## 3.2.6. Atributos de los elementos
+## 2.6. Atributos de los elementos
 
 En XML, los atributos son valores adicionales que se pueden asociar a elementos para proporcionar información adicional o metadatos sobre ellos. Los atributos se definen dentro de la etiqueta de apertura de un elemento y tienen un nombre y un valor.
 
@@ -149,7 +149,7 @@ Sin embargo, sí es **correcto** escribir:
 <persona nombre="Andrea" primerapellido="Lluch" segundoapellido="Cruz"/>
 ```
 
-## 3.2.7. Comentarios en XML
+## 2.7. Comentarios en XML
 
 Puedes insertar **comentarios** (*comments*) en tu documento XML para proporcionar explicaciones o notas adicionales. Los comentarios no se interpretan ni se muestran en la salida del documento XML, ya que son información destinada únicamente a los desarrolladores o lectores del código.
 
@@ -164,7 +164,7 @@ Ejemplo de cómo agregar comentarios en XML:
 <otra_etiqueta>Contenido de otra etiqueta</otra_etiqueta>
 ```
 
-## 3.2.8. Atributo xml:space
+## 2.8. Atributo xml:space
 
 El atributo `xml:space` es un atributo especial en XML que se utiliza para controlar cómo se manejan los espacios en blanco dentro de los valores de texto en un elemento XML. Este atributo se puede aplicar a cualquier elemento XML y tiene dos posibles valores:
 
@@ -177,7 +177,7 @@ El atributo `xml:space` es un atributo especial en XML que se utiliza para contr
 
 En este ejemplo, al utilizar `xml:space="preserve"`, se conservarán todos los espacios en blanco, incluidos los espacios múltiples entre las palabras. Si no se especificara el atributo `xml:space`, se aplicaría el comportamiento predeterminado y los espacios en blanco serían reducidos y normalizados.
 
-## 3.2.9. Tabulaciones
+## 2.9. Tabulaciones
 
 El uso de tabulaciones (tabuladores) está permitido para mejorar la legibilidad del documento, al igual que los espacios y saltos de línea. Pueden utilizarse para indentar las etiquetas y estructurar visualmente la jerarquía del documento XML, lo que ayuda a entender la relación entre los diferentes elementos:
 
