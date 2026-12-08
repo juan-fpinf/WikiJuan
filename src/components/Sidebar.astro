@@ -1,0 +1,91 @@
+---
+import DefaultSidebar from '@astrojs/starlight/components/Sidebar.astro';
+
+const { sidebar } = Astro.locals.starlightRoute;
+type SidebarEntry = (typeof sidebar)[number];
+
+const path = Astro.url.pathname.toLowerCase();
+
+const isPython = path.includes('/analisis-datos-python');
+const isMarcas = path.includes('/lenguajes-marcas');
+
+let moduleTitle = '';
+let moduleHome = '/temario-virtual-LLMM/';
+
+if (isPython) {
+  moduleTitle = '5101. Análisis de datos con Python (ADP)';
+  moduleHome = '/temario-virtual-LLMM/analisis-datos-python/';
+} else if (isMarcas) {
+  moduleTitle = '0373. Lenguajes de marcas y sistemas de gestión de información (LLMM)';
+  moduleHome = '/temario-virtual-LLMM/lenguajes-marcas/';
+}
+
+const filteredSidebar = sidebar.filter((entry) => {
+  if (isPython) return entry.label === 'Análisis de datos con Python';
+  if (isMarcas) return entry.label === 'Lenguajes de marcas';
+  return false;
+});
+
+const rawItems =
+  filteredSidebar.length > 0 && 'entries' in filteredSidebar[0]
+    ? filteredSidebar[0].entries
+    : filteredSidebar;
+
+// Recorre los grupos y los marca como recogidos (collapsed: true) por defecto
+function collapseGroups(items: SidebarEntry[]): SidebarEntry[] {
+  return items.map((item) => {
+    if (item.type === 'group') {
+      return {
+        ...item,
+        collapsed: true,
+        entries: collapseGroups(item.entries),
+      };
+    }
+    return item;
+  });
+}
+
+Astro.locals.starlightRoute.sidebar = collapseGroups(rawItems);
+---
+
+{moduleTitle && (
+  <div class="sidebar-module-banner">
+    <span class="module-kicker">Módulo activo</span>
+    <a href={moduleHome} class="module-name">{moduleTitle}</a>
+  </div>
+)}
+
+<DefaultSidebar />
+
+<style>
+  .sidebar-module-banner {
+    margin: 0.25rem 0 1rem 0;
+    padding: 0.75rem 0.9rem;
+    border-radius: 0.5rem;
+    background-color: var(--sl-color-accent-low);
+    border-left: 4px solid var(--sl-color-accent);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .module-kicker {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+    color: var(--sl-color-text-accent);
+  }
+
+  .module-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--sl-color-white);
+    text-decoration: none;
+    line-height: 1.3;
+  }
+
+  .module-name:hover {
+    text-decoration: underline;
+  }
+</style>

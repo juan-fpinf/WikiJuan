@@ -6,7 +6,7 @@ sidebar:
   order: 1
 ---
 
-![Infografía explicativa de los conceptos básicos de XML](../../../assets/xml/xml1.jpg)
+![Infografía explicativa de los conceptos básicos de XML](../../../../assets/xml/xml1.jpg)
 
 En este curso de XML se explican los conceptos fundamentales y la sintaxis utilizada para crear documentos XML bien formados.
 
