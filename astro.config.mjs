@@ -51,6 +51,11 @@ export default defineConfig({
           label: "DTD",
           items: [{ autogenerate: { directory: "4-dtd" } }],
         },
+
+                        {
+          label: "XPath",
+          items: [{ autogenerate: { directory: "5-xpath" } }],
+        },
       ],
     }),
   ],
