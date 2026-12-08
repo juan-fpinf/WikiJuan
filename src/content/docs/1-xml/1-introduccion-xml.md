@@ -64,4 +64,4 @@ XML se utiliza en una amplia gama de aplicaciones en la actualidad, desempeñand
 
 ---
 
-Descubre cómo escribir un documento XML desde cero en la siguiente sección: [2. DTD](/temario-virtual-LLMM/3-xml/3-2-dtd/).
+Descubre cómo escribir un documento XML desde cero en la siguiente sección: [2. Introducción a DTD](/temario-virtual-LLMM/6-dtd/2-dtd_introducci/).

@@ -25,7 +25,7 @@ En XML, un **documento bien formado** (*well-formed document*) es aquel que sigu
 
 Para verificar que un documento XML está bien formado en Visual Studio Code (VS Code), puedes seguir estos pasos:
 
-1. **Instalar una extensión de XML:** Primero, asegúrate de tener instalada una extensión que soporte XML. Una de las más populares es **XML Tools** de Josh Johnson. Puedes instalarla desde la sección de extensiones en VS Code buscando `XML Tools` (consulta cómo se instala en el apartado [3. Cómo se crea un documento XML](/aula-virtual/3-xml/3-3-crear-xml/)).
+1. **Instalar una extensión de XML:** Primero, asegúrate de tener instalada una extensión que soporte XML. Una de las más populares es **XML Tools** de Josh Johnson. Puedes instalarla desde la sección de extensiones en VS Code buscando `XML Tools` (consulta cómo se instala en el apartado [3. Cómo se crea un documento XML](/temario-virtual-LLMM/1-xml/3-crear-xml/)).
 2. **Abrir el documento XML:** Abre tu archivo XML en VS Code.
 3. **Utilizar la extensión:** Si tienes instalada **XML Tools** o una extensión similar, normalmente analizará automáticamente el documento XML. Si el archivo está mal formado, la extensión resaltará los errores.
 4. **Comprobación manual:** También puedes comprobar manualmente si el documento está bien formado a partir de las indicaciones vistas anteriormente.
@@ -117,4 +117,4 @@ El documento corregido queda de la siguiente manera:
 
 Ahora el documento XML está bien formado y listo para ser procesado correctamente.
 
-Veamos ahora los espacios de nombres en XML y cómo nos permiten organizar y distinguir elementos con el mismo nombre en diferentes contextos: [8. Espacios de nombres en XML](/aula-virtual/3-xml/3-8-espacios-nombres-xml/).
+Veamos ahora los espacios de nombres en XML y cómo nos permiten organizar y distinguir elementos con el mismo nombre en diferentes contextos: [6. Espacios de nombres en XML](/temario-virtual-LLMM/1-xml/6_espacios_de_nombres_en_xml/).

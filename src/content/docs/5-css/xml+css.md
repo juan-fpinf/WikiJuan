@@ -3,7 +3,7 @@ title: "Cómo asociar un archivo CSS a un documento XML"
 description: "Vinculación de hojas de estilo CSS mediante xml-stylesheet, importancia del estilo en XML y ejercicios prácticos."
 sidebar:
   label: "Asociar CSS a XML"
-  order: 1
+  order: 2
 ---
 
 Para asociar un archivo CSS (*Cascading Style Sheets*, Hojas de estilo en cascada) a un documento XML, se utiliza la declaración de procesamiento llamada `xml-stylesheet`. Esta declaración se coloca en la parte superior del documento XML, después de la declaración XML.
@@ -160,4 +160,4 @@ Crea un documento XML que represente una tabla de datos sobre componentes de har
 
 ---
 
-En la siguiente sección descubrirás cómo utilizar las secciones CDATA en XML para incluir contenido especial sin problemas de interpretación por el *parser*: [6. Secciones CDATA en XML](/aula-virtual/3-xml/3-6-secciones-cdata-xml/).
+En la siguiente sección descubrirás cómo utilizar las secciones CDATA en XML para incluir contenido especial sin problemas de interpretación por el *parser*: [5. Secciones CDATA en XML](/temario-virtual-LLMM/1-xml/5-cdata-xml/).

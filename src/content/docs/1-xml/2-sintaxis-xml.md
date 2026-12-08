@@ -194,4 +194,4 @@ El uso de tabulaciones (tabuladores) está permitido para mejorar la legibilidad
 
 ---
 
-Ahora que ya sabes cómo escribir un documento XML, consulta la siguiente sección para validar su estructura: [3. DTD](/temario-virtual-LLMM/3-xml/3-3-dtd/).
+Ahora que ya sabes cómo escribir un documento XML, consulta la sección de [Introducción a DTD](/temario-virtual-LLMM/6-dtd/2-dtd_introducci/) para conocer cómo definir y validar su estructura.

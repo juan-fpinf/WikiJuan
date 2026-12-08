@@ -39,4 +39,4 @@ En este ejemplo, la etiqueta `<contenido>` utiliza una sección CDATA para inclu
 
 ---
 
-En la sección siguiente veremos cómo los documentos XML bien formados y válidos son fundamentales para garantizar la integridad y consistencia de la información: [7. Documentos XML bien formados y válidos](/aula-virtual/3-xml/3-7-xml-bien-formados-validos/).
+En la sección siguiente veremos cómo los documentos XML bien formados y válidos son fundamentales para garantizar la integridad y consistencia de la información: [1. Documentos XML bien formados y válidos](/temario-virtual-LLMM/6-dtd/1-xml_bien_formados_validos/).

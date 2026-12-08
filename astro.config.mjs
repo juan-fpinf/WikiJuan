@@ -23,38 +23,42 @@ export default defineConfig({
 
       customCss: ["katex/dist/katex.min.css", "./src/styles/paper-dark.css"],
       sidebar: [
-
-        /*
-
         {
           label: "Introducción a los Lenguajes de Marcas",
           items: [{ autogenerate: { directory: "0-llmm" } }],
         },
-         {
-          label: "HTML",
-          items: [{ autogenerate: { directory: "1-html" } }],
-        },
 
-        */
         {
           label: "XML",
-          items: [{ autogenerate: { directory: "2-xml" } }],
+          items: [{ autogenerate: { directory: "1-xml" } }],
         },
 
-        
+        {
+          label: "HTML",
+          items: [{ autogenerate: { directory: "2-html" } }],
+        },
+        {
+          label: "XHTML",
+          items: [{ autogenerate: { directory: "3-xhtml" } }],
+        },
+        {
+          label: "SVG",
+          items: [{ autogenerate: { directory: "4-svg" } }],
+        },
+
         {
           label: "CSS",
-          items: [{ autogenerate: { directory: "3-css" } }],
-        },
-        
-                {
-          label: "DTD",
-          items: [{ autogenerate: { directory: "4-dtd" } }],
+          items: [{ autogenerate: { directory: "5-css" } }],
         },
 
-                        {
+        {
+          label: "DTD",
+          items: [{ autogenerate: { directory: "6-dtd" } }],
+        },
+
+        {
           label: "XPath",
-          items: [{ autogenerate: { directory: "5-xpath" } }],
+          items: [{ autogenerate: { directory: "7-xpath" } }],
         },
       ],
     }),

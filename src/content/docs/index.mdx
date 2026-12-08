@@ -5,47 +5,64 @@ template: splash
 hero:
   tagline: Apuntes técnicos, sintaxis formal y tutoriales paso a paso.
   actions:
-    - text: Empezar por XML
-      link: /temario-virtual-LLMM/2-xml/1-introduccion-xml/
+    - text: Empezar por los fundamentos
+      link: /temario-virtual-LLMM/0-llmm/1-introduccion-llmm/
       icon: right-arrow
+    - text: Explorar las áreas temáticas
+      link: "#areas-tematicas"
 ---
 
 import { CardGrid, LinkCard } from "@astrojs/starlight/components";
 
-## Áreas temáticas
+## Ruta recomendada
 
-
+1. **Conceptos básicos:** [introducción a los lenguajes de marcas](/temario-virtual-LLMM/0-llmm/1-introduccion-llmm/) y [diferencias entre marcado y programación](/temario-virtual-LLMM/0-llmm/3-marcado-vs-programacion/).
+2. **Web:** aprende [HTML](/temario-virtual-LLMM/2-html/1-introduccion-html/), continúa con [XHTML](/temario-virtual-LLMM/3-xhtml/1-introduccion-xhtml/) y [SVG](/temario-virtual-LLMM/4-svg/1-introduccion-svg/), y revisa [CSS](/temario-virtual-LLMM/5-css/1-introduccion-css/).
+3. **Datos estructurados:** estudia [XML](/temario-virtual-LLMM/1-xml/1-introduccion-xml/), su [validación con DTD](/temario-virtual-LLMM/6-dtd/2-dtd_introducci/) y las consultas con [XPath](/temario-virtual-LLMM/7-xpath/1-xpath-introduccion/).
 
 <CardGrid>
-
-{/*
   <LinkCard
-    title="Introducción LLMM"
-    description="Introducción."
+    title="Fundamentos"
+    description="Programación, lenguajes de marcas y conceptos esenciales."
     href="/temario-virtual-LLMM/0-llmm/1-introduccion-llmm/"
   />
   <LinkCard
     title="HTML"
-    description="Estructura semántica, etiquetas fundamentales y estándares de documentos web."
-    href="/temario-virtual-LLMM/1-html/1-introduccion-html/"
+    description="Estructura semántica, elementos, atributos y documentos web."
+    href="/temario-virtual-LLMM/2-html/1-introduccion-html/"
   />
-
-  */}
-
-    <LinkCard
+  <LinkCard
+    title="XHTML"
+    description="HTML con sintaxis XML estricta y documentos bien formados."
+    href="/temario-virtual-LLMM/3-xhtml/1-introduccion-xhtml/"
+  />
+  <LinkCard
+    title="SVG"
+    description="Gráficos vectoriales escalables descritos mediante XML."
+    href="/temario-virtual-LLMM/4-svg/1-introduccion-svg/"
+  />
+  <LinkCard
     title="XML"
-    description="Lenguaje de marcado extensible, gramáticas DTD, consultas XPath y esquemas XSD."
-    href="/temario-virtual-LLMM/2-xml/1-introduccion-xml/"
+    description="Sintaxis, estructura e intercambio de datos estructurados."
+    href="/temario-virtual-LLMM/1-xml/1-introduccion-xml/"
   />
-
-  
-
   <LinkCard
     title="CSS"
-    description="Hojas de estilo en cascada, selectores, modelos de caja y maquetación."
-    href="/temario-virtual-LLMM/3-css/1-introduccion-css/"
+    description="Selectores, cascada, modelo de caja y diseño adaptable."
+    href="/temario-virtual-LLMM/5-css/1-introduccion-css/"
   />
-
-  
-
+  <LinkCard
+    title="DTD"
+    description="Definición de estructuras y validación de documentos XML."
+    href="/temario-virtual-LLMM/6-dtd/2-dtd_introducci/"
+  />
+  <LinkCard
+    title="XPath"
+    description="Selección y consulta de nodos en documentos XML."
+    href="/temario-virtual-LLMM/7-xpath/1-xpath-introduccion/"
+  />
 </CardGrid>
+
+## Búsqueda y navegación
+
+Usa el buscador de la cabecera para localizar conceptos y páginas. La barra lateral organiza el temario por módulos y permite continuar explorando cada unidad.

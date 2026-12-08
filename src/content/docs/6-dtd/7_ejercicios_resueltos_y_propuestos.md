@@ -10,7 +10,7 @@ Después de formarte con el curso de XML y el tutorial de DTD, es necesario prac
 
 ## 7.1. Ejercicios DTD: prácticas resueltas
 
-> **Nota:** Si no lo has hecho ya, antes de comenzar con los ejercicios de DTD es recomendable que revises los [9. Ejercicios resueltos XML](/aula-virtual/3-xml/3-9-ejercicios-resueltos-xml/).
+> **Nota:** Si no lo has hecho ya, antes de comenzar con los ejercicios de DTD es recomendable que revises los [7. Ejercicios resueltos XML](/temario-virtual-LLMM/1-xml/7_ejercicios_resueltos_xml/).
 
 ### 16.1.1. Ejercicio DTD resuelto: Biblioteca XML
 
