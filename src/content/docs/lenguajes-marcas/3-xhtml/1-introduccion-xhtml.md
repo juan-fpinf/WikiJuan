@@ -5,7 +5,6 @@ sidebar:
   label: 1. Introducción a XHTML
   order: 1
 ---
-
 ## 1. ¿Qué es XHTML?
 
 **XHTML** (*Extensible HyperText Markup Language*) es una familia de lenguajes para estructurar documentos web que expresa el vocabulario de HTML con sintaxis XML. Combina elementos conocidos de HTML —como títulos, párrafos e imágenes— con las reglas estrictas de escritura de XML.
@@ -14,11 +13,11 @@ Por tanto, XHTML no es un lenguaje de programación: marca la estructura del con
 
 ## 2. HTML, XHTML y XML
 
-| Tecnología | Propósito | Sintaxis y vocabulario |
-| :--- | :--- | :--- |
-| **HTML** | Estructurar contenido web. | Usa elementos definidos por el estándar HTML y normalmente se procesa como HTML en los navegadores. |
-| **XHTML** | Estructurar contenido web con reglas XML. | Usa elementos de HTML y exige documentos bien formados según XML. |
-| **XML** | Representar e intercambiar datos estructurados de distintos dominios. | Permite definir vocabularios de elementos y atributos propios. |
+| Tecnología     | Propósito                                                            | Sintaxis y vocabulario                                                                               |
+| :-------------- | :-------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------- |
+| **HTML**  | Estructurar contenido web.                                            | Usa elementos definidos por el estándar HTML y normalmente se procesa como HTML en los navegadores. |
+| **XHTML** | Estructurar contenido web con reglas XML.                             | Usa elementos de HTML y exige documentos bien formados según XML.                                   |
+| **XML**   | Representar e intercambiar datos estructurados de distintos dominios. | Permite definir vocabularios de elementos y atributos propios.                                       |
 
 HTML y XHTML pueden parecerse mucho al escribirlos. La diferencia clave es que un documento XHTML debe respetar la sintaxis XML, mientras que los analizadores HTML de los navegadores suelen aplicar reglas de recuperación ante ciertos errores.
 
@@ -45,7 +44,7 @@ Este fragmento muestra un documento XHTML con etiquetas cerradas, atributos entr
   </head>
   <body>
     <h1>Mi página</h1>
-    <p>Lenguaje de marcado XML &amp; HTML.</p>
+    <p>Lenguaje de marcado XML & HTML.</p>
     <img src="logo.png" alt="Logotipo" />
   </body>
 </html>

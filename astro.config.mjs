@@ -20,6 +20,8 @@ export default defineConfig({
         Header: "./src/components/Header.astro",
         Footer: "./src/components/Footer.astro",
         Sidebar: "./src/components/Sidebar.astro",
+        ThemeSelect: "./src/components/ThemeSelect.astro",
+        ThemeProvider: "./src/components/ThemeProvider.astro",
       },
 
       customCss: ["katex/dist/katex.min.css", "./src/styles/paper-dark.css"],
@@ -43,6 +45,20 @@ export default defineConfig({
               items: [{ autogenerate: { directory: "2-github/0-instalacion-github" } }],
             },
           ],
+        },
+        {
+          label: "OBS Studio",
+          items: [
+            { label: "Introducción", slug: "3-osbstudio" },
+            {
+              label: "Instalación",
+              items: [{ autogenerate: { directory: "3-osbstudio/0-instalacion-obsstudio" } }],
+            },
+          ],
+        },
+        {
+          label: "Otras herramientas",
+          items: [{ label: "Introducción", slug: "4-otros" }],
         },
         {
           label: "Lenguajes de marcas",

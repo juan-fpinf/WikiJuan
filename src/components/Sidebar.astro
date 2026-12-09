@@ -12,6 +12,8 @@ const isPython = path.includes('/analisis-datos-python');
 const isMarcas = path.includes('/lenguajes-marcas');
 const isVscode = path.includes('/1-vscode');
 const isGithub = path.includes('/2-github');
+const isObs = path.includes('/3-osbstudio');
+const isOtros = path.includes('/4-otros');
 
 let moduleTitle = '';
 let moduleHome = '/temario-virtual/';
@@ -31,6 +33,14 @@ if (isPython) {
   moduleTitle = 'GitHub';
   moduleHome = '/temario-virtual/2-github/';
   sectionLabel = 'Herramienta activa';
+} else if (isObs) {
+  moduleTitle = 'OBS Studio';
+  moduleHome = '/temario-virtual/3-osbstudio/';
+  sectionLabel = 'Herramienta activa';
+} else if (isOtros) {
+  moduleTitle = 'Otras herramientas';
+  moduleHome = '/temario-virtual/4-otros/';
+  sectionLabel = 'Herramienta activa';
 }
 
 const filteredSidebar = sidebar.filter((entry) => {
@@ -38,6 +48,8 @@ const filteredSidebar = sidebar.filter((entry) => {
   if (isMarcas) return entry.label === 'Lenguajes de marcas';
   if (isVscode) return entry.label === 'Visual Studio Code';
   if (isGithub) return entry.label === 'GitHub';
+  if (isObs) return entry.label === 'OBS Studio';
+  if (isOtros) return entry.label === 'Otras herramientas';
   return false;
 });
 

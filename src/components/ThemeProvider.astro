@@ -1,0 +1,12 @@
+{/* Inlined para evitar el parpadeo del tema al cargar la página. */}
+<script is:inline>
+  (() => {
+    const storedTheme =
+      typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+    const theme =
+      storedTheme ||
+      (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    document.documentElement.dataset.theme =
+      theme === 'light' || theme === 'gray' ? theme : 'dark';
+  })();
+</script>

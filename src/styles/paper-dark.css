@@ -6,6 +6,28 @@
   --sl-font-mono: 'JetBrains Mono', monospace;
 }
 
+/* Contenido central a ancho completo, adaptable al tamaño de la ventana */
+:root {
+  --sl-content-width: 100%;
+}
+
+.sl-markdown-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Iconos de herramientas: tamaño fijo y fondo claro para que se vean en todos los temas */
+.sl-markdown-content img.tool-icon {
+  width: 1.6em;
+  height: 1.6em;
+  padding: 0.15em;
+  margin: 0 0.4em 0 0;
+  vertical-align: middle;
+  border-radius: 0.3em;
+  background: #ffffff;
+  object-fit: contain;
+}
+
 /* =========================================
    MODO OSCURO (Tono oscuro carbón suave)
    ========================================= */
@@ -49,6 +71,28 @@
 
   --paper-border-strong: #111111;
   --paper-border-subtle: #e0e0e0;
+}
+
+/* =========================================
+   MODO GRIS (Tono intermedio, bajo contraste)
+   ========================================= */
+:root[data-theme='gray'] {
+  --sl-color-bg: #3a3d42;
+  --sl-color-bg-nav: #43464c;
+  --sl-color-bg-sidebar: #404348;
+  --sl-color-bg-inline-code: #4a4d53;
+  --sl-color-hairline: #5a5d64;
+  --sl-color-hairline-light: #50535a;
+
+  --sl-color-white: #f2f3f5;
+  --sl-color-gray-1: #e1e3e6;
+  --sl-color-gray-2: #c9ccd1;
+  --sl-color-gray-3: #a3a7ae;
+  --sl-color-text: #e4e6e9;
+  --sl-color-text-accent: #ffffff;
+
+  --paper-border-strong: #d4d4d8;
+  --paper-border-subtle: #55585f;
 }
 
 /* =========================================
