@@ -1,28 +1,43 @@
 ---
 import DefaultSidebar from '@astrojs/starlight/components/Sidebar.astro';
+import type { StarlightRouteData } from '@astrojs/starlight/route-data';
 
-const { sidebar } = Astro.locals.starlightRoute;
+const starlightRoute: StarlightRouteData = Astro.locals.starlightRoute;
+const { sidebar } = starlightRoute;
 type SidebarEntry = (typeof sidebar)[number];
 
 const path = Astro.url.pathname.toLowerCase();
 
 const isPython = path.includes('/analisis-datos-python');
 const isMarcas = path.includes('/lenguajes-marcas');
+const isVscode = path.includes('/1-vscode');
+const isGithub = path.includes('/2-github');
 
 let moduleTitle = '';
-let moduleHome = '/temario-virtual-LLMM/';
+let moduleHome = '/temario-virtual/';
+let sectionLabel = 'Módulo activo';
 
 if (isPython) {
   moduleTitle = '5101. Análisis de datos con Python (ADP)';
-  moduleHome = '/temario-virtual-LLMM/analisis-datos-python/';
+  moduleHome = '/temario-virtual/analisis-datos-python/';
 } else if (isMarcas) {
   moduleTitle = '0373. Lenguajes de marcas y sistemas de gestión de información (LLMM)';
-  moduleHome = '/temario-virtual-LLMM/lenguajes-marcas/';
+  moduleHome = '/temario-virtual/lenguajes-marcas/';
+} else if (isVscode) {
+  moduleTitle = 'Visual Studio Code';
+  moduleHome = '/temario-virtual/1-vscode/';
+  sectionLabel = 'Herramienta activa';
+} else if (isGithub) {
+  moduleTitle = 'GitHub';
+  moduleHome = '/temario-virtual/2-github/';
+  sectionLabel = 'Herramienta activa';
 }
 
 const filteredSidebar = sidebar.filter((entry) => {
   if (isPython) return entry.label === 'Análisis de datos con Python';
   if (isMarcas) return entry.label === 'Lenguajes de marcas';
+  if (isVscode) return entry.label === 'Visual Studio Code';
+  if (isGithub) return entry.label === 'GitHub';
   return false;
 });
 
@@ -50,7 +65,7 @@ Astro.locals.starlightRoute.sidebar = collapseGroups(rawItems);
 
 {moduleTitle && (
   <div class="sidebar-module-banner">
-    <span class="module-kicker">Módulo activo</span>
+    <span class="module-kicker">{sectionLabel}</span>
     <a href={moduleHome} class="module-name">{moduleTitle}</a>
   </div>
 )}

@@ -56,7 +56,7 @@ Para validar un DTD en Visual Studio Code usando la extensión **XML de Red Hat*
 
 * **DTD interno con errores:** De igual modo, cualquier etiqueta omitida, desordenada o no declarada dentro del bloque `<!DOCTYPE ... [ ... ]>` se reportará al instante en la pestaña **Problemas** de VS Code.
 
-> **Nota:** Antes de comenzar con los ejercicios avanzados de DTD, es recomendable haber repasado los [7. Ejercicios resueltos XML](/temario-virtual-LLMM/1-xml/7_ejercicios_resueltos_xml/).
+> **Nota:** Antes de comenzar con los ejercicios avanzados de DTD, es recomendable haber repasado los [7. Ejercicios resueltos XML](/temario-virtual/1-xml/7_ejercicios_resueltos_xml/).
 
 ## 6.2. Ejemplos prácticos de DTD
 

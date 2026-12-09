@@ -49,4 +49,4 @@ Puedes consultar más caracteres y símbolos en [ascii.cl/es/codigos-html.htm](h
 
 ---
 
-En la siguiente sección veremos cómo asociar un archivo CSS a XML para mejorar su presentación visual: [Asociar CSS a XML](/temario-virtual-LLMM/5-css/xmlcss/).
+En la siguiente sección veremos cómo asociar un archivo CSS a XML para mejorar su presentación visual: [Asociar CSS a XML](/temario-virtual/5-css/xmlcss/).

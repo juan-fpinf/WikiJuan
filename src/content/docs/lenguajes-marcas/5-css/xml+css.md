@@ -160,4 +160,4 @@ Crea un documento XML que represente una tabla de datos sobre componentes de har
 
 ---
 
-En la siguiente sección descubrirás cómo utilizar las secciones CDATA en XML para incluir contenido especial sin problemas de interpretación por el *parser*: [5. Secciones CDATA en XML](/temario-virtual-LLMM/1-xml/5-cdata-xml/).
+En la siguiente sección descubrirás cómo utilizar las secciones CDATA en XML para incluir contenido especial sin problemas de interpretación por el *parser*: [5. Secciones CDATA en XML](/temario-virtual/1-xml/5-cdata-xml/).

@@ -6,7 +6,7 @@ import rehypeKatex from "rehype-katex";
 
 export default defineConfig({
   site: "https://juan-fpinf.github.io",
-  base: "/temario-virtual-LLMM",
+  base: "/temario-virtual",
   markdown: unified({
     remarkPlugins: [remarkMath],
     rehypePlugins: [rehypeKatex],
@@ -24,6 +24,26 @@ export default defineConfig({
 
       customCss: ["katex/dist/katex.min.css", "./src/styles/paper-dark.css"],
       sidebar: [
+        {
+          label: "Visual Studio Code",
+          items: [
+            { label: "Introducción", slug: "1-vscode" },
+            {
+              label: "Instalación",
+              items: [{ autogenerate: { directory: "1-vscode/0-instalacion-vscode" } }],
+            },
+          ],
+        },
+        {
+          label: "GitHub",
+          items: [
+            { label: "Introducción", slug: "2-github" },
+            {
+              label: "Instalación",
+              items: [{ autogenerate: { directory: "2-github/0-instalacion-github" } }],
+            },
+          ],
+        },
         {
           label: "Lenguajes de marcas",
           items: [

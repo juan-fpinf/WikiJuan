@@ -101,4 +101,4 @@ Crea un documento XML que represente un catálogo de software informático. Util
      * `desarrollador`: Nombre del desarrollador o compañía.
      * `url`: URL para más información (opcional).
 
-En la siguiente sección se recogen ejercicios prácticos resueltos sobre documentos XML: [7. Ejercicios resueltos sobre documentos XML](/temario-virtual-LLMM/1-xml/7_ejercicios_resueltos_xml/).
+En la siguiente sección se recogen ejercicios prácticos resueltos sobre documentos XML: [7. Ejercicios resueltos sobre documentos XML](/temario-virtual/1-xml/7_ejercicios_resueltos_xml/).
