@@ -32,22 +32,22 @@ export default defineConfig({
       customCss: ["katex/dist/katex.min.css", "./src/styles/paper-dark.css"],
       sidebar: [
         {
-          label: "Visual Studio Code",
-          items: [
-            { label: "Introducción", slug: "herramientas/vscode" },
-            {
-              label: "Instalación",
-              items: [{ autogenerate: { directory: "herramientas/vscode/0-instalacion-vscode" } }],
-            },
-          ],
-        },
-        {
           label: "GitHub",
           items: [
             { label: "Introducción", slug: "herramientas/github" },
             {
               label: "Instalación",
               items: [{ autogenerate: { directory: "herramientas/github/0-instalacion-github" } }],
+            },
+          ],
+        },
+        {
+          label: "Visual Studio Code",
+          items: [
+            { label: "Introducción", slug: "herramientas/vscode" },
+            {
+              label: "Instalación",
+              items: [{ autogenerate: { directory: "herramientas/vscode/0-instalacion-vscode" } }],
             },
           ],
         },

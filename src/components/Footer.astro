@@ -8,7 +8,8 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 <footer class="academic-footer">
   <div class="footer-section">  
-    <h2 class="footer-line"><strong>Curso:</strong> 2026/2027</h2>  
+    <h2 class="footer-line"><strong><a href="https://cifpvirgendegracia.com/" target="_blank" rel="noopener noreferrer">CIFP Virgen de Gracia.</a></strong></h2> 
+    
     <p class="footer-heading"><strong>Ciclos formativos:</strong></p>
 <ul>
     <li>Administración de Sistemas Informáticos en Red (ASIR).</li>
@@ -40,19 +41,17 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
             https://www.linkedin.com/in/juan-antonio-encinas/ ↗
           </a>
         </li>
-      </ul>
-    </div>
-
-    <div class="footer-section">
-      <p class="footer-heading">GitHub</p>
-      <ul class="footer-list">
         <li>
-          <strong>Repositorios:</strong>
+          <strong>GitHub:</strong>
           <a href="https://github.com/juan-fpinf/" target="_blank" rel="noopener noreferrer">
             https://github.com/juan-fpinf/ ↗
           </a>
         </li>
       </ul>
+    </div>
+
+    <div class="footer-section course-section">
+      <p class="footer-heading course-line"><strong>Curso:</strong> 2026/2027</p>
     </div>
   </div>
 </footer>
@@ -78,6 +77,11 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   .footer-right-column {
     display: grid;
     gap: 1.4rem;
+  }
+
+  .course-section {
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--sl-color-gray-5);
   }
 
   .footer-title {

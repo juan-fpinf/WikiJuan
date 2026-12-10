@@ -14,23 +14,25 @@ import { LinkCard } from "@astrojs/starlight/components";
 <div class="home-layout">
   <h2 id="modulos" class="home-section-title">Teoría Virtual Módulos</h2>
 
-  <section class="home-panel">
-    <span class="home-eyebrow">01 · APRENDIZAJE</span>
-    <h2>Módulos de ciclo superior</h2>
-    <p class="home-intro">Elige una materia para explorar sus contenidos y unidades:</p>
-    <div class="home-card-stack">
-      <LinkCard
-        title="Lenguajes de marcas (LMSGI)"
-        description="0373. Lenguajes de marcas y sistemas de gestión de información."
-        href="/WikiJuan/fpsuperior/lmsgi/areas/"
-      />
-      <LinkCard
-        title="Digitalización (DASP)"
-        description="1665. Digitalización aplicada al sector productivo."
-        href="/WikiJuan/fpsuperior/dasp/"
-      />
-    </div>
-  </section>
+<section class="home-panel">
+  <span class="home-eyebrow">01 · APRENDIZAJE</span>
+  <h2>Módulos de ciclo superior</h2>
+  <p class="home-intro">
+    Elige una materia para explorar sus contenidos y unidades:
+  </p>
+  <div class="home-card-stack">
+    <LinkCard
+      title="Lenguajes de marcas (LMSGI)"
+      description="0373. Lenguajes de marcas y sistemas de gestión de información."
+      href="/WikiJuan/fpsuperior/lmsgi/areas/"
+    />
+    <LinkCard
+      title="Digitalización (DASP)"
+      description="1665. Digitalización aplicada al sector productivo."
+      href="/WikiJuan/fpsuperior/dasp/"
+    />
+  </div>
+</section>
 
   <section class="home-panel">
     <span class="home-eyebrow">02 · ESPECIALIZACIÓN</span>
@@ -53,25 +55,28 @@ import { LinkCard } from "@astrojs/starlight/components";
 
   </section>
 
-  <h2 id="herramientas" class="home-section-title">Herramientas y programas</h2>
+<h2 id="herramientas" class="home-section-title">
+  Herramientas y programas
+</h2>
 
   <section class="home-panel home-tools-panel">
     <span class="home-eyebrow">03 · RECURSOS</span>
     <h2>Herramientas de desarrollador</h2>
     <p class="home-intro">Guías prácticas para instalar y sacar partido a tus herramientas:</p>
     <div class="home-tool-links">
+          <a class="sl-link-button not-content secondary" href="/WikiJuan/herramientas/github/">
+        GitHub
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;">
+          <path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z" />
+        </svg>
+      </a>
       <a class="sl-link-button not-content primary" href="/WikiJuan/herramientas/vscode/">
         Visual Studio Code
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;">
           <path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z" />
         </svg>
       </a>
-      <a class="sl-link-button not-content secondary" href="/WikiJuan/herramientas/github/">
-        GitHub
-        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;">
-          <path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z" />
-        </svg>
-      </a>
+
       <a class="sl-link-button not-content secondary" href="/WikiJuan/herramientas/osbstudio/">
         OBS Studio
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;">
@@ -85,6 +90,7 @@ import { LinkCard } from "@astrojs/starlight/components";
         </svg>
       </a>
     </div>
+
   </section>
 </div>
 
