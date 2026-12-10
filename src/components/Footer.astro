@@ -1,50 +1,68 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
+const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 {/* Mantiene la navegación "Anterior / Siguiente" de Starlight encima del pie */}
 <Default {...Astro.props} />
 
 <footer class="academic-footer">
-  <div class="footer-section">
-    <p class="footer-line"><strong>Curso:</strong> 26/27</p>
-    <p class="footer-line"><strong>Ciclos formativos:</strong> ASIR, DAM y DAW</p>
-    <p class="footer-line"><strong>Profesor:</strong> Juan Encinas</p>
+  <div class="footer-section">  
+    <h2 class="footer-line"><strong>Curso:</strong> 2026/2027</h2>  
+    <p class="footer-heading"><strong>Ciclos formativos:</strong></p>
+<ul>
+    <li>Administración de Sistemas Informáticos en Red (ASIR).</li>
+    <li>Desarrollo de Aplicaciones Multiplataforma (DAM).</li>
+    <li>Desarrollo de Aplicaciones Web (DAW).</li>
+</ul>
+
+<p class="footer-heading"><strong>Cursos de especialización:</strong></p>
+<ul>
+    <li>Desarrollo de Aplicaciones en Lenguaje Python.</li>
+    <li>Inteligencia Artificial y Big Data.</li>
+</ul>
   </div>
 
-  <div class="footer-section">
-    <p class="footer-heading">Contacto</p>
-    <ul class="footer-list">
-      <li>
-        <strong>Mail:</strong>
-        <a href="mailto:juan.informatica@cifpvirgendegracia.com">
-          juan.informatica@cifpvirgendegracia.com
-        </a>
-      </li>
-      <li>
-        <strong>LinkedIn:</strong>
-        <a href="https://www.linkedin.com/in/juan-antonio-encinas/" target="_blank" rel="noopener noreferrer">
-          https://www.linkedin.com/in/juan-antonio-encinas/ ↗
-        </a>
-      </li>
-    </ul>
-  </div>
+  <div class="footer-right-column">
+    <div class="footer-section">
+      <h2 class="footer-line"><strong><a href={`${baseUrl}sobremi/`}>Sobre mí.</a></strong></h2>
+      <p class="footer-heading">Contacto</p>
+      <ul class="footer-list">
+        <li>
+          <strong>Mail:</strong>
+          <a href="mailto:juan.informatica@cifpvirgendegracia.com">
+            juan.informatica@cifpvirgendegracia.com
+          </a>
+        </li>
+        <li>
+          <strong>LinkedIn:</strong>
+          <a href="https://www.linkedin.com/in/juan-antonio-encinas/" target="_blank" rel="noopener noreferrer">
+            https://www.linkedin.com/in/juan-antonio-encinas/ ↗
+          </a>
+        </li>
+      </ul>
+    </div>
 
-  <div class="footer-section">
-    <p class="footer-heading">GitHub</p>
-    <ul class="footer-list">
-      <li>
-        <strong>Repositorios:</strong>
-        <a href="https://github.com/juan-fpinf/" target="_blank" rel="noopener noreferrer">
-          https://github.com/juan-fpinf/ ↗
-        </a>
-      </li>
-    </ul>
+    <div class="footer-section">
+      <p class="footer-heading">GitHub</p>
+      <ul class="footer-list">
+        <li>
+          <strong>Repositorios:</strong>
+          <a href="https://github.com/juan-fpinf/" target="_blank" rel="noopener noreferrer">
+            https://github.com/juan-fpinf/ ↗
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
 </footer>
 
 <style>
   .academic-footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.4rem clamp(2rem, 8vw, 6rem);
+    align-items: start;
     margin-top: 3.5rem;
     padding: 2rem 0 1.5rem;
     border-top: 2px solid var(--paper-border-strong, var(--sl-color-text));
@@ -54,11 +72,12 @@ import Default from '@astrojs/starlight/components/Footer.astro';
   }
 
   .footer-section {
-    margin-bottom: 1.4rem;
+    margin-bottom: 0;
   }
 
-  .footer-section:last-child {
-    margin-bottom: 0;
+  .footer-right-column {
+    display: grid;
+    gap: 1.4rem;
   }
 
   .footer-title {
@@ -82,6 +101,11 @@ import Default from '@astrojs/starlight/components/Footer.astro';
     color: var(--sl-color-gray-1);
   }
 
+  .footer-line a {
+    color: inherit;
+    text-decoration: none;
+  }
+
   .footer-list {
     list-style: disc;
     padding-left: 1.35rem;
@@ -102,5 +126,11 @@ import Default from '@astrojs/starlight/components/Footer.astro';
 
   .footer-list a:hover {
     color: var(--sl-color-white);
+  }
+
+  @media (max-width: 50rem) {
+    .academic-footer {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

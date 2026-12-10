@@ -8,44 +8,54 @@ type SidebarEntry = (typeof sidebar)[number];
 
 const path = Astro.url.pathname.toLowerCase();
 
-const isPython = path.includes('/analisis-datos-python');
-const isMarcas = path.includes('/lenguajes-marcas');
-const isVscode = path.includes('/1-vscode');
-const isGithub = path.includes('/2-github');
-const isObs = path.includes('/3-osbstudio');
-const isOtros = path.includes('/4-otros');
+const isPython = path.includes('/curs-esp/adp');
+const isMarcas = path.includes('/fpsuperior/lmsgi');
+const isDigitalizacion = path.includes('/fpsuperior/dasp');
+const isBigData = path.includes('/curs-esp/sbd');
+const isVscode = path.includes('/herramientas/vscode');
+const isGithub = path.includes('/herramientas/github');
+const isObs = path.includes('/herramientas/osbstudio');
+const isOtros = path.includes('/herramientas/otros');
 
 let moduleTitle = '';
 let moduleHome = '/temario-virtual/';
 let sectionLabel = 'Módulo activo';
 
 if (isPython) {
-  moduleTitle = '5101. Análisis de datos con Python (ADP)';
-  moduleHome = '/temario-virtual/analisis-datos-python/';
+  moduleTitle = 'Análisis de datos con Python';
+  moduleHome = '/temario-virtual/curs-esp/adp/';
 } else if (isMarcas) {
-  moduleTitle = '0373. Lenguajes de marcas y sistemas de gestión de información (LLMM)';
-  moduleHome = '/temario-virtual/lenguajes-marcas/';
+  moduleTitle = 'Lenguajes de marcas';
+  moduleHome = '/temario-virtual/fpsuperior/lmsgi/areas/';
+} else if (isDigitalizacion) {
+  moduleTitle = 'Digitalización aplicada a los sectores productivos';
+  moduleHome = '/temario-virtual/fpsuperior/dasp/';
+} else if (isBigData) {
+  moduleTitle = 'Sistemas de Big Data';
+  moduleHome = '/temario-virtual/curs-esp/sbd/';
 } else if (isVscode) {
   moduleTitle = 'Visual Studio Code';
-  moduleHome = '/temario-virtual/1-vscode/';
+  moduleHome = '/temario-virtual/herramientas/vscode/';
   sectionLabel = 'Herramienta activa';
 } else if (isGithub) {
   moduleTitle = 'GitHub';
-  moduleHome = '/temario-virtual/2-github/';
+  moduleHome = '/temario-virtual/herramientas/github/';
   sectionLabel = 'Herramienta activa';
 } else if (isObs) {
   moduleTitle = 'OBS Studio';
-  moduleHome = '/temario-virtual/3-osbstudio/';
+  moduleHome = '/temario-virtual/herramientas/osbstudio/';
   sectionLabel = 'Herramienta activa';
 } else if (isOtros) {
   moduleTitle = 'Otras herramientas';
-  moduleHome = '/temario-virtual/4-otros/';
+  moduleHome = '/temario-virtual/herramientas/otros/';
   sectionLabel = 'Herramienta activa';
 }
 
 const filteredSidebar = sidebar.filter((entry) => {
   if (isPython) return entry.label === 'Análisis de datos con Python';
   if (isMarcas) return entry.label === 'Lenguajes de marcas';
+  if (isDigitalizacion) return entry.label === 'Digitalización aplicada a los sectores productivos';
+  if (isBigData) return entry.label === 'Sistemas de Big Data';
   if (isVscode) return entry.label === 'Visual Studio Code';
   if (isGithub) return entry.label === 'GitHub';
   if (isObs) return entry.label === 'OBS Studio';
@@ -57,6 +67,16 @@ const rawItems =
   filteredSidebar.length > 0 && 'entries' in filteredSidebar[0]
     ? filteredSidebar[0].entries
     : filteredSidebar;
+
+function containsCurrentPage(entry: SidebarEntry): boolean {
+  return entry.type === 'link'
+    ? entry.isCurrent
+    : entry.entries.some(containsCurrentPage);
+}
+
+const visibleItems = isMarcas
+  ? rawItems.filter((entry, index) => index < 3 || containsCurrentPage(entry))
+  : rawItems;
 
 // Recorre los grupos y los marca como recogidos (collapsed: true) por defecto
 function collapseGroups(items: SidebarEntry[]): SidebarEntry[] {
@@ -72,7 +92,7 @@ function collapseGroups(items: SidebarEntry[]): SidebarEntry[] {
   });
 }
 
-Astro.locals.starlightRoute.sidebar = collapseGroups(rawItems);
+Astro.locals.starlightRoute.sidebar = collapseGroups(visibleItems);
 ---
 
 {moduleTitle && (

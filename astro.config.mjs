@@ -13,8 +13,13 @@ export default defineConfig({
   }),
   integrations: [
     starlight({
-      title: "Temario Virtual",
-      defaultLocale: "es",
+      title: "WikiJuan",
+      locales: {
+        root: {
+          label: "Español",
+          lang: "es",
+        },
+      },
 
       components: {
         Header: "./src/components/Header.astro",
@@ -29,84 +34,112 @@ export default defineConfig({
         {
           label: "Visual Studio Code",
           items: [
-            { label: "Introducción", slug: "1-vscode" },
+            { label: "Introducción", slug: "herramientas/vscode" },
             {
               label: "Instalación",
-              items: [{ autogenerate: { directory: "1-vscode/0-instalacion-vscode" } }],
+              items: [{ autogenerate: { directory: "herramientas/vscode/0-instalacion-vscode" } }],
             },
           ],
         },
         {
           label: "GitHub",
           items: [
-            { label: "Introducción", slug: "2-github" },
+            { label: "Introducción", slug: "herramientas/github" },
             {
               label: "Instalación",
-              items: [{ autogenerate: { directory: "2-github/0-instalacion-github" } }],
+              items: [{ autogenerate: { directory: "herramientas/github/0-instalacion-github" } }],
             },
           ],
         },
         {
           label: "OBS Studio",
           items: [
-            { label: "Introducción", slug: "3-osbstudio" },
+            { label: "Introducción", slug: "herramientas/osbstudio" },
             {
               label: "Instalación",
-              items: [{ autogenerate: { directory: "3-osbstudio/0-instalacion-obsstudio" } }],
+              items: [{ autogenerate: { directory: "herramientas/osbstudio/0-instalacion-obsstudio" } }],
             },
           ],
         },
         {
           label: "Otras herramientas",
-          items: [{ label: "Introducción", slug: "4-otros" }],
+          items: [{ label: "Introducción", slug: "herramientas/otros" }],
         },
         {
           label: "Lenguajes de marcas",
           items: [
-            { label: "Áreas del módulo", slug: "lenguajes-marcas" },
+            { label: "Presentación del módulo", slug: "fpsuperior/lmsgi" },
             {
               label: "Introducción a los Lenguajes de Marcas",
-              items: [{ autogenerate: { directory: "lenguajes-marcas/0-llmm" } }],
+              items: [{ autogenerate: { directory: "fpsuperior/lmsgi/0-llmm" } }],
             },
+            { label: "Áreas del módulo", slug: "fpsuperior/lmsgi/areas" },
             {
               label: "XML",
-              items: [{ autogenerate: { directory: "lenguajes-marcas/1-xml" } }],
+              items: [{ autogenerate: { directory: "fpsuperior/lmsgi/1-xml" } }],
             },
             {
               label: "HTML",
-              items: [{ autogenerate: { directory: "lenguajes-marcas/2-html" } }],
+              items: [{ autogenerate: { directory: "fpsuperior/lmsgi/2-html" } }],
             },
             {
               label: "XHTML",
-              items: [{ autogenerate: { directory: "lenguajes-marcas/3-xhtml" } }],
+              items: [{ autogenerate: { directory: "fpsuperior/lmsgi/3-xhtml" } }],
             },
             {
               label: "SVG",
-              items: [{ autogenerate: { directory: "lenguajes-marcas/4-svg" } }],
+              items: [{ autogenerate: { directory: "fpsuperior/lmsgi/4-svg" } }],
             },
             {
               label: "CSS",
-              items: [{ autogenerate: { directory: "lenguajes-marcas/5-css" } }],
+              items: [{ autogenerate: { directory: "fpsuperior/lmsgi/5-css" } }],
             },
             {
               label: "DTD",
-              items: [{ autogenerate: { directory: "lenguajes-marcas/6-dtd" } }],
+              items: [{ autogenerate: { directory: "fpsuperior/lmsgi/6-dtd" } }],
             },
             {
               label: "XPath",
-              items: [{ autogenerate: { directory: "lenguajes-marcas/7-xpath" } }],
+              items: [{ autogenerate: { directory: "fpsuperior/lmsgi/7-xpath" } }],
+            },
+          ],
+        },
+        {
+          label: "Digitalización aplicada a los sectores productivos",
+          items: [
+            { label: "Presentación del módulo", slug: "fpsuperior/dasp" },
+            {
+              label: "Fundamentos del módulo",
+              items: [{ autogenerate: { directory: "fpsuperior/dasp/0-fundamentos" } }],
+            },
+            {
+              label: "Áreas del módulo",
+              items: [{ autogenerate: { directory: "fpsuperior/dasp/1-areas" } }],
             },
           ],
         },
         {
           label: "Análisis de datos con Python",
           items: [
-            { label: "Áreas del módulo", slug: "analisis-datos-python" },
+            { label: "Áreas del módulo", slug: "curs-esp/adp" },
             {
               label: "1. Fundamentos de Python",
-              items: [{ autogenerate: { directory: "analisis-datos-python/0-fundamentos-python" } }],
+              items: [{ autogenerate: { directory: "curs-esp/adp/0-fundamentos-python" } }],
             },
-
+          ],
+        },
+        {
+          label: "Sistemas de Big Data",
+          items: [
+            { label: "Presentación del módulo", slug: "curs-esp/sbd" },
+            {
+              label: "Fundamentos del módulo",
+              items: [{ autogenerate: { directory: "curs-esp/sbd/0-fundamentos" } }],
+            },
+            {
+              label: "Áreas del módulo",
+              items: [{ autogenerate: { directory: "curs-esp/sbd/1-areas" } }],
+            },
           ],
         },
       ],

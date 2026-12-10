@@ -7,6 +7,109 @@ import Default from '@astrojs/starlight/components/Header.astro';
 </div>
 
 <script>
+  function injectHomeLinks() {
+    const searchWrapper = document.querySelector('site-search');
+    if (!searchWrapper || document.querySelector('.home-nav-links')) return;
+
+    const nav = document.createElement('nav');
+    nav.className = 'home-nav-links';
+    nav.setAttribute('aria-label', 'Navegación principal');
+
+    const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+    const groups = [
+      {
+        label: 'Módulos GS',
+        section: 'modulos',
+        menuId: 'modulos-gs',
+        links: [
+          ['Lenguajes de marcas (LMSGI)', 'fpsuperior/lmsgi/areas/'],
+          ['Digitalización (DASP)', 'fpsuperior/dasp/'],
+        ],
+      },
+      {
+        label: 'Módulos Esp.',
+        section: 'modulos',
+        menuId: 'modulos-esp',
+        links: [
+          ['Sistemas de Big Data (SBD)', 'curs-esp/sbd/'],
+          ['Análisis de datos con Python (ADP)', 'curs-esp/adp/'],
+        ],
+      },
+      {
+        label: 'Herramientas',
+        section: 'herramientas',
+        links: [
+          ['Visual Studio Code', 'herramientas/vscode/'],
+          ['GitHub', 'herramientas/github/'],
+          ['OBS Studio', 'herramientas/osbstudio/'],
+          ['Otras herramientas', 'herramientas/otros/'],
+        ],
+      },
+    ];
+
+    for (const { label, section, menuId = section, links } of groups) {
+      const group = document.createElement('div');
+      group.className = 'home-nav-group';
+
+      const link = document.createElement('a');
+      link.href = `${base}#${section}`;
+      link.textContent = label;
+      group.appendChild(link);
+
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'home-nav-toggle';
+      toggle.setAttribute('aria-label', `Mostrar opciones de ${label}`);
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-controls', `home-nav-${menuId}`);
+      toggle.textContent = '▾';
+      group.appendChild(toggle);
+
+      const menu = document.createElement('ul');
+      menu.className = 'home-nav-menu';
+      menu.id = `home-nav-${menuId}`;
+      menu.hidden = true;
+      for (const [text, path] of links) {
+        const item = document.createElement('li');
+        const itemLink = document.createElement('a');
+        itemLink.href = `${base}${path}`;
+        itemLink.textContent = text;
+        item.appendChild(itemLink);
+        menu.appendChild(item);
+      }
+      group.appendChild(menu);
+
+      const setOpen = (open: boolean) => {
+        menu.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+      };
+
+      group.addEventListener('pointerenter', (event) => {
+        if (event.pointerType !== 'touch') setOpen(true);
+      });
+      group.addEventListener('pointerleave', () => {
+        if (!group.contains(document.activeElement)) setOpen(false);
+      });
+      group.addEventListener('focusin', (event) => {
+        if (event.target !== toggle) setOpen(true);
+      });
+      group.addEventListener('focusout', (event) => {
+        if (!(event.relatedTarget instanceof Node) || !group.contains(event.relatedTarget)) setOpen(false);
+      });
+      group.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+      toggle.addEventListener('click', () => setOpen(menu.hidden === true));
+
+      nav.appendChild(group);
+    }
+
+    searchWrapper.insertAdjacentElement('afterend', nav);
+  }
+
   // Inserta el menú de enlaces justo a la derecha del buscador de Starlight
   function injectTopLinks() {
     const searchWrapper = document.querySelector('site-search');
@@ -17,34 +120,135 @@ import Default from '@astrojs/starlight/components/Header.astro';
     nav.setAttribute('aria-label', 'Enlaces externos');
 
     nav.innerHTML = `
+      <a href="https://share.lgcreateboard.com/" target="_blank" rel="noopener noreferrer">
+        Pizarra digital
+        <svg class="whiteboard-icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="12" height="8" rx="1.25" />
+          <path d="M5.5 14h5M8 10v4m2-7 2-2" />
+        </svg>
+      </a>
       <a href="https://aulasciclos2627.castillalamancha.es/my/courses.php" target="_blank" rel="noopener noreferrer">
         Aula Virtual CLM ↗
       </a>
       <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
         GitHub ↗
       </a>
+      <a href="https://cifpvirgendegracia.com/" target="_blank" rel="noopener noreferrer">
+        CIFP Virgen de Gracia ↗
+      </a>
       <a href="https://todofp.es/" target="_blank" rel="noopener noreferrer">
         Todo Fp ↗
       </a>
     `;
 
-    // Coloca el enlace justo después del buscador
-    searchWrapper.insertAdjacentElement('afterend', nav);
+    const homeNav = searchWrapper.parentElement?.querySelector('.home-nav-links');
+    (homeNav ?? searchWrapper).insertAdjacentElement('afterend', nav);
   }
 
+  function moveSearchNextToTitle() {
+    const searchWrapper = document.querySelector('site-search');
+    const titleWrapper = document.querySelector('.header .title-wrapper');
+    const siteTitle = titleWrapper?.querySelector('.site-title');
+    if (!searchWrapper || !titleWrapper || !siteTitle || searchWrapper.parentElement === titleWrapper) return;
+
+    siteTitle.insertAdjacentElement('afterend', searchWrapper);
+  }
+
+  injectHomeLinks();
   injectTopLinks();
-  document.addEventListener('astro:after-swap', injectTopLinks);
+  moveSearchNextToTitle();
+  document.addEventListener('astro:after-swap', () => {
+    injectHomeLinks();
+    injectTopLinks();
+    moveSearchNextToTitle();
+  });
 </script>
 
 <style is:global>
+  @media (min-width: 50rem) {
+    .custom-header-wrapper .header {
+      grid-template-columns: max-content minmax(0, 1fr) auto;
+    }
+  }
+
+  .custom-header-wrapper .site-title {
+    flex-shrink: 0;
+  }
+
+  .custom-header-wrapper .title-wrapper {
+    gap: 0.5rem;
+  }
+
+  .home-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-right: 0.75rem;
+  }
+
+  .home-nav-links a {
+    color: var(--sl-color-text);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .home-nav-links a:hover {
+    text-decoration: underline;
+  }
+
+  .home-nav-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .home-nav-toggle {
+    padding: 0.25rem;
+    border: 0;
+    color: var(--sl-color-text);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .home-nav-menu {
+    position: absolute;
+    z-index: 20;
+    top: 100%;
+    left: 0;
+    min-width: 15rem;
+    max-width: min(22rem, 90vw);
+    margin: 0;
+    padding: 0.4rem;
+    list-style: none;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    background: var(--sl-color-bg-nav);
+    box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 0.2);
+  }
+
+  .home-nav-menu[hidden] {
+    display: none;
+  }
+
+  .home-nav-menu a {
+    display: block;
+    padding: 0.45rem 0.6rem;
+    white-space: normal;
+  }
+
   .top-nav-links {
     display: flex;
     align-items: center;
     gap: 1.25rem;
-    margin-left: 0.75rem;
+    margin-left: auto;
+    min-width: 0;
+    overflow-x: auto;
   }
 
   .top-nav-links a {
+    flex-shrink: 0;
     color: var(--sl-color-text);
     text-decoration: none;
     font-size: 0.92rem;
@@ -56,14 +260,27 @@ import Default from '@astrojs/starlight/components/Header.astro';
     transition: border-color 0.15s ease, background-color 0.15s ease;
   }
 
+  .top-nav-links .whiteboard-icon {
+    width: 1em;
+    height: 1em;
+    margin-left: 0.35em;
+    vertical-align: -0.15em;
+  }
+
   .top-nav-links a:hover {
     border-color: var(--paper-border-strong, var(--sl-color-text));
     background-color: var(--sl-color-bg-inline-code);
   }
 
-  /* En pantallas muy pequeñas ocultamos el texto largo para no tapar el título */
-  @media (max-width: 50rem) {
+  /* Oculta enlaces externos cuando no hay espacio para el título, la búsqueda y la navegación. */
+  @media (max-width: 80rem) {
     .top-nav-links {
+      display: none;
+    }
+  }
+
+  @media (max-width: 50rem) {
+    .home-nav-links {
       display: none;
     }
   }
