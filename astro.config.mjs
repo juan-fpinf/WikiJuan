@@ -6,7 +6,7 @@ import rehypeKatex from "rehype-katex";
 
 export default defineConfig({
   site: "https://juan-fpinf.github.io",
-  base: "/temario-virtual",
+  base: "/WikiJuan",
   markdown: unified({
     remarkPlugins: [remarkMath],
     rehypePlugins: [rehypeKatex],

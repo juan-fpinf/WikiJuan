@@ -18,36 +18,36 @@ const isObs = path.includes('/herramientas/osbstudio');
 const isOtros = path.includes('/herramientas/otros');
 
 let moduleTitle = '';
-let moduleHome = '/temario-virtual/';
+let moduleHome = '/WikiJuan/';
 let sectionLabel = 'Módulo activo';
 
 if (isPython) {
   moduleTitle = 'Análisis de datos con Python';
-  moduleHome = '/temario-virtual/curs-esp/adp/';
+  moduleHome = '/WikiJuan/curs-esp/adp/';
 } else if (isMarcas) {
   moduleTitle = 'Lenguajes de marcas';
-  moduleHome = '/temario-virtual/fpsuperior/lmsgi/areas/';
+  moduleHome = '/WikiJuan/fpsuperior/lmsgi/areas/';
 } else if (isDigitalizacion) {
   moduleTitle = 'Digitalización aplicada a los sectores productivos';
-  moduleHome = '/temario-virtual/fpsuperior/dasp/';
+  moduleHome = '/WikiJuan/fpsuperior/dasp/';
 } else if (isBigData) {
   moduleTitle = 'Sistemas de Big Data';
-  moduleHome = '/temario-virtual/curs-esp/sbd/';
+  moduleHome = '/WikiJuan/curs-esp/sbd/';
 } else if (isVscode) {
   moduleTitle = 'Visual Studio Code';
-  moduleHome = '/temario-virtual/herramientas/vscode/';
+  moduleHome = '/WikiJuan/herramientas/vscode/';
   sectionLabel = 'Herramienta activa';
 } else if (isGithub) {
   moduleTitle = 'GitHub';
-  moduleHome = '/temario-virtual/herramientas/github/';
+  moduleHome = '/WikiJuan/herramientas/github/';
   sectionLabel = 'Herramienta activa';
 } else if (isObs) {
   moduleTitle = 'OBS Studio';
-  moduleHome = '/temario-virtual/herramientas/osbstudio/';
+  moduleHome = '/WikiJuan/herramientas/osbstudio/';
   sectionLabel = 'Herramienta activa';
 } else if (isOtros) {
   moduleTitle = 'Otras herramientas';
-  moduleHome = '/temario-virtual/herramientas/otros/';
+  moduleHome = '/WikiJuan/herramientas/otros/';
   sectionLabel = 'Herramienta activa';
 }
 
