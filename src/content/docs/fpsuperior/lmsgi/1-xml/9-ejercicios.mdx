@@ -1,0 +1,240 @@
+---
+title: "9. Ejercicios de XML"
+description: "Ejercicios propuestos para practicar la creación, estructura y sintaxis de documentos XML."
+sidebar:
+  label: "9. Ejercicios"
+  order: 9
+---
+
+Practica lo aprendido en las secciones anteriores. Escribe cada documento en un editor (por ejemplo Visual Studio Code con **XML Tools**) y comprueba que está **bien formado**.
+
+## Bloque 1. Estructura básica
+
+### Ejercicio 1. Mi ficha personal
+
+Crea un documento XML con la declaración XML (versión 1.0, codificación UTF-8) y un elemento raíz `<persona>` que contenga los elementos `<nombre>`, `<apellidos>`, `<edad>` y `<ciudad>`.
+
+### Ejercicio 2. Agenda de contactos
+
+Crea una `<agenda>` con tres `<contacto>`. Cada contacto debe tener los elementos `<nombre>`, `<telefono>` y `<email>`.
+
+### Ejercicio 3. Colección de películas
+
+Crea un documento con raíz `<peliculas>` y al menos cuatro `<pelicula>`. Cada una tendrá `<titulo>`, `<director>`, `<anio>` y `<genero>`.
+
+## Bloque 2. Atributos
+
+### Ejercicio 4. Libros con identificador
+
+Modifica el ejercicio de la biblioteca para que cada `<libro>` tenga un atributo `id` y un atributo `idioma`. El título y el autor seguirán siendo elementos.
+
+### Ejercicio 5. Precios con moneda
+
+Crea un `<catalogo>` de cinco productos en el que el precio sea un elemento con un atributo `moneda` (por ejemplo, `EUR` o `USD`).
+
+### Ejercicio 6. Elementos o atributos
+
+Dado este fragmento, reescríbelo una vez usando solo elementos y otra vez usando atributos para los metadatos. Razona cuál te parece más adecuado.
+
+```text
+Alumno: Marta López, DNI 12345678A, curso 1DAW, nota media 8,5
+```
+
+## Bloque 3. Jerarquía y anidamiento
+
+### Ejercicio 7. Instituto
+
+Crea un documento `<instituto>` con dos `<ciclo>`. Cada ciclo contiene varios `<modulo>` y cada módulo varios `<alumno>`.
+
+### Ejercicio 8. Menú de restaurante
+
+Crea un `<menu>` con las categorías `<entrantes>`, `<principales>` y `<postres>`. Cada categoría tendrá al menos dos `<plato>` con nombre, precio y un atributo `vegetariano` (`si` o `no`).
+
+### Ejercicio 9. Árbol genealógico
+
+Representa en XML una familia de tres generaciones anidando elementos `<persona>`. Cada persona tendrá un atributo `nombre` y podrá contener a sus hijos.
+
+## Bloque 4. Detectar y corregir errores
+
+Los siguientes documentos **no están bien formados**. Indica cuántos errores tiene cada uno y escribe la versión corregida.
+
+### Ejercicio 10
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<coche>
+  <marca>Seat</Marca>
+  <modelo>Ibiza
+</coche>
+```
+
+### Ejercicio 11
+
+```xml
+<alumnos>
+  <alumno nombre=Luis edad="19">
+    <nota>7</nota>
+  </alumno>
+</alumnos>
+<profesor>Ana</profesor>
+```
+
+### Ejercicio 12
+
+```xml
+<libro>
+  <titulo>Cuentos & leyendas</titulo>
+  <autor>
+    <nombre>Gustavo</nombre>
+  </libro>
+  </autor>
+</libro>
+```
+
+### Ejercicio 13
+
+```xml
+<1pedido>
+  <cliente id="7" id="8">Pablo</cliente>
+  <fecha>2024-01-15</fecha>
+</1pedido>
+```
+
+## Bloque 5. Caracteres especiales, comentarios y CDATA
+
+### Ejercicio 14. Caracteres especiales
+
+Escribe un elemento `<condicion>` cuyo contenido sea exactamente: `5 < 10 & 10 > 3`. Usa entidades.
+
+### Ejercicio 15. Código dentro de XML
+
+Crea un elemento `<script>` que contenga el siguiente código sin usar entidades, empleando una sección CDATA:
+
+```text
+if (a < b && b > 0) { alert("Hola"); }
+```
+
+### Ejercicio 16. Documentación
+
+Añade comentarios a tu agenda del ejercicio 2: uno general al inicio y otro antes de cada contacto.
+
+## Bloque 6. Ejercicios de diseño
+
+### Ejercicio 17. Biblioteca de aula
+
+Diseña una estructura XML para gestionar los préstamos de una biblioteca: libros, socios y préstamos (con fechas de inicio y devolución). Decide qué datos serán elementos y cuáles atributos.
+
+### Ejercicio 18. Horario semanal
+
+Diseña un horario de clase con días, franjas horarias, módulos y aula.
+
+### Ejercicio 19. Receta de cocina
+
+Crea una receta con título, tiempo de preparación (con unidad), lista de ingredientes con cantidad y unidad, y pasos numerados.
+
+### Ejercicio 20. Tienda online
+
+Diseña un pedido con datos del cliente, dirección de envío, varias líneas de pedido (producto, cantidad, precio unitario) y el total.
+
+## Bloque 7. Ejercicios adicionales
+
+### Ejercicio 21. Lista de libros
+
+Crea un documento XML que represente una lista de libros. Cada libro debe tener los siguientes atributos: título, autor y año de publicación. Incluye al menos tres libros en la lista.
+
+### Ejercicio 22. Catálogo de productos electrónicos
+
+Crea un documento XML que represente un catálogo de productos electrónicos. Cada producto debe tener los siguientes elementos: nombre, descripción, precio y una lista de características. Cada característica debe tener un nombre y un valor asociado. Incluye al menos dos productos en el catálogo, cada uno con diferentes características.
+
+### Ejercicio 23. Empleados de una empresa
+
+A partir de la siguiente tabla, crea un documento XML que represente la información de los empleados de una empresa.
+
+| Nombre | Apellido | Edad | Departamento | Cargo |
+| :--- | :--- | :---: | :--- | :--- |
+| Ana | García | 30 | Ventas | Ejecutivo de ventas |
+| Luis | Rodríguez | 45 | Finanzas | Analista financiero |
+| María | López | 28 | Marketing | Especialista en redes sociales |
+
+*Tabla 1. Empleados de una empresa*
+
+### Ejercicio 24. Sistema de gestión de productos
+
+Imagina que estás desarrollando un sistema de gestión de productos para una tienda en línea. Crea un archivo XML que represente al menos 5 productos, incluyendo para cada uno:
+
+1. Código único del producto.
+2. Nombre del producto.
+3. Descripción del producto.
+4. Precio del producto.
+5. Categoría del producto.
+6. Disponibilidad del producto (en stock o agotado).
+7. Imagen del producto (URL de la imagen).
+
+Sigue las mejores prácticas de estructura XML y utiliza etiquetas y atributos apropiados.
+
+### Ejercicio 25. Librería bien formada
+
+Indica los errores y corrige el siguiente documento XML para que esté bien formado:
+
+```xml
+<libreria>
+  <libro genero=Ciencia Ficción>
+    <titulo>La Fundación</titulo>
+    <autor>Isaac Asimov</autor>
+    <precio>25.99</precio>
+    <disponible>si</disponible>
+  </libro>
+  <libro genero=»Fantasía»>
+    <titulo>Juego de Tronos</titulo>
+    <autor>George R.R. Martin</escritor>
+    <precio>29.99</coste>
+    <disponible>no</disponible>
+  </libro>
+  <libro genero="Aventura">
+    <titulo>La isla del tesoro</titulo>
+    <autor>Robert Louis Stevenson</autor>
+    <price>18.99</price>
+    <disponible>si</disponible>
+  </libro>
+</libreria>
+```
+
+### Ejercicio 26. Libros con estilo
+
+Dado el documento XML siguiente:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="estilos.css"?>
+<libros>
+  <libro>
+    <titulo>Usabilidad: Diseño de Experiencia de Usuario</titulo>
+    <autor>Steve Krug</autor>
+    <genero>Usabilidad</genero>
+    <anio>2018</anio>
+  </libro>
+  <libro>
+    <titulo>No me hagas pensar</titulo>
+    <autor>Steve Krug</autor>
+    <genero>Usabilidad</genero>
+    <anio>2015</anio>
+  </libro>
+  <libro>
+    <titulo>La usabilidad ¡Sí importa!</titulo>
+    <autor>Rolf Molich</autor>
+    <genero>Usabilidad</genero>
+    <anio>2019</anio>
+  </libro>
+</libros>
+```
+
+Define los siguientes estilos CSS:
+
+1. Aplicar un fondo azul claro a los títulos de los libros.
+2. Aplicar un color de texto rojo al autor de cada libro.
+3. Aplicar un estilo de fuente cursiva a los géneros de los libros.
+4. Aplicar un tamaño de fuente más grande al año de publicación de cada libro.
+
+---
+
+Cuando termines, comprueba tus respuestas con un analizador o con la extensión de XML de tu editor. Después consulta las soluciones: [10. Soluciones de los ejercicios de XML](/WikiJuan/fpsuperior/lmsgi/1-xml/10-ejercicios_resueltos_xml/).

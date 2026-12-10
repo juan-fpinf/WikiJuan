@@ -1,0 +1,93 @@
+---
+title: 4. Extensiones de VS Code para Python
+description: Extensiones necesarias y recomendadas de Visual Studio Code para programar y analizar datos con Python.
+sidebar:
+  label: 4. Extensiones de VS Code
+  order: 4
+---
+
+Las extensiones amplían las funciones de VS Code. Se instalan desde el panel de **Extensiones** (`Ctrl + Shift + X`) buscando su nombre; conviene elegir las publicadas por el editor oficial indicado.
+
+## 4.1. Extensiones imprescindibles
+
+| Extensión | Editor | Para qué sirve |
+| :--- | :--- | :--- |
+| **Python** | Microsoft | Soporte base: ejecución, depuración, selección de intérprete y pruebas. |
+| **Pylance** | Microsoft | Autocompletado, información de tipos, navegación por el código y detección de errores. Se instala junto con *Python*. |
+| **Jupyter** | Microsoft | Cuadernos `.ipynb` dentro de VS Code, con visor de variables y gráficos. |
+
+## 4.2. Extensiones muy útiles
+
+| Extensión | Editor | Para qué sirve |
+| :--- | :--- | :--- |
+| **Python Debugger** | Microsoft | Depurar con puntos de interrupción, ejecución paso a paso e inspección de variables. |
+| **Data Wrangler** | Microsoft | Explorar, limpiar y transformar DataFrames de Pandas con una interfaz visual. |
+| **Rainbow CSV** | mechatroner | Colorea las columnas de los archivos CSV y permite consultarlos. |
+| **Excel Viewer** | GrapeCity | Visualiza archivos de hoja de cálculo y CSV como tablas. |
+| **Ruff** | Astral Software | Analizador de código (*linter*) y formateador muy rápido. |
+| **autoDocstring** | Nils Werner | Genera plantillas de documentación para funciones. |
+| **Error Lens** | Alexander | Muestra los errores y avisos en la misma línea del código. |
+| **indent-rainbow** | oderwat | Colorea la indentación, útil en un lenguaje que la usa como sintaxis. |
+
+## 4.3. Extensiones generales de apoyo
+
+| Extensión | Editor | Para qué sirve |
+| :--- | :--- | :--- |
+| **GitLens** | GitKraken | Información de Git en el editor (historial, autoría de líneas). |
+| **Markdown All in One** | Yu Zhang | Atajos y vista previa para documentación en Markdown. |
+| **Spanish Language Pack** | Microsoft | Interfaz de VS Code en español. |
+| **Material Icon Theme** | Philipp Kief | Iconos por tipo de archivo para localizarlos más rápido. |
+
+## 4.4. Instalar extensiones desde la terminal
+
+```bash
+code --install-extension ms-python.python
+code --install-extension ms-python.vscode-pylance
+code --install-extension ms-toolsai.jupyter
+code --install-extension charliermarsh.ruff
+```
+
+Para ver las extensiones instaladas:
+
+```bash
+code --list-extensions
+```
+
+## 4.5. Configuración recomendada
+
+Puedes ajustar VS Code en **Archivo > Preferencias > Configuración** o editando `settings.json` (`Ctrl + Shift + P` y *Preferences: Open User Settings (JSON)*):
+
+```json
+{
+  "editor.formatOnSave": true,
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.tabSize": 4
+  },
+  "python.analysis.typeCheckingMode": "basic",
+  "files.autoSave": "afterDelay"
+}
+```
+
+## 4.6. Atajos útiles
+
+| Acción | Atajo |
+| :--- | :--- |
+| Paleta de comandos | `Ctrl + Shift + P` |
+| Abrir terminal integrada | `` Ctrl + ` `` |
+| Ejecutar archivo Python | Botón **▶** o `Ctrl + F5` |
+| Ejecutar celda de Jupyter | `Shift + Enter` |
+| Formatear documento | `Shift + Alt + F` |
+| Ir a la definición | `F12` |
+| Renombrar símbolo | `F2` |
+
+## 4.7. Consejos
+
+* Instala solo las extensiones que necesites: demasiadas ralentizan el editor.
+* Comprueba que el editor (*publisher*) es el oficial antes de instalar.
+* Usa **perfiles** de VS Code para separar la configuración de análisis de datos de otros proyectos.
+* Si algo falla tras instalar una extensión, ejecuta *Developer: Reload Window*.
+
+---
+
+En la siguiente sección repasaremos el vocabulario básico del módulo: [5. Definiciones](/WikiJuan/curs-esp/adp/0-fundamentos-python/5-definiciones/).

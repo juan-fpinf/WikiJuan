@@ -1,0 +1,366 @@
+---
+title: 8. Soluciones de los ejercicios de Python
+description: Soluciones de los ejercicios básicos de iniciación a Python.
+sidebar:
+  label: 8. Soluciones
+  order: 8
+---
+
+Soluciones de los ejercicios de [7. Ejercicios de iniciación a Python](/WikiJuan/curs-esp/adp/1-python/7-ejercicios/). Existen otras formas válidas de resolverlos.
+
+## Bloque 1. Salida, variables y operadores
+
+### Ejercicio 1
+
+```python
+print("¡Hola, mundo!")
+```
+
+### Ejercicio 2
+
+```python
+nombre = "Ana"
+edad = 21
+ciudad = "Valencia"
+
+print(f"Me llamo {nombre}, tengo {edad} años y vivo en {ciudad}.")
+```
+
+### Ejercicio 3
+
+```python
+a = 17
+b = 5
+
+print("Suma:", a + b)
+print("Resta:", a - b)
+print("Multiplicación:", a * b)
+print("División:", a / b)
+print("División entera:", a // b)
+print("Resto:", a % b)
+print("Potencia:", a ** b)
+```
+
+### Ejercicio 4
+
+```python
+base = float(input("Base: "))
+altura = float(input("Altura: "))
+
+print("Área:", base * altura)
+print("Perímetro:", 2 * (base + altura))
+```
+
+### Ejercicio 5
+
+```python
+celsius = float(input("Temperatura en °C: "))
+fahrenheit = celsius * 9 / 5 + 32
+
+print(f"{celsius} °C son {fahrenheit:.1f} °F")
+```
+
+## Bloque 2. Condicionales
+
+### Ejercicio 6
+
+```python
+numero = int(input("Número: "))
+
+if numero % 2 == 0:
+    print("Es par")
+else:
+    print("Es impar")
+```
+
+### Ejercicio 7
+
+```python
+a = float(input("Primer número: "))
+b = float(input("Segundo número: "))
+c = float(input("Tercer número: "))
+
+if a >= b and a >= c:
+    mayor = a
+elif b >= c:
+    mayor = b
+else:
+    mayor = c
+
+print("El mayor es", mayor)
+```
+
+Alternativa con la función `max`: `print(max(a, b, c))`.
+
+### Ejercicio 8
+
+```python
+nota = float(input("Nota (0-10): "))
+
+if nota < 0 or nota > 10:
+    print("Error: la nota debe estar entre 0 y 10")
+elif nota < 5:
+    print("Suspenso")
+elif nota < 7:
+    print("Aprobado")
+elif nota < 9:
+    print("Notable")
+else:
+    print("Sobresaliente")
+```
+
+## Bloque 3. Bucles
+
+### Ejercicio 9
+
+```python
+for i in range(10, 0, -1):
+    print(i)
+print("¡Despegue!")
+```
+
+### Ejercicio 10
+
+```python
+numero = int(input("Número: "))
+
+for i in range(1, 11):
+    print(f"{numero} x {i} = {numero * i}")
+```
+
+### Ejercicio 11
+
+```python
+suma = 0
+numero = int(input("Número (0 para terminar): "))
+
+while numero != 0:
+    suma += numero
+    numero = int(input("Número (0 para terminar): "))
+
+print("Suma total:", suma)
+```
+
+### Ejercicio 12
+
+```python
+numero = int(input("Número entero positivo: "))
+es_primo = numero > 1
+
+for divisor in range(2, int(numero ** 0.5) + 1):
+    if numero % divisor == 0:
+        es_primo = False
+        break
+
+if es_primo:
+    print(f"{numero} es primo")
+else:
+    print(f"{numero} no es primo")
+```
+
+## Bloque 4. Listas y diccionarios
+
+### Ejercicio 13
+
+```python
+notas = [7, 4.5, 8, 9.5, 6, 3]
+
+print("Cantidad:", len(notas))
+print("Máxima:", max(notas))
+print("Mínima:", min(notas))
+print("Suma:", sum(notas))
+print("Media:", sum(notas) / len(notas))
+```
+
+### Ejercicio 14
+
+Con un bucle:
+
+```python
+notas = [7, 4.5, 8, 9.5, 6, 3]
+aprobadas = []
+
+for nota in notas:
+    if nota >= 5:
+        aprobadas.append(nota)
+
+print(aprobadas)
+```
+
+Con una comprensión de listas:
+
+```python
+aprobadas = [nota for nota in notas if nota >= 5]
+print(aprobadas)
+```
+
+### Ejercicio 15
+
+```python
+agenda = {
+    "Ana": "600111222",
+    "Luis": "600333444",
+    "María": "600555666",
+}
+
+nombre = input("Nombre: ")
+
+if nombre in agenda:
+    print("Teléfono:", agenda[nombre])
+else:
+    print("Contacto no encontrado")
+```
+
+### Ejercicio 16
+
+```python
+frase = input("Frase: ").lower()
+contador = {}
+
+for palabra in frase.split():
+    contador[palabra] = contador.get(palabra, 0) + 1
+
+for palabra, veces in contador.items():
+    print(palabra, veces)
+```
+
+## Bloque 5. Funciones
+
+### Ejercicio 17
+
+```python
+def saludar(nombre):
+    return f"Hola, {nombre}"
+
+
+print(saludar("Ana"))
+print(saludar("Luis"))
+```
+
+### Ejercicio 18
+
+```python
+def calcular_precio_final(precio, iva=0.21):
+    return precio * (1 + iva)
+
+
+print(calcular_precio_final(100))          # 121.0
+print(calcular_precio_final(100, 0.10))    # 110.0
+```
+
+### Ejercicio 19
+
+```python
+def media(valores):
+    if len(valores) == 0:
+        return None
+    return sum(valores) / len(valores)
+
+
+print(media([4, 8, 6]))   # 6.0
+print(media([]))          # None
+```
+
+### Ejercicio 20
+
+```python
+def es_palindromo(texto):
+    limpio = texto.lower().replace(" ", "")
+    return limpio == limpio[::-1]
+
+
+print(es_palindromo("Anita lava la tina"))   # True
+print(es_palindromo("Python"))               # False
+```
+
+## Bloque 6. Gestión de errores
+
+### Ejercicio 21
+
+```python
+try:
+    numero = int(input("Número entero: "))
+    print("Has escrito", numero)
+except ValueError:
+    print("Error: debes escribir un número entero")
+```
+
+### Ejercicio 22
+
+```python
+try:
+    a = float(input("Dividendo: "))
+    b = float(input("Divisor: "))
+    print("Resultado:", a / b)
+except ValueError:
+    print("Error: debes escribir números")
+except ZeroDivisionError:
+    print("Error: no se puede dividir entre cero")
+```
+
+## Bloque 7. Retos
+
+### Ejercicio 23
+
+```python
+import random
+
+secreto = random.randint(1, 20)
+intentos = 0
+
+while True:
+    try:
+        intento = int(input("Adivina el número (1-20): "))
+    except ValueError:
+        print("Escribe un número entero")
+        continue
+
+    intentos += 1
+
+    if intento < secreto:
+        print("El número es mayor")
+    elif intento > secreto:
+        print("El número es menor")
+    else:
+        print(f"¡Correcto! Lo has adivinado en {intentos} intentos")
+        break
+```
+
+### Ejercicio 24
+
+```python
+try:
+    a = float(input("Primer número: "))
+    b = float(input("Segundo número: "))
+    operacion = input("Operación (+, -, *, /): ")
+
+    if operacion == "+":
+        print("Resultado:", a + b)
+    elif operacion == "-":
+        print("Resultado:", a - b)
+    elif operacion == "*":
+        print("Resultado:", a * b)
+    elif operacion == "/":
+        if b == 0:
+            print("Error: no se puede dividir entre cero")
+        else:
+            print("Resultado:", a / b)
+    else:
+        print("Operación no válida")
+except ValueError:
+    print("Error: debes escribir números")
+```
+
+### Ejercicio 25
+
+```python
+for i in range(1, 51):
+    if i % 15 == 0:
+        print("FizzBuzz")
+    elif i % 3 == 0:
+        print("Fizz")
+    elif i % 5 == 0:
+        print("Buzz")
+    else:
+        print(i)
+```

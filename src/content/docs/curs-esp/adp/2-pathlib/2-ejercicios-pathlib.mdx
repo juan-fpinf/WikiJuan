@@ -1,0 +1,122 @@
+---
+title: 2. Ejercicios de pathlib
+description: Ejercicios para practicar el manejo de rutas, carpetas y archivos con la biblioteca pathlib.
+sidebar:
+  label: 2. Ejercicios
+  order: 2
+---
+
+Resuelve los ejercicios en un archivo `.py` dentro de tu entorno virtual. Para no afectar a tus archivos reales, trabaja siempre dentro de una carpeta de pruebas llamada `practica_pathlib`. Después compara con las [soluciones](/WikiJuan/curs-esp/adp/2-pathlib/3-soluciones-pathlib/).
+
+## Bloque 1. Crear y analizar rutas
+
+### Ejercicio 1. Directorios importantes
+
+Muestra el directorio de trabajo actual y la carpeta personal del usuario.
+
+### Ejercicio 2. Unir rutas
+
+Construye, usando el operador `/`, la ruta `practica_pathlib/data/ventas/2024/enero.csv` y muéstrala.
+
+### Ejercicio 3. Partes de una ruta
+
+Dada la ruta `practica_pathlib/informes/resumen.final.pdf`, muestra su nombre, su nombre sin extensión, su extensión, todas sus extensiones, su carpeta padre y sus partes.
+
+### Ejercicio 4. Modificar rutas
+
+A partir de `practica_pathlib/data/ventas.csv`, obtén y muestra:
+
+1. La misma ruta con extensión `.xlsx`.
+2. La misma carpeta pero con el nombre de archivo `compras.csv`.
+
+### Ejercicio 5. Ruta absoluta
+
+Convierte la ruta relativa `practica_pathlib/data/ventas.csv` en absoluta y, a continuación, obtén de nuevo la ruta relativa respecto al directorio de trabajo actual.
+
+## Bloque 2. Carpetas y archivos
+
+### Ejercicio 6. Estructura de un proyecto
+
+Crea la estructura siguiente dentro de `practica_pathlib` (el programa no debe fallar si se ejecuta dos veces):
+
+```text
+practica_pathlib/
+└── proyecto/
+    ├── data/
+    ├── src/
+    └── notebooks/
+```
+
+### Ejercicio 7. Escribir y leer
+
+Crea el archivo `practica_pathlib/proyecto/data/notas.txt` con tres líneas de texto. Después léelo y muéstralo por pantalla.
+
+### Ejercicio 8. Comprobaciones
+
+Comprueba, para `proyecto/data/notas.txt`, `proyecto/data` y `proyecto/inexistente.txt`, si existen y si son archivo o carpeta. Muestra un mensaje claro para cada caso.
+
+### Ejercicio 9. Añadir contenido
+
+Añade dos líneas más a `notas.txt` sin borrar lo que ya contiene y muestra el número total de líneas.
+
+## Bloque 3. Recorrer carpetas
+
+### Ejercicio 10. Archivos de prueba
+
+Crea en `practica_pathlib/proyecto/data` los archivos `ventas.csv`, `compras.csv`, `informe.txt` y `foto.png` (pueden estar vacíos) y, dentro de una subcarpeta `archivo`, los archivos `ventas_2023.csv` y `ventas_2022.csv`.
+
+### Ejercicio 11. Listar contenido
+
+Muestra el contenido de `practica_pathlib/proyecto/data` indicando para cada elemento si es archivo o carpeta, ordenado por nombre.
+
+### Ejercicio 12. Buscar con patrones
+
+Con los archivos del ejercicio 10:
+
+1. Muestra los archivos `.csv` que hay directamente en `data`.
+2. Muestra todos los `.csv` incluidos los de las subcarpetas.
+3. Muestra los archivos cuyo nombre empiece por `ventas`.
+
+### Ejercicio 13. Tamaño de los archivos
+
+Escribe algo de texto en `ventas.csv` y `compras.csv` y muestra el nombre y el tamaño en bytes de cada archivo de `data`.
+
+### Ejercicio 14. Contador por extensión
+
+Recorre todo `practica_pathlib` de forma recursiva y cuenta cuántos archivos hay de cada extensión. Muestra el resultado con un diccionario.
+
+## Bloque 4. Renombrar, mover y eliminar
+
+### Ejercicio 15. Renombrar
+
+Renombra `informe.txt` como `informe_final.txt`.
+
+### Ejercicio 16. Mover
+
+Crea la carpeta `practica_pathlib/proyecto/imagenes` y mueve `foto.png` a ella.
+
+### Ejercicio 17. Eliminar
+
+Elimina `informe_final.txt` sin que el programa falle si el archivo ya no existe. Después elimina la carpeta `notebooks`, que está vacía.
+
+## Bloque 5. Retos
+
+### Ejercicio 18. Función `archivo_mas_grande`
+
+Define una función `archivo_mas_grande(carpeta)` que reciba una ruta y devuelva el archivo de mayor tamaño de esa carpeta (sin subcarpetas) o `None` si no hay archivos.
+
+### Ejercicio 19. Organizar por extensión
+
+Crea una función `organizar(carpeta)` que mueva cada archivo de una carpeta a una subcarpeta con el nombre de su extensión (por ejemplo, los `.csv` a `csv/`). Los archivos sin extensión se mueven a `otros/`.
+
+### Ejercicio 20. Copia de seguridad
+
+Escribe un programa que cree la carpeta `practica_pathlib/backup` y copie en ella todos los archivos `.csv` de `proyecto/data`, añadiendo `_copia` al nombre (`ventas.csv` → `ventas_copia.csv`). Pista: `shutil.copy`.
+
+### Ejercicio 21. Leer con Pandas
+
+Crea un archivo `ventas.csv` con una cabecera y tres filas de datos, léelo con Pandas pasando un objeto `Path` y guarda un resumen en `practica_pathlib/resultados/resumen.csv`, creando la carpeta si es necesario.
+
+---
+
+Cuando termines, consulta las soluciones: [3. Soluciones de pathlib](/WikiJuan/curs-esp/adp/2-pathlib/3-soluciones-pathlib/).

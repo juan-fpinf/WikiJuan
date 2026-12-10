@@ -1,0 +1,638 @@
+---
+title: "10. Soluciones de los ejercicios de XML"
+description: "Soluciones de los ejercicios de XML: estructura, atributos, jerarquía, corrección de errores, CDATA, diseño y estilos CSS."
+sidebar:
+  label: "10. Soluciones"
+  order: 10
+---
+
+Soluciones de los ejercicios de la sección [9. Ejercicios de XML](/WikiJuan/fpsuperior/lmsgi/1-xml/9-ejercicios/). Recuerda que en los ejercicios de diseño existen varias soluciones válidas.
+
+## Bloque 1. Estructura básica
+
+### Ejercicio 1
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<persona>
+  <nombre>Laura</nombre>
+  <apellidos>Pérez Gómez</apellidos>
+  <edad>21</edad>
+  <ciudad>Valencia</ciudad>
+</persona>
+```
+
+### Ejercicio 2
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<agenda>
+  <contacto>
+    <nombre>Ana</nombre>
+    <telefono>600111222</telefono>
+    <email>ana@ejemplo.com</email>
+  </contacto>
+  <contacto>
+    <nombre>Luis</nombre>
+    <telefono>600333444</telefono>
+    <email>luis@ejemplo.com</email>
+  </contacto>
+  <contacto>
+    <nombre>María</nombre>
+    <telefono>600555666</telefono>
+    <email>maria@ejemplo.com</email>
+  </contacto>
+</agenda>
+```
+
+### Ejercicio 3
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<peliculas>
+  <pelicula>
+    <titulo>El padrino</titulo>
+    <director>Francis Ford Coppola</director>
+    <anio>1972</anio>
+    <genero>Drama</genero>
+  </pelicula>
+  <pelicula>
+    <titulo>Blade Runner</titulo>
+    <director>Ridley Scott</director>
+    <anio>1982</anio>
+    <genero>Ciencia ficción</genero>
+  </pelicula>
+  <pelicula>
+    <titulo>El laberinto del fauno</titulo>
+    <director>Guillermo del Toro</director>
+    <anio>2006</anio>
+    <genero>Fantasía</genero>
+  </pelicula>
+  <pelicula>
+    <titulo>Mar adentro</titulo>
+    <director>Alejandro Amenábar</director>
+    <anio>2004</anio>
+    <genero>Drama</genero>
+  </pelicula>
+</peliculas>
+```
+
+## Bloque 2. Atributos
+
+### Ejercicio 4
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<biblioteca>
+  <libro id="1" idioma="es">
+    <titulo>El Quijote</titulo>
+    <autor>Miguel de Cervantes</autor>
+  </libro>
+  <libro id="2" idioma="en">
+    <titulo>1984</titulo>
+    <autor>George Orwell</autor>
+  </libro>
+</biblioteca>
+```
+
+### Ejercicio 5
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<catalogo>
+  <producto>
+    <nombre>Teclado</nombre>
+    <precio moneda="EUR">29.90</precio>
+  </producto>
+  <producto>
+    <nombre>Ratón</nombre>
+    <precio moneda="EUR">15.50</precio>
+  </producto>
+  <producto>
+    <nombre>Monitor</nombre>
+    <precio moneda="USD">149.00</precio>
+  </producto>
+  <producto>
+    <nombre>Webcam</nombre>
+    <precio moneda="EUR">39.99</precio>
+  </producto>
+  <producto>
+    <nombre>Auriculares</nombre>
+    <precio moneda="USD">59.00</precio>
+  </producto>
+</catalogo>
+```
+
+### Ejercicio 6
+
+Solo con elementos:
+
+```xml
+<alumno>
+  <nombre>Marta López</nombre>
+  <dni>12345678A</dni>
+  <curso>1DAW</curso>
+  <notaMedia>8.5</notaMedia>
+</alumno>
+```
+
+Con atributos para los metadatos:
+
+```xml
+<alumno dni="12345678A" curso="1DAW">
+  <nombre>Marta López</nombre>
+  <notaMedia>8.5</notaMedia>
+</alumno>
+```
+
+La segunda opción es más habitual: el DNI y el curso funcionan como identificadores o metadatos, mientras que el nombre y la nota son los datos del alumno. Ambas son válidas siempre que se aplique el mismo criterio en todo el documento.
+
+## Bloque 3. Jerarquía y anidamiento
+
+### Ejercicio 7
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<instituto>
+  <ciclo nombre="DAW">
+    <modulo nombre="Lenguajes de marcas">
+      <alumno>Ana</alumno>
+      <alumno>Luis</alumno>
+    </modulo>
+    <modulo nombre="Bases de datos">
+      <alumno>Ana</alumno>
+      <alumno>María</alumno>
+    </modulo>
+  </ciclo>
+  <ciclo nombre="ASIR">
+    <modulo nombre="Redes">
+      <alumno>Pablo</alumno>
+      <alumno>Sara</alumno>
+    </modulo>
+    <modulo nombre="Sistemas operativos">
+      <alumno>Pablo</alumno>
+      <alumno>Elena</alumno>
+    </modulo>
+  </ciclo>
+</instituto>
+```
+
+### Ejercicio 8
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<menu>
+  <entrantes>
+    <plato vegetariano="si">
+      <nombre>Ensalada mixta</nombre>
+      <precio>6.50</precio>
+    </plato>
+    <plato vegetariano="no">
+      <nombre>Croquetas de jamón</nombre>
+      <precio>7.00</precio>
+    </plato>
+  </entrantes>
+  <principales>
+    <plato vegetariano="no">
+      <nombre>Merluza a la plancha</nombre>
+      <precio>14.00</precio>
+    </plato>
+    <plato vegetariano="si">
+      <nombre>Risotto de setas</nombre>
+      <precio>12.50</precio>
+    </plato>
+  </principales>
+  <postres>
+    <plato vegetariano="si">
+      <nombre>Tarta de queso</nombre>
+      <precio>5.00</precio>
+    </plato>
+    <plato vegetariano="si">
+      <nombre>Fruta del tiempo</nombre>
+      <precio>3.50</precio>
+    </plato>
+  </postres>
+</menu>
+```
+
+### Ejercicio 9
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<persona nombre="Antonio">
+  <persona nombre="Carmen">
+    <persona nombre="Lucía"/>
+    <persona nombre="Javier"/>
+  </persona>
+  <persona nombre="Miguel">
+    <persona nombre="Sofía"/>
+  </persona>
+</persona>
+```
+
+## Bloque 4. Detectar y corregir errores
+
+### Ejercicio 10
+
+Errores (2):
+
+1. `<marca>` se cierra con `</Marca>`: XML distingue mayúsculas y minúsculas.
+2. `<modelo>` no se cierra.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<coche>
+  <marca>Seat</marca>
+  <modelo>Ibiza</modelo>
+</coche>
+```
+
+### Ejercicio 11
+
+Errores (2):
+
+1. El valor del atributo `nombre` no está entre comillas.
+2. Hay dos elementos raíz (`<alumnos>` y `<profesor>`).
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<centro>
+  <alumnos>
+    <alumno nombre="Luis" edad="19">
+      <nota>7</nota>
+    </alumno>
+  </alumnos>
+  <profesor>Ana</profesor>
+</centro>
+```
+
+### Ejercicio 12
+
+Errores (3):
+
+1. El carácter `&` de `Cuentos & leyendas` debe escribirse como `&amp;`.
+2. `</libro>` cierra el elemento antes de cerrar `<autor>`: las etiquetas se solapan.
+3. Hay una etiqueta `</autor>` sobrante tras cerrar el libro.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<libro>
+  <titulo>Cuentos &amp; leyendas</titulo>
+  <autor>
+    <nombre>Gustavo</nombre>
+  </autor>
+</libro>
+```
+
+### Ejercicio 13
+
+Errores (2):
+
+1. El nombre `1pedido` empieza por un dígito.
+2. El elemento `<cliente>` repite el atributo `id`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<pedido>
+  <cliente id="7">Pablo</cliente>
+  <fecha>2024-01-15</fecha>
+</pedido>
+```
+
+## Bloque 5. Caracteres especiales, comentarios y CDATA
+
+### Ejercicio 14
+
+```xml
+<condicion>5 &lt; 10 &amp; 10 &gt; 3</condicion>
+```
+
+### Ejercicio 15
+
+```xml
+<script><![CDATA[
+  if (a < b && b > 0) { alert("Hola"); }
+]]></script>
+```
+
+### Ejercicio 16
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Agenda de contactos de la clase -->
+<agenda>
+  <!-- Primer contacto -->
+  <contacto>
+    <nombre>Ana</nombre>
+    <telefono>600111222</telefono>
+    <email>ana@ejemplo.com</email>
+  </contacto>
+  <!-- Segundo contacto -->
+  <contacto>
+    <nombre>Luis</nombre>
+    <telefono>600333444</telefono>
+    <email>luis@ejemplo.com</email>
+  </contacto>
+  <!-- Tercer contacto -->
+  <contacto>
+    <nombre>María</nombre>
+    <telefono>600555666</telefono>
+    <email>maria@ejemplo.com</email>
+  </contacto>
+</agenda>
+```
+
+## Bloque 6. Ejercicios de diseño
+
+### Ejercicio 17
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<biblioteca>
+  <libros>
+    <libro id="L1">
+      <titulo>El Quijote</titulo>
+      <autor>Miguel de Cervantes</autor>
+    </libro>
+    <libro id="L2">
+      <titulo>1984</titulo>
+      <autor>George Orwell</autor>
+    </libro>
+  </libros>
+  <socios>
+    <socio id="S1">
+      <nombre>Ana García</nombre>
+    </socio>
+    <socio id="S2">
+      <nombre>Luis Pérez</nombre>
+    </socio>
+  </socios>
+  <prestamos>
+    <prestamo libro="L1" socio="S1">
+      <fechaInicio>2024-03-01</fechaInicio>
+      <fechaDevolucion>2024-03-15</fechaDevolucion>
+    </prestamo>
+    <prestamo libro="L2" socio="S2">
+      <fechaInicio>2024-03-05</fechaInicio>
+      <fechaDevolucion>2024-03-19</fechaDevolucion>
+    </prestamo>
+  </prestamos>
+</biblioteca>
+```
+
+Los identificadores (`id`, `libro`, `socio`) son metadatos que relacionan los elementos, por eso se usan como atributos.
+
+### Ejercicio 18
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<horario>
+  <dia nombre="Lunes">
+    <clase inicio="08:00" fin="09:00">
+      <modulo>Lenguajes de marcas</modulo>
+      <aula>A12</aula>
+    </clase>
+    <clase inicio="09:00" fin="10:00">
+      <modulo>Bases de datos</modulo>
+      <aula>A12</aula>
+    </clase>
+  </dia>
+  <dia nombre="Martes">
+    <clase inicio="08:00" fin="10:00">
+      <modulo>Programación</modulo>
+      <aula>B03</aula>
+    </clase>
+  </dia>
+</horario>
+```
+
+### Ejercicio 19
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<receta>
+  <titulo>Tortilla de patatas</titulo>
+  <tiempoPreparacion unidad="minutos">45</tiempoPreparacion>
+  <ingredientes>
+    <ingrediente cantidad="500" unidad="g">Patatas</ingrediente>
+    <ingrediente cantidad="6" unidad="unidades">Huevos</ingrediente>
+    <ingrediente cantidad="1" unidad="unidad">Cebolla</ingrediente>
+    <ingrediente cantidad="100" unidad="ml">Aceite de oliva</ingrediente>
+  </ingredientes>
+  <pasos>
+    <paso numero="1">Pelar y cortar las patatas y la cebolla.</paso>
+    <paso numero="2">Freírlas a fuego lento y escurrirlas.</paso>
+    <paso numero="3">Mezclarlas con los huevos batidos.</paso>
+    <paso numero="4">Cuajar la tortilla por ambos lados.</paso>
+  </pasos>
+</receta>
+```
+
+### Ejercicio 20
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<pedido numero="2024-0015" fecha="2024-04-10">
+  <cliente>
+    <nombre>Pablo Ruiz</nombre>
+    <email>pablo@ejemplo.com</email>
+  </cliente>
+  <envio>
+    <calle>Calle Mayor 12</calle>
+    <ciudad>Madrid</ciudad>
+    <codigoPostal>28013</codigoPostal>
+  </envio>
+  <lineas>
+    <linea>
+      <producto>Teclado mecánico</producto>
+      <cantidad>1</cantidad>
+      <precioUnitario moneda="EUR">59.90</precioUnitario>
+    </linea>
+    <linea>
+      <producto>Ratón inalámbrico</producto>
+      <cantidad>2</cantidad>
+      <precioUnitario moneda="EUR">24.50</precioUnitario>
+    </linea>
+  </lineas>
+  <total moneda="EUR">108.90</total>
+</pedido>
+```
+
+## Bloque 7. Ejercicios adicionales
+
+### Ejercicio 21
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<libros>
+  <libro titulo="Cien años de soledad" autor="Gabriel García Márquez" año="1967" />
+  <libro titulo="1984" autor="George Orwell" año="1949" />
+  <libro titulo="El gran Gatsby" autor="F. Scott Fitzgerald" año="1925" />
+</libros>
+```
+
+### Ejercicio 22
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<catalogo>
+  <producto>
+    <nombre>Smartphone XYZ</nombre>
+    <descripcion>Un smartphone avanzado con excelentes características</descripcion>
+    <precio>499.99</precio>
+    <caracteristicas>
+      <caracteristica nombre="Pantalla">5.5 pulgadas</caracteristica>
+      <caracteristica nombre="Procesador">Snapdragon 855</caracteristica>
+      <caracteristica nombre="Memoria RAM">6 GB</caracteristica>
+    </caracteristicas>
+  </producto>
+  <producto>
+    <nombre>Tablet ABC</nombre>
+    <descripcion>Una tablet versátil para el trabajo y el entretenimiento</descripcion>
+    <precio>299.99</precio>
+    <caracteristicas>
+      <caracteristica nombre="Pantalla">10.1 pulgadas</caracteristica>
+      <caracteristica nombre="Procesador">Intel Core i5</caracteristica>
+      <caracteristica nombre="Memoria interna">128 GB</caracteristica>
+      <caracteristica nombre="Sistema operativo">Android 10</caracteristica>
+    </caracteristicas>
+  </producto>
+</catalogo>
+```
+
+### Ejercicio 23
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<empleados>
+  <empleado>
+    <nombre>Ana</nombre>
+    <apellido>García</apellido>
+    <edad>30</edad>
+    <departamento>Ventas</departamento>
+    <cargo>Ejecutivo de ventas</cargo>
+  </empleado>
+  <empleado>
+    <nombre>Luis</nombre>
+    <apellido>Rodríguez</apellido>
+    <edad>45</edad>
+    <departamento>Finanzas</departamento>
+    <cargo>Analista financiero</cargo>
+  </empleado>
+  <empleado>
+    <nombre>María</nombre>
+    <apellido>López</apellido>
+    <edad>28</edad>
+    <departamento>Marketing</departamento>
+    <cargo>Especialista en redes sociales</cargo>
+  </empleado>
+</empleados>
+```
+
+### Ejercicio 24
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<tienda>
+  <producto codigo="P001">
+    <nombre>Camiseta de manga corta</nombre>
+    <descripcion>Camiseta de algodón para hombre, color negro</descripcion>
+    <precio>19.99</precio>
+    <categoria>Ropa</categoria>
+    <disponibilidad>En stock</disponibilidad>
+    <imagen>https://ejemplo.com/imagen1.jpg</imagen>
+  </producto>
+  <producto codigo="P002">
+    <nombre>Pantalón vaquero</nombre>
+    <descripcion>Pantalón vaquero para mujer, corte recto</descripcion>
+    <precio>39.99</precio>
+    <categoria>Ropa</categoria>
+    <disponibilidad>En stock</disponibilidad>
+    <imagen>https://ejemplo.com/imagen2.jpg</imagen>
+  </producto>
+  <producto codigo="P003">
+    <nombre>Zapatillas deportivas</nombre>
+    <descripcion>Zapatillas deportivas unisex, color blanco</descripcion>
+    <precio>59.99</precio>
+    <categoria>Zapatos</categoria>
+    <disponibilidad>Agotado</disponibilidad>
+    <imagen>https://ejemplo.com/imagen3.jpg</imagen>
+  </producto>
+  <producto codigo="P004">
+    <nombre>Bolso de mano</nombre>
+    <descripcion>Bolso de mano para mujer, estilo elegante</descripcion>
+    <precio>29.99</precio>
+    <categoria>Accesorios</categoria>
+    <disponibilidad>En stock</disponibilidad>
+    <imagen>https://ejemplo.com/imagen4.jpg</imagen>
+  </producto>
+  <producto codigo="P005">
+    <nombre>Reloj de pulsera</nombre>
+    <descripcion>Reloj de pulsera unisex, correa de acero inoxidable</descripcion>
+    <precio>79.99</precio>
+    <categoria>Relojes</categoria>
+    <disponibilidad>En stock</disponibilidad>
+    <imagen>https://ejemplo.com/imagen5.jpg</imagen>
+  </producto>
+</tienda>
+```
+
+### Ejercicio 25
+
+Errores:
+
+1. Falta la declaración XML al inicio del documento.
+2. En el primer libro, el valor del atributo `genero` no está entre comillas.
+3. En el segundo libro, el atributo `genero` usa comillas tipográficas (`»Fantasía»`) en lugar de comillas dobles rectas.
+4. En el segundo libro, `<autor>` y `<precio>` se cierran con `</escritor>` y `</coste>`.
+5. En el tercer libro, se escribió `<price>` en lugar de `<precio>`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<libreria>
+  <libro genero="Ciencia Ficción">
+    <titulo>La Fundación</titulo>
+    <autor>Isaac Asimov</autor>
+    <precio>25.99</precio>
+    <disponible>si</disponible>
+  </libro>
+  <libro genero="Fantasía">
+    <titulo>Juego de Tronos</titulo>
+    <autor>George R.R. Martin</autor>
+    <precio>29.99</precio>
+    <disponible>no</disponible>
+  </libro>
+  <libro genero="Aventura">
+    <titulo>La isla del tesoro</titulo>
+    <autor>Robert Louis Stevenson</autor>
+    <precio>18.99</precio>
+    <disponible>si</disponible>
+  </libro>
+</libreria>
+```
+
+### Ejercicio 26
+
+Archivo `estilos.css`:
+
+```css
+/* Títulos */
+titulo {
+  background-color: lightblue;
+}
+
+/* Autores */
+autor {
+  color: red;
+}
+
+/* Géneros */
+genero {
+  font-style: italic;
+}
+
+/* Años de publicación */
+anio {
+  font-size: 20px;
+}
+```

@@ -1,0 +1,119 @@
+---
+title: "4. Estructura de un documento XML"
+description: "Partes de un documento XML: prólogo, elemento raíz, cuerpo, jerarquía y orden de los componentes."
+sidebar:
+  label: "4. Estructura de un XML"
+  order: 4
+---
+
+Todo documento XML se organiza en dos grandes partes: el **prólogo** (opcional pero recomendable) y el **cuerpo**, que contiene un único elemento raíz.
+
+```text
+Documento XML
+├── Prólogo
+│   ├── Declaración XML
+│   ├── Comentarios / instrucciones de procesamiento
+│   └── Declaración de tipo de documento (DOCTYPE, opcional)
+└── Cuerpo
+    └── Elemento raíz
+        ├── Elementos hijos (con atributos)
+        └── Texto, comentarios, secciones CDATA...
+```
+
+## 4.1. Ejemplo completo
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<?xml-stylesheet type="text/css" href="estilo.css"?>
+<!DOCTYPE tienda SYSTEM "tienda.dtd">
+<!-- Inventario de la tienda -->
+<tienda nombre="TecnoJuan">
+  <producto codigo="P001">
+    <nombre>Teclado mecánico</nombre>
+    <precio moneda="EUR">59.90</precio>
+  </producto>
+  <producto codigo="P002">
+    <nombre>Ratón inalámbrico</nombre>
+    <precio moneda="EUR">24.50</precio>
+  </producto>
+</tienda>
+```
+
+## 4.2. El prólogo
+
+El prólogo se escribe antes del elemento raíz.
+
+### Declaración XML
+
+Debe ser lo **primero** del documento, sin espacios ni líneas en blanco antes. Sus atributos, en este orden, son:
+
+| Atributo | Descripción | Obligatorio |
+| :--- | :--- | :---: |
+| `version` | Versión de XML (`1.0` o `1.1`). | Sí |
+| `encoding` | Codificación de caracteres (`UTF-8`, `ISO-8859-1`...). Por defecto, UTF-8. | No |
+| `standalone` | Indica si el documento depende de definiciones externas (`yes` / `no`). | No |
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+```
+
+### Otros elementos del prólogo
+
+* **Instrucciones de procesamiento**: dirigidas a aplicaciones, como asociar una hoja de estilo (`<?xml-stylesheet ...?>`).
+* **Declaración de tipo de documento** (`<!DOCTYPE ...>`): enlaza el documento con un **DTD** para validarlo.
+* **Comentarios**: permitidos después de la declaración XML.
+
+## 4.3. El cuerpo y el elemento raíz
+
+El cuerpo contiene **un solo elemento raíz** que engloba al resto del contenido. Todo lo demás se organiza dentro de él en forma de árbol.
+
+```xml
+<tienda>          <!-- raíz -->
+  <producto>      <!-- hijo de tienda -->
+    <nombre/>     <!-- hijo de producto -->
+  </producto>
+</tienda>
+```
+
+Dentro de un elemento puede haber:
+
+* **Elementos hijos** anidados.
+* **Texto** (contenido de carácter).
+* **Atributos** en la etiqueta de apertura.
+* **Comentarios** y **secciones CDATA**.
+* **Contenido mixto**: texto combinado con elementos.
+
+## 4.4. Jerarquía y anidamiento
+
+El documento forma un **árbol** en el que cada elemento (salvo la raíz) tiene exactamente un padre. Las etiquetas deben cerrarse en orden inverso al de apertura:
+
+```xml
+<!-- Correcto -->
+<a><b><c>texto</c></b></a>
+
+<!-- Incorrecto: se solapan -->
+<a><b></a></b>
+```
+
+## 4.5. Buenas prácticas de estructura
+
+* Usar **nombres descriptivos** y coherentes (`<fechaNacimiento>`, no `<f>`).
+* **Indentar** los elementos anidados para facilitar la lectura.
+* Mantener un **estilo uniforme** en los nombres (por ejemplo, *camelCase* o minúsculas con guiones).
+* Declarar siempre la **codificación** y guardar el archivo con la misma.
+* Elegir entre **elementos** (datos) y **atributos** (metadatos) de forma consistente.
+* Comprobar que el documento es **bien formado** y, si hay DTD o XSD, que es **válido**.
+
+## 4.6. Resumen
+
+| Parte | Obligatoria | Posición |
+| :--- | :---: | :--- |
+| Declaración XML | Recomendada | Primera línea |
+| Instrucciones de procesamiento | No | Prólogo |
+| DOCTYPE | No | Después de la declaración, antes de la raíz |
+| Comentarios | No | Prólogo o dentro de elementos |
+| Elemento raíz | **Sí** | Único, tras el prólogo |
+
+---
+
+En la siguiente sección estudiaremos con detalle las reglas de sintaxis de XML: [5. Sintaxis de XML](/WikiJuan/fpsuperior/lmsgi/1-xml/5-sintaxis/).

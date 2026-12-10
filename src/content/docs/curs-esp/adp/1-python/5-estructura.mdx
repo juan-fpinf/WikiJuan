@@ -1,0 +1,232 @@
+---
+title: 5. Estructura de un archivo .py
+description: "Cómo se organiza un archivo de código Python: importaciones, constantes, funciones, clases y punto de entrada."
+sidebar:
+  label: 5. Estructura de un archivo .py
+  order: 5
+---
+
+Un archivo `.py` es un archivo de texto con código Python. Seguir un orden coherente hace que el código sea legible, fácil de mantener y reutilizable como módulo.
+
+## 5.1. Orden recomendado
+
+1. **Línea shebang** y **codificación** (opcionales).
+2. **Docstring del módulo**: descripción del archivo.
+3. **Importaciones**.
+4. **Constantes** y variables globales.
+5. **Funciones** y **clases**.
+6. **Punto de entrada**: `if __name__ == "__main__":`.
+
+## 5.2. Ejemplo completo
+
+```python
+#!/usr/bin/env python3
+"""Calcula estadísticas básicas de las ventas de un archivo CSV."""
+
+# 1. Importaciones: estándar, terceros y propias
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+# 2. Constantes
+RUTA_DATOS = Path("data/ventas.csv")
+IVA = 0.21
+
+
+# 3. Funciones
+def cargar_datos(ruta):
+    """Lee un CSV y devuelve un DataFrame."""
+    return pd.read_csv(ruta)
+
+
+def calcular_total(df):
+    """Devuelve la suma de la columna 'importe'."""
+    return df["importe"].sum()
+
+
+def main():
+    """Función principal del programa."""
+    datos = cargar_datos(RUTA_DATOS)
+    total = calcular_total(datos)
+    print(f"Total: {total:.2f}")
+    print(f"Total con IVA: {total * (1 + IVA):.2f}")
+
+
+# 4. Punto de entrada
+if __name__ == "__main__":
+    main()
+```
+
+## 5.3. Cada parte en detalle
+
+### Shebang y codificación
+
+```python
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+```
+
+* El **shebang** indica qué intérprete usar en macOS y Linux. En Windows no es necesario.
+* La **codificación** es opcional: Python 3 usa UTF-8 por defecto.
+
+### Docstring del módulo
+
+Cadena entre triples comillas al inicio del archivo que explica su propósito:
+
+```python
+"""Utilidades para limpiar y transformar datos de ventas."""
+```
+
+Se puede consultar con `help(modulo)` o `modulo.__doc__`.
+
+### Importaciones
+
+Se colocan al principio, una por línea, agrupadas en este orden y separadas por una línea en blanco:
+
+1. Biblioteca estándar (`os`, `sys`, `pathlib`).
+2. Bibliotecas de terceros (`numpy`, `pandas`).
+3. Módulos propios del proyecto.
+
+```python
+import os
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from utilidades import limpiar
+```
+
+### Constantes
+
+Se escriben en **MAYÚSCULAS** con guiones bajos. Python no impide modificarlas; es una convención.
+
+```python
+MAX_INTENTOS = 3
+RUTA_DATOS = "data/ventas.csv"
+```
+
+### Funciones
+
+Cada función hace una sola cosa, tiene un nombre descriptivo en minúsculas y una docstring:
+
+```python
+def media(valores):
+    """Devuelve la media aritmética de una lista de números."""
+    return sum(valores) / len(valores)
+```
+
+### Clases
+
+```python
+class Producto:
+    """Representa un producto con nombre y precio."""
+
+    def __init__(self, nombre, precio):
+        self.nombre = nombre
+        self.precio = precio
+
+    def con_iva(self, iva=0.21):
+        return self.precio * (1 + iva)
+```
+
+### Punto de entrada: `if __name__ == "__main__":`
+
+Cada archivo tiene una variable especial `__name__`:
+
+| Situación | Valor de `__name__` |
+| :--- | :--- |
+| Se ejecuta directamente (`python archivo.py`) | `"__main__"` |
+| Se importa desde otro archivo | El nombre del módulo |
+
+Por eso, el código dentro del bloque solo se ejecuta cuando el archivo se lanza directamente y no cuando se importa:
+
+```python
+def saludar():
+    print("Hola")
+
+if __name__ == "__main__":
+    saludar()
+```
+
+## 5.4. Indentación, líneas y comentarios
+
+* Usa **4 espacios** por nivel de indentación; no mezcles tabuladores y espacios.
+* Limita las líneas a unos **79-88 caracteres**.
+* Separa funciones y clases con **dos líneas en blanco**; los métodos con una.
+* Comenta el *porqué*, no lo evidente:
+
+```python
+# Se descartan los registros sin importe para no distorsionar la media
+datos = datos.dropna(subset=["importe"])
+```
+
+## 5.5. Convenciones de nombres (PEP 8)
+
+| Elemento | Convención | Ejemplo |
+| :--- | :--- | :--- |
+| Variables y funciones | `minusculas_con_guion_bajo` | `total_ventas` |
+| Constantes | `MAYUSCULAS_CON_GUION_BAJO` | `IVA` |
+| Clases | `CamelCase` | `ProductoOnline` |
+| Módulos (archivos) | `minusculas_con_guion_bajo.py` | `limpieza_datos.py` |
+| Paquetes (carpetas) | `minusculas` | `analisis` |
+
+La guía oficial de estilo es [PEP 8](https://peps.python.org/pep-0008/).
+
+## 5.6. De un archivo a un proyecto con varios módulos
+
+Cuando el código crece, se divide en varios archivos:
+
+```text
+proyecto/
+├── main.py
+├── utilidades.py
+└── analisis/
+    ├── __init__.py
+    ├── carga.py
+    └── estadisticas.py
+```
+
+* Una carpeta con `__init__.py` se considera un **paquete**.
+* Se importa con `from analisis.carga import cargar_datos`.
+
+```python
+# main.py
+from analisis.carga import cargar_datos
+from analisis.estadisticas import media
+
+if __name__ == "__main__":
+    datos = cargar_datos("data/ventas.csv")
+    print(media(datos["importe"]))
+```
+
+## 5.7. Plantilla mínima
+
+```python
+"""Descripción del módulo."""
+
+import ...
+
+
+CONSTANTE = ...
+
+
+def main():
+    ...
+
+
+if __name__ == "__main__":
+    main()
+```
+
+## 5.8. Resumen
+
+| Parte | ¿Obligatoria? | Función |
+| :--- | :---: | :--- |
+| Shebang / codificación | No | Indicar intérprete y codificación. |
+| Docstring del módulo | Recomendada | Describir el archivo. |
+| Importaciones | Según necesidad | Cargar bibliotecas y módulos. |
+| Constantes | No | Valores fijos del programa. |
+| Funciones y clases | Según necesidad | Organizar y reutilizar el código. |
+| `if __name__ == "__main__":` | Recomendada | Ejecutar código solo al lanzar el archivo. |

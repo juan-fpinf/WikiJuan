@@ -71,7 +71,7 @@ export default defineConfig({
             { label: "Presentación del módulo", slug: "fpsuperior/lmsgi" },
             {
               label: "Introducción a los Lenguajes de Marcas",
-              items: [{ autogenerate: { directory: "fpsuperior/lmsgi/0-llmm" } }],
+              items: [{ autogenerate: { directory: "fpsuperior/lmsgi/0-introduccion" } }],
             },
             { label: "Áreas del módulo", slug: "fpsuperior/lmsgi/areas" },
             {
@@ -79,24 +79,24 @@ export default defineConfig({
               items: [{ autogenerate: { directory: "fpsuperior/lmsgi/1-xml" } }],
             },
             {
-              label: "HTML",
-              items: [{ autogenerate: { directory: "fpsuperior/lmsgi/2-html" } }],
-            },
-            {
-              label: "XHTML",
-              items: [{ autogenerate: { directory: "fpsuperior/lmsgi/3-xhtml" } }],
-            },
-            {
-              label: "SVG",
-              items: [{ autogenerate: { directory: "fpsuperior/lmsgi/4-svg" } }],
+              label: "DTD",
+              items: [{ autogenerate: { directory: "fpsuperior/lmsgi/2-dtd" } }],
             },
             {
               label: "CSS",
-              items: [{ autogenerate: { directory: "fpsuperior/lmsgi/5-css" } }],
+              items: [{ autogenerate: { directory: "fpsuperior/lmsgi/3-css" } }],
             },
             {
-              label: "DTD",
-              items: [{ autogenerate: { directory: "fpsuperior/lmsgi/6-dtd" } }],
+              label: "HTML",
+              items: [{ autogenerate: { directory: "fpsuperior/lmsgi/4-html" } }],
+            },
+            {
+              label: "XHTML",
+              items: [{ autogenerate: { directory: "fpsuperior/lmsgi/5-xhtml" } }],
+            },
+            {
+              label: "SVG",
+              items: [{ autogenerate: { directory: "fpsuperior/lmsgi/6-svg" } }],
             },
             {
               label: "XPath",
@@ -121,10 +121,19 @@ export default defineConfig({
         {
           label: "Análisis de datos con Python",
           items: [
-            { label: "Áreas del módulo", slug: "curs-esp/adp" },
+            { label: "Presentación del módulo", slug: "curs-esp/adp" },
             {
-              label: "1. Fundamentos de Python",
+              label: "Fundamentos básicos",
               items: [{ autogenerate: { directory: "curs-esp/adp/0-fundamentos-python" } }],
+            },
+            { label: "Áreas del módulo", slug: "curs-esp/adp/areas-adp" },
+            {
+              label: "Python",
+              items: [{ autogenerate: { directory: "curs-esp/adp/1-python" } }],
+            },
+            {
+              label: "pathlib",
+              items: [{ autogenerate: { directory: "curs-esp/adp/2-pathlib" } }],
             },
           ],
         },

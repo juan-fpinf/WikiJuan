@@ -1,0 +1,143 @@
+---
+title: 3. Instalación de Python para VS Code
+description: Cómo instalar Python y configurar Visual Studio Code para programar y analizar datos.
+sidebar:
+  label: 3. Instalación
+  order: 3
+---
+
+Para trabajar en este módulo necesitas dos componentes: el **intérprete de Python** y el editor **Visual Studio Code** (VS Code) con su extensión para Python.
+
+## 3.1. Instalar Python
+
+### Windows
+
+1. Descarga el instalador desde [python.org/downloads](https://www.python.org/downloads/).
+2. Ejecútalo y **marca la casilla "Add python.exe to PATH"** antes de pulsar *Install Now*.
+3. Finaliza la instalación.
+
+### macOS
+
+* Descarga el instalador desde [python.org](https://www.python.org/downloads/) o instálalo con Homebrew:
+
+```bash
+brew install python
+```
+
+### Linux (Debian/Ubuntu)
+
+```bash
+sudo apt update
+sudo apt install python3 python3-pip python3-venv
+```
+
+### Comprobar la instalación
+
+Abre una terminal y ejecuta:
+
+```bash
+python --version
+```
+
+En macOS y Linux puede ser necesario usar `python3 --version`. Debe mostrarse una versión 3, por ejemplo `Python 3.12.4`. Comprueba también `pip`:
+
+```bash
+pip --version
+```
+
+## 3.2. Instalar Visual Studio Code
+
+1. Descarga VS Code desde [code.visualstudio.com](https://code.visualstudio.com/).
+2. Instálalo con las opciones por defecto.
+3. Ábrelo y, si lo deseas, cambia el idioma instalando el paquete *Spanish Language Pack*.
+
+## 3.3. Instalar la extensión de Python
+
+1. Abre el panel de **Extensiones** (`Ctrl + Shift + X`).
+2. Busca **Python** (publicada por Microsoft) e instálala.
+3. Se instalarán también las extensiones asociadas, como *Pylance*.
+
+## 3.4. Seleccionar el intérprete
+
+1. Abre la paleta de comandos con `Ctrl + Shift + P`.
+2. Ejecuta **Python: Select Interpreter**.
+3. Elige la versión de Python instalada (o la del entorno virtual del proyecto).
+
+El intérprete seleccionado aparece en la barra de estado, abajo a la derecha.
+
+## 3.5. Crear un entorno virtual
+
+Un **entorno virtual** aísla las bibliotecas de cada proyecto y evita conflictos entre versiones.
+
+1. Crea una carpeta para el proyecto y ábrela en VS Code (*Archivo > Abrir carpeta*).
+2. Abre una terminal integrada (`` Ctrl + ` ``) y crea el entorno:
+
+```bash
+python -m venv .venv
+```
+
+3. Actívalo:
+
+| Sistema | Comando |
+| :--- | :--- |
+| Windows (PowerShell) | `.venv\Scripts\Activate.ps1` |
+| Windows (cmd) | `.venv\Scripts\activate.bat` |
+| macOS / Linux | `source .venv/bin/activate` |
+
+Si PowerShell bloquea la activación, ejecuta una vez:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+4. Selecciona ese intérprete con **Python: Select Interpreter** (aparecerá como `.venv`).
+
+## 3.6. Instalar las bibliotecas del módulo
+
+Con el entorno activado:
+
+```bash
+pip install numpy pandas matplotlib jupyter
+```
+
+Para dejar constancia de las dependencias:
+
+```bash
+pip freeze > requirements.txt
+pip install -r requirements.txt
+```
+
+## 3.7. Ejecutar tu primer programa
+
+1. Crea un archivo `hola.py` con este contenido:
+
+```python
+nombre = "Ana"
+print(f"Hola, {nombre}")
+```
+
+2. Ejecútalo con el botón **▶ Run Python File** de la esquina superior derecha, o desde la terminal:
+
+```bash
+python hola.py
+```
+
+## 3.8. Usar cuadernos Jupyter en VS Code
+
+1. Instala la extensión **Jupyter** de Microsoft.
+2. Crea un archivo con extensión `.ipynb` o usa **Jupyter: Create New Jupyter Notebook** desde la paleta de comandos.
+3. Selecciona el *kernel* (el intérprete de tu entorno virtual).
+4. Ejecuta cada celda con `Shift + Enter`.
+
+## 3.9. Problemas frecuentes
+
+| Problema | Solución |
+| :--- | :--- |
+| `python` no se reconoce como comando | Reinstala marcando *Add to PATH* o usa `py` en Windows. |
+| VS Code no detecta el intérprete | Ejecuta *Python: Select Interpreter* o reinicia VS Code. |
+| `pip` instala en otro Python | Usa `python -m pip install paquete`. |
+| No se activa el entorno en PowerShell | Cambia la política de ejecución como se indica en el apartado 3.5. |
+
+---
+
+En la siguiente sección veremos las extensiones de VS Code más útiles para programar en Python: [4. Extensiones de VS Code](/WikiJuan/curs-esp/adp/0-fundamentos-python/4-extensiones-vscode/).

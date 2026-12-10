@@ -1,0 +1,272 @@
+---
+title: 6. Sintaxis de Python
+description: "Reglas básicas de sintaxis de Python: variables, tipos, operadores, condicionales, bucles, funciones y estructuras de datos."
+sidebar:
+  label: 6. Sintaxis
+  order: 6
+---
+
+La **sintaxis** es el conjunto de reglas que determina cómo se escribe un programa correcto. La de Python destaca por ser clara y por usar la **indentación** como parte del lenguaje.
+
+## 6.1. Reglas generales
+
+* **Indentación obligatoria:** los bloques se delimitan con sangría (4 espacios por nivel), no con llaves.
+* **Sin punto y coma:** cada instrucción termina al final de la línea.
+* **Distingue mayúsculas y minúsculas:** `edad` y `Edad` son variables distintas.
+* **Comentarios** con `#`.
+* **Dos puntos** (`:`) al final de las líneas que abren un bloque (`if`, `for`, `def`...).
+
+```python
+# Esto es un comentario
+edad = 20
+if edad >= 18:
+    print("Mayor de edad")   # bloque sangrado
+```
+
+Una línea larga puede continuarse dentro de paréntesis o con `\`:
+
+```python
+total = (10 + 20 +
+         30 + 40)
+```
+
+## 6.2. Variables
+
+No hace falta declarar el tipo: se crea al asignar un valor.
+
+```python
+nombre = "Ana"
+edad = 21
+altura = 1.68
+es_alumna = True
+```
+
+Reglas de los nombres:
+
+* Letras, dígitos y guion bajo; no pueden empezar por dígito.
+* No pueden ser palabras reservadas (`if`, `for`, `class`, `True`...).
+* Se recomienda `minusculas_con_guion_bajo`.
+
+Asignación múltiple:
+
+```python
+a, b, c = 1, 2, 3
+x = y = 0
+a, b = b, a        # intercambio de valores
+```
+
+## 6.3. Tipos de datos básicos
+
+| Tipo | Descripción | Ejemplo |
+| :--- | :--- | :--- |
+| `int` | Entero | `42` |
+| `float` | Decimal | `3.14` |
+| `str` | Cadena de texto | `"Hola"` |
+| `bool` | Lógico | `True`, `False` |
+| `NoneType` | Ausencia de valor | `None` |
+
+```python
+print(type(42))         # <class 'int'>
+print(type("Hola"))     # <class 'str'>
+```
+
+Conversión entre tipos:
+
+```python
+int("25")       # 25
+float("3.5")    # 3.5
+str(100)        # "100"
+bool(0)         # False
+```
+
+## 6.4. Entrada y salida
+
+```python
+nombre = input("¿Cómo te llamas? ")
+print("Hola,", nombre)
+print(f"Hola, {nombre}")        # f-string
+```
+
+`input()` siempre devuelve una cadena; hay que convertirla si se necesita un número:
+
+```python
+edad = int(input("Edad: "))
+```
+
+## 6.5. Cadenas de texto
+
+```python
+texto = "Análisis de datos"
+
+print(len(texto))             # 17
+print(texto.upper())          # ANÁLISIS DE DATOS
+print(texto.replace("datos", "Python"))
+print(texto[0])               # A
+print(texto[-5:])             # datos
+print("datos" in texto)       # True
+```
+
+Se pueden usar comillas simples o dobles, y triples para varias líneas:
+
+```python
+mensaje = """Línea 1
+Línea 2"""
+```
+
+## 6.6. Operadores
+
+| Tipo | Operadores | Ejemplo |
+| :--- | :--- | :--- |
+| **Aritméticos** | `+ - * / // % **` | `7 // 2` → `3`; `2 ** 3` → `8` |
+| **Comparación** | `== != < > <= >=` | `5 >= 3` → `True` |
+| **Lógicos** | `and or not` | `a > 0 and b > 0` |
+| **Asignación** | `= += -= *= /=` | `x += 1` |
+| **Pertenencia** | `in`, `not in` | `3 in [1, 2, 3]` |
+| **Identidad** | `is`, `is not` | `x is None` |
+
+## 6.7. Condicionales
+
+```python
+nota = 7.5
+
+if nota >= 9:
+    print("Sobresaliente")
+elif nota >= 7:
+    print("Notable")
+elif nota >= 5:
+    print("Aprobado")
+else:
+    print("Suspenso")
+```
+
+Expresión condicional en una línea:
+
+```python
+estado = "Aprobado" if nota >= 5 else "Suspenso"
+```
+
+## 6.8. Bucles
+
+### `for`
+
+```python
+for i in range(5):          # 0, 1, 2, 3, 4
+    print(i)
+
+for fruta in ["manzana", "pera"]:
+    print(fruta)
+```
+
+### `while`
+
+```python
+contador = 0
+while contador < 3:
+    print(contador)
+    contador += 1
+```
+
+### `break`, `continue` y `else`
+
+```python
+for n in range(10):
+    if n == 3:
+        continue      # salta a la siguiente vuelta
+    if n == 6:
+        break         # termina el bucle
+    print(n)
+```
+
+## 6.9. Estructuras de datos
+
+```python
+lista = [1, 2, 3]                    # ordenada y modificable
+tupla = (40.4, -3.7)                 # ordenada e inmutable
+conjunto = {1, 2, 3}                 # sin orden ni repetidos
+diccionario = {"nombre": "Ana", "edad": 21}   # clave: valor
+```
+
+| Operación | Ejemplo |
+| :--- | :--- |
+| Añadir a una lista | `lista.append(4)` |
+| Acceder por índice | `lista[0]` |
+| Acceder por clave | `diccionario["nombre"]` |
+| Recorrer un diccionario | `for k, v in diccionario.items():` |
+| Longitud | `len(lista)` |
+
+Comprensión de listas:
+
+```python
+cuadrados = [x ** 2 for x in range(5)]      # [0, 1, 4, 9, 16]
+pares = [x for x in range(10) if x % 2 == 0]
+```
+
+## 6.10. Funciones
+
+```python
+def area_rectangulo(base, altura=1):
+    """Devuelve el área de un rectángulo."""
+    return base * altura
+
+print(area_rectangulo(4, 3))      # 12
+print(area_rectangulo(4))         # 4
+print(area_rectangulo(altura=2, base=5))   # 10
+```
+
+Función anónima (`lambda`):
+
+```python
+doble = lambda x: x * 2
+print(doble(6))     # 12
+```
+
+## 6.11. Gestión de errores
+
+```python
+try:
+    numero = int(input("Número: "))
+    print(10 / numero)
+except ValueError:
+    print("Debes escribir un número")
+except ZeroDivisionError:
+    print("No se puede dividir entre cero")
+finally:
+    print("Fin")
+```
+
+## 6.12. Importar módulos y leer archivos
+
+```python
+import math
+from pathlib import Path
+
+print(math.sqrt(9))
+
+with open("datos.txt", encoding="utf-8") as archivo:
+    contenido = archivo.read()
+```
+
+El bloque `with` cierra el archivo automáticamente al terminar.
+
+## 6.13. Errores de sintaxis habituales
+
+| Error | Causa típica |
+| :--- | :--- |
+| `SyntaxError` | Falta un `:`, un paréntesis o unas comillas. |
+| `IndentationError` | Sangría incorrecta o mezcla de espacios y tabuladores. |
+| `NameError` | Se usa una variable que no se ha definido. |
+| `TypeError` | Operación entre tipos incompatibles (`"5" + 3`). |
+| `ValueError` | Valor correcto de tipo pero no válido (`int("abc")`). |
+
+## 6.14. Resumen
+
+| Elemento | Sintaxis |
+| :--- | :--- |
+| Comentario | `# texto` |
+| Variable | `x = 5` |
+| Condicional | `if ...: / elif ...: / else:` |
+| Bucle | `for x in ...:` / `while ...:` |
+| Función | `def nombre(parametros):` |
+| Lista / diccionario | `[1, 2]` / `{"a": 1}` |
+| Excepciones | `try: / except: / finally:` |
+| Importación | `import modulo` / `from modulo import x` |

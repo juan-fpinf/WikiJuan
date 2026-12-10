@@ -1,0 +1,329 @@
+---
+title: 3. Soluciones de los ejercicios de pathlib
+description: Soluciones de los ejercicios de pathlib sobre rutas, carpetas y archivos.
+sidebar:
+  label: 3. Soluciones
+  order: 3
+---
+
+Soluciones de los [ejercicios de pathlib](/WikiJuan/curs-esp/adp/2-pathlib/2-ejercicios-pathlib/). Los ejercicios se apoyan unos en otros, por lo que se pueden ejecutar en orden en un mismo script. Existen otras formas válidas de resolverlos.
+
+## Bloque 1. Crear y analizar rutas
+
+### Ejercicio 1
+
+```python
+from pathlib import Path
+
+print(Path.cwd())
+print(Path.home())
+```
+
+### Ejercicio 2
+
+```python
+from pathlib import Path
+
+ruta = Path("practica_pathlib") / "data" / "ventas" / "2024" / "enero.csv"
+print(ruta)
+```
+
+### Ejercicio 3
+
+```python
+from pathlib import Path
+
+ruta = Path("practica_pathlib/informes/resumen.final.pdf")
+
+print(ruta.name)       # resumen.final.pdf
+print(ruta.stem)       # resumen.final
+print(ruta.suffix)     # .pdf
+print(ruta.suffixes)   # ['.final', '.pdf']
+print(ruta.parent)     # practica_pathlib/informes
+print(ruta.parts)      # ('practica_pathlib', 'informes', 'resumen.final.pdf')
+```
+
+### Ejercicio 4
+
+```python
+from pathlib import Path
+
+ruta = Path("practica_pathlib/data/ventas.csv")
+
+print(ruta.with_suffix(".xlsx"))       # practica_pathlib/data/ventas.xlsx
+print(ruta.with_name("compras.csv"))   # practica_pathlib/data/compras.csv
+```
+
+### Ejercicio 5
+
+```python
+from pathlib import Path
+
+ruta = Path("practica_pathlib/data/ventas.csv")
+
+absoluta = ruta.resolve()
+print(absoluta)
+print(absoluta.relative_to(Path.cwd()))
+```
+
+## Bloque 2. Carpetas y archivos
+
+### Ejercicio 6
+
+```python
+from pathlib import Path
+
+base = Path("practica_pathlib") / "proyecto"
+
+for nombre in ["data", "src", "notebooks"]:
+    (base / nombre).mkdir(parents=True, exist_ok=True)
+```
+
+`parents=True` crea también `practica_pathlib` y `proyecto`, y `exist_ok=True` evita el error en la segunda ejecución.
+
+### Ejercicio 7
+
+```python
+from pathlib import Path
+
+notas = Path("practica_pathlib/proyecto/data/notas.txt")
+
+notas.write_text("Línea 1\nLínea 2\nLínea 3\n", encoding="utf-8")
+
+print(notas.read_text(encoding="utf-8"))
+```
+
+### Ejercicio 8
+
+```python
+from pathlib import Path
+
+base = Path("practica_pathlib/proyecto")
+rutas = [base / "data" / "notas.txt", base / "data", base / "inexistente.txt"]
+
+for ruta in rutas:
+    if not ruta.exists():
+        print(f"{ruta} no existe")
+    elif ruta.is_file():
+        print(f"{ruta} es un archivo")
+    elif ruta.is_dir():
+        print(f"{ruta} es una carpeta")
+```
+
+### Ejercicio 9
+
+```python
+from pathlib import Path
+
+notas = Path("practica_pathlib/proyecto/data/notas.txt")
+
+with notas.open("a", encoding="utf-8") as archivo:
+    archivo.write("Línea 4\nLínea 5\n")
+
+lineas = notas.read_text(encoding="utf-8").splitlines()
+print("Total de líneas:", len(lineas))   # 5
+```
+
+## Bloque 3. Recorrer carpetas
+
+### Ejercicio 10
+
+```python
+from pathlib import Path
+
+data = Path("practica_pathlib/proyecto/data")
+archivo = data / "archivo"
+archivo.mkdir(exist_ok=True)
+
+for nombre in ["ventas.csv", "compras.csv", "informe.txt", "foto.png"]:
+    (data / nombre).touch()
+
+for nombre in ["ventas_2023.csv", "ventas_2022.csv"]:
+    (archivo / nombre).touch()
+```
+
+### Ejercicio 11
+
+```python
+from pathlib import Path
+
+data = Path("practica_pathlib/proyecto/data")
+
+for elemento in sorted(data.iterdir()):
+    tipo = "carpeta" if elemento.is_dir() else "archivo"
+    print(f"{tipo}: {elemento.name}")
+```
+
+### Ejercicio 12
+
+```python
+from pathlib import Path
+
+data = Path("practica_pathlib/proyecto/data")
+
+print("CSV en data:", [p.name for p in data.glob("*.csv")])
+print("CSV en todo el árbol:", [p.name for p in data.rglob("*.csv")])
+print("Empiezan por ventas:", [p.name for p in data.rglob("ventas*")])
+```
+
+### Ejercicio 13
+
+```python
+from pathlib import Path
+
+data = Path("practica_pathlib/proyecto/data")
+
+(data / "ventas.csv").write_text("producto,importe\nTeclado,30\n", encoding="utf-8")
+(data / "compras.csv").write_text("producto,importe\nRatón,15\n", encoding="utf-8")
+
+for elemento in sorted(data.iterdir()):
+    if elemento.is_file():
+        print(elemento.name, elemento.stat().st_size, "bytes")
+```
+
+### Ejercicio 14
+
+```python
+from pathlib import Path
+
+contador = {}
+
+for ruta in Path("practica_pathlib").rglob("*"):
+    if ruta.is_file():
+        extension = ruta.suffix or "(sin extensión)"
+        contador[extension] = contador.get(extension, 0) + 1
+
+print(contador)
+```
+
+## Bloque 4. Renombrar, mover y eliminar
+
+### Ejercicio 15
+
+```python
+from pathlib import Path
+
+data = Path("practica_pathlib/proyecto/data")
+
+(data / "informe.txt").rename(data / "informe_final.txt")
+```
+
+### Ejercicio 16
+
+```python
+from pathlib import Path
+
+proyecto = Path("practica_pathlib/proyecto")
+imagenes = proyecto / "imagenes"
+imagenes.mkdir(exist_ok=True)
+
+(proyecto / "data" / "foto.png").rename(imagenes / "foto.png")
+```
+
+### Ejercicio 17
+
+```python
+from pathlib import Path
+
+proyecto = Path("practica_pathlib/proyecto")
+
+(proyecto / "data" / "informe_final.txt").unlink(missing_ok=True)
+(proyecto / "notebooks").rmdir()
+```
+
+`missing_ok=True` evita el error si el archivo no existe. `rmdir` solo funciona con carpetas vacías.
+
+## Bloque 5. Retos
+
+### Ejercicio 18
+
+```python
+from pathlib import Path
+
+
+def archivo_mas_grande(carpeta):
+    archivos = [p for p in Path(carpeta).iterdir() if p.is_file()]
+    if not archivos:
+        return None
+    return max(archivos, key=lambda p: p.stat().st_size)
+
+
+print(archivo_mas_grande("practica_pathlib/proyecto/data"))
+```
+
+### Ejercicio 19
+
+```python
+from pathlib import Path
+
+
+def organizar(carpeta):
+    carpeta = Path(carpeta)
+
+    for archivo in list(carpeta.iterdir()):
+        if not archivo.is_file():
+            continue
+
+        nombre_destino = archivo.suffix.lstrip(".").lower() or "otros"
+        destino = carpeta / nombre_destino
+        destino.mkdir(exist_ok=True)
+        archivo.rename(destino / archivo.name)
+
+
+organizar("practica_pathlib/proyecto/data")
+```
+
+Se convierte el recorrido en una lista antes de mover los archivos para no modificar la carpeta mientras se recorre.
+
+### Ejercicio 20
+
+```python
+import shutil
+from pathlib import Path
+
+origen = Path("practica_pathlib/proyecto/data")
+backup = Path("practica_pathlib/backup")
+backup.mkdir(parents=True, exist_ok=True)
+
+for archivo in origen.glob("*.csv"):
+    destino = backup / f"{archivo.stem}_copia{archivo.suffix}"
+    shutil.copy(archivo, destino)
+```
+
+Si has ejecutado antes el ejercicio 19, los `.csv` estarán en `data/csv`; en ese caso usa `origen.rglob("*.csv")` o `origen / "csv"`.
+
+### Ejercicio 21
+
+```python
+import pandas as pd
+from pathlib import Path
+
+base = Path("practica_pathlib")
+base.mkdir(exist_ok=True)
+
+ruta = base / "ventas.csv"
+ruta.write_text(
+    "producto,importe\nTeclado,30\nRatón,15\nMonitor,150\n",
+    encoding="utf-8",
+)
+
+datos = pd.read_csv(ruta)
+
+resumen = datos["importe"].describe()
+
+salida = base / "resultados"
+salida.mkdir(exist_ok=True)
+resumen.to_csv(salida / "resumen.csv")
+
+print(resumen)
+```
+
+## Limpieza
+
+Para borrar la carpeta de pruebas al terminar:
+
+```python
+import shutil
+
+shutil.rmtree("practica_pathlib")
+```

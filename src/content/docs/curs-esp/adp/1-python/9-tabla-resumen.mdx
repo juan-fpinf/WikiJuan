@@ -1,0 +1,105 @@
+---
+title: 9. Tabla resumen de Python
+description: Resumen de los conceptos de instalación, entorno, bibliotecas, estructura y sintaxis de Python vistos en la unidad.
+sidebar:
+  label: 9. Tabla resumen
+  order: 9
+---
+
+## Preparación del entorno
+
+| Tema | Idea clave | Comando o ejemplo |
+| :--- | :--- | :--- |
+| **Instalación de Python** | Instalar Python 3 marcando *Add to PATH* en Windows. | `python --version` |
+| **Visual Studio Code** | Editor donde se escribe y ejecuta el código. | `code .` |
+| **Extensiones** | Python, Pylance y Jupyter son las imprescindibles. | `code --install-extension ms-python.python` |
+| **Intérprete** | Se selecciona desde la paleta de comandos. | `Ctrl + Shift + P` → *Python: Select Interpreter* |
+| **Entorno virtual** | Aísla las bibliotecas de cada proyecto. | `python -m venv .venv` |
+| **Activar entorno (Windows)** | Script de activación en PowerShell. | `.venv\Scripts\Activate.ps1` |
+| **Activar entorno (macOS/Linux)** | Script de activación en el shell. | `source .venv/bin/activate` |
+| **Instalar paquetes** | `pip` descarga bibliotecas desde PyPI. | `python -m pip install pandas` |
+| **Guardar dependencias** | Permite reproducir el entorno. | `pip freeze > requirements.txt` |
+| **Restaurar dependencias** | Instala todo lo listado. | `pip install -r requirements.txt` |
+
+## Bibliotecas
+
+| Tema | Idea clave | Ejemplo |
+| :--- | :--- | :--- |
+| **Biblioteca** | Código reutilizable agrupado en módulos y paquetes. | `import math` |
+| **Estándar** | Incluida con Python. | `math`, `random`, `json`, `pathlib` |
+| **De terceros** | Se instala con `pip`. | `numpy`, `pandas`, `matplotlib` |
+| **Importación con alias** | Nombres cortos por convención. | `import pandas as pd` |
+| **Importación parcial** | Trae solo lo necesario. | `from math import sqrt` |
+| **Cálculo numérico** | Arreglos y operaciones vectorizadas. | NumPy |
+| **Datos tabulares** | `DataFrame` y `Series`. | Pandas |
+| **Gráficos** | Visualización de datos. | Matplotlib, Seaborn |
+
+## Estructura de un archivo `.py`
+
+| Parte | Función | Ejemplo |
+| :--- | :--- | :--- |
+| **Docstring del módulo** | Describe el archivo. | `"""Calcula ventas."""` |
+| **Importaciones** | Estándar, terceros y propias, en ese orden. | `import pandas as pd` |
+| **Constantes** | En mayúsculas. | `IVA = 0.21` |
+| **Funciones y clases** | Organizan y reutilizan el código. | `def main():` |
+| **Punto de entrada** | Ejecuta código solo al lanzar el archivo. | `if __name__ == "__main__":` |
+| **Estilo (PEP 8)** | Variables y funciones en minúsculas con `_`; clases en `CamelCase`. | `total_ventas`, `Producto` |
+
+## Sintaxis básica
+
+| Elemento | Sintaxis | Ejemplo |
+| :--- | :--- | :--- |
+| **Comentario** | `#` | `# Esto es un comentario` |
+| **Indentación** | 4 espacios por bloque. | `if x:` y línea sangrada |
+| **Variable** | Asignación sin declarar tipo. | `edad = 21` |
+| **Tipos básicos** | `int`, `float`, `str`, `bool`, `None` | `3.14`, `"Hola"`, `True` |
+| **Conversión** | Funciones de tipo. | `int("25")` |
+| **Entrada / salida** | `input()` y `print()` | `print(f"Hola, {nombre}")` |
+| **Aritméticos** | `+ - * / // % **` | `7 // 2` → `3` |
+| **Comparación** | `== != < > <= >=` | `a >= b` |
+| **Lógicos** | `and`, `or`, `not` | `a > 0 and b > 0` |
+| **Condicional** | `if / elif / else` | `if nota >= 5:` |
+| **Bucle `for`** | Recorre una secuencia. | `for i in range(5):` |
+| **Bucle `while`** | Repite mientras se cumpla una condición. | `while n < 3:` |
+| **Control de bucle** | `break`, `continue` | `if n == 3: break` |
+| **Función** | `def` y `return` | `def doble(x): return x * 2` |
+| **Excepciones** | `try / except / finally` | `except ValueError:` |
+
+## Estructuras de datos
+
+| Estructura | Características | Ejemplo |
+| :--- | :--- | :--- |
+| **Lista** | Ordenada y modificable. | `[1, 2, 3]` |
+| **Tupla** | Ordenada e inmutable. | `(40.4, -3.7)` |
+| **Conjunto** | Sin orden ni repetidos. | `{1, 2, 3}` |
+| **Diccionario** | Pares clave-valor. | `{"nombre": "Ana"}` |
+| **Comprensión de listas** | Crea listas de forma compacta. | `[x ** 2 for x in range(5)]` |
+
+## Errores habituales
+
+| Error | Causa típica |
+| :--- | :--- |
+| `SyntaxError` | Falta un `:`, un paréntesis o unas comillas. |
+| `IndentationError` | Sangría incorrecta. |
+| `NameError` | Variable no definida. |
+| `TypeError` | Tipos incompatibles (`"5" + 3`). |
+| `ValueError` | Valor no válido (`int("abc")`). |
+| `ZeroDivisionError` | División entre cero. |
+| `ModuleNotFoundError` | Paquete no instalado en el entorno activo. |
+
+## Flujo de trabajo en un proyecto
+
+| Paso | Acción |
+| :---: | :--- |
+| 1 | Crear la carpeta del proyecto y abrirla en VS Code. |
+| 2 | Crear y activar el entorno virtual. |
+| 3 | Seleccionar el intérprete en VS Code. |
+| 4 | Instalar las bibliotecas y guardar `requirements.txt`. |
+| 5 | Organizar carpetas (`data/`, `src/`, `notebooks/`). |
+| 6 | Escribir el código con la estructura recomendada. |
+| 7 | Probar, depurar y repetir. |
+| 8 | Controlar versiones con Git (`.gitignore` con `.venv/`). |
+
+---
+
+Practica con los [ejercicios](/WikiJuan/curs-esp/adp/1-python/7-ejercicios/) y consulta las [soluciones](/WikiJuan/curs-esp/adp/1-python/8-soluciones/) para comprobar tu progreso.

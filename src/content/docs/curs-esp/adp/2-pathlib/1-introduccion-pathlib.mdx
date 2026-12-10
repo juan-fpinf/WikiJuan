@@ -1,0 +1,286 @@
+---
+title: 1. Introducción a pathlib
+description: Qué es la biblioteca pathlib de Python y cómo usarla para trabajar con rutas, archivos y carpetas.
+sidebar:
+  label: 1. Introducción a pathlib
+  order: 1
+---
+
+## 1.1. ¿Qué es pathlib?
+
+**`pathlib`** es un módulo de la **biblioteca estándar** de Python (disponible desde Python 3.4) que permite trabajar con **rutas de archivos y carpetas** mediante objetos, en lugar de cadenas de texto. No hace falta instalar nada.
+
+Antes se usaban cadenas junto con el módulo `os.path`:
+
+```python
+import os
+
+ruta = os.path.join("data", "ventas", "enero.csv")
+nombre = os.path.basename(ruta)
+```
+
+Con `pathlib` el mismo código es más legible:
+
+```python
+from pathlib import Path
+
+ruta = Path("data") / "ventas" / "enero.csv"
+nombre = ruta.name
+```
+
+## 1.2. ¿Por qué usarlo?
+
+* **Multiplataforma:** gestiona automáticamente las barras (`\` en Windows, `/` en macOS y Linux).
+* **Legible:** el operador `/` une partes de una ruta.
+* **Todo en un objeto:** nombre, extensión, carpeta padre, existencia, lectura y escritura.
+* **Compatible:** la mayoría de las bibliotecas, como Pandas, aceptan objetos `Path`.
+* **Seguro:** evita errores típicos al concatenar cadenas.
+
+## 1.3. Clases principales
+
+| Clase | Descripción |
+| :--- | :--- |
+| `Path` | Ruta concreta del sistema en el que se ejecuta el programa. Es la que se usa casi siempre. |
+| `PurePath` | Operaciones sobre rutas **sin** acceder al sistema de archivos. |
+| `PosixPath` / `WindowsPath` | Versiones específicas; `Path` crea la adecuada automáticamente. |
+
+## 1.4. Crear rutas
+
+```python
+from pathlib import Path
+
+relativa = Path("data/ventas.csv")
+absoluta = Path("C:/Usuarios/Ana/proyecto/data/ventas.csv")
+
+actual = Path.cwd()      # directorio de trabajo actual
+usuario = Path.home()    # carpeta personal del usuario
+
+print(actual)
+print(usuario)
+```
+
+Una ruta relativa se interpreta desde el directorio de trabajo actual. Un objeto `Path` puede representar rutas que no existen.
+
+### Unir rutas con `/`
+
+```python
+base = Path("proyecto")
+ruta = base / "data" / "ventas.csv"
+
+print(ruta)                      # proyecto\data\ventas.csv en Windows
+print(base.joinpath("src"))      # alternativa con joinpath
+```
+
+### Ruta del propio script
+
+```python
+carpeta_script = Path(__file__).resolve().parent
+datos = carpeta_script / "data" / "ventas.csv"
+```
+
+Así el programa funciona aunque se ejecute desde otro directorio.
+
+## 1.5. Partes de una ruta
+
+```python
+ruta = Path("data/ventas/informe.final.csv")
+```
+
+| Atributo | Descripción | Resultado |
+| :--- | :--- | :--- |
+| `ruta.name` | Nombre completo del archivo | `informe.final.csv` |
+| `ruta.stem` | Nombre sin la última extensión | `informe.final` |
+| `ruta.suffix` | Última extensión | `.csv` |
+| `ruta.suffixes` | Todas las extensiones | `['.final', '.csv']` |
+| `ruta.parent` | Carpeta que lo contiene | `data/ventas` |
+| `ruta.parents[1]` | Segundo ancestro | `data` |
+| `ruta.parts` | Partes de la ruta | `('data', 'ventas', 'informe.final.csv')` |
+| `ruta.is_absolute()` | Indica si es absoluta | `False` |
+
+## 1.6. Modificar rutas
+
+Los objetos `Path` son **inmutables**: los métodos devuelven una ruta nueva.
+
+```python
+ruta = Path("data/ventas.csv")
+
+print(ruta.with_suffix(".xlsx"))       # data/ventas.xlsx
+print(ruta.with_name("compras.csv"))   # data/compras.csv
+print(ruta.with_stem("ventas_2024"))   # data/ventas_2024.csv (Python 3.9+)
+```
+
+### Rutas absolutas y relativas
+
+```python
+ruta = Path("data/ventas.csv")
+
+print(ruta.resolve())                       # ruta absoluta
+print(ruta.resolve().relative_to(Path.cwd()))   # vuelve a la relativa
+print(Path("~/documentos").expanduser())    # expande ~ a la carpeta personal
+```
+
+## 1.7. Comprobar si existe
+
+```python
+ruta = Path("data/ventas.csv")
+
+print(ruta.exists())     # ¿existe?
+print(ruta.is_file())    # ¿es un archivo?
+print(ruta.is_dir())     # ¿es una carpeta?
+```
+
+## 1.8. Crear y eliminar carpetas
+
+```python
+carpeta = Path("proyecto/data/raw")
+
+carpeta.mkdir(parents=True, exist_ok=True)
+```
+
+* `parents=True` crea también las carpetas intermedias.
+* `exist_ok=True` evita el error si la carpeta ya existe.
+
+```python
+carpeta.rmdir()    # elimina una carpeta VACÍA
+```
+
+## 1.9. Leer y escribir archivos
+
+### Texto
+
+```python
+nota = Path("nota.txt")
+
+nota.write_text("Primera línea\nSegunda línea", encoding="utf-8")
+
+contenido = nota.read_text(encoding="utf-8")
+print(contenido)
+```
+
+### Binarios
+
+```python
+Path("datos.bin").write_bytes(b"\x00\x01\x02")
+print(Path("datos.bin").read_bytes())
+```
+
+### Con `open()`
+
+```python
+ruta = Path("registro.txt")
+
+with ruta.open("a", encoding="utf-8") as archivo:
+    archivo.write("Nueva entrada\n")
+```
+
+### Crear un archivo vacío
+
+```python
+Path("vacio.txt").touch()
+```
+
+> **Importante:** `write_text` sobrescribe el contenido anterior del archivo.
+
+## 1.10. Recorrer carpetas
+
+### Contenido de una carpeta
+
+```python
+carpeta = Path("data")
+
+for elemento in carpeta.iterdir():
+    tipo = "carpeta" if elemento.is_dir() else "archivo"
+    print(tipo, elemento.name)
+```
+
+### Buscar con patrones: `glob` y `rglob`
+
+```python
+carpeta = Path("data")
+
+print(list(carpeta.glob("*.csv")))        # CSV de la carpeta
+print(list(carpeta.rglob("*.csv")))       # CSV en la carpeta y subcarpetas
+print(list(carpeta.glob("ventas_*.txt"))) # patrón con comodín
+```
+
+| Patrón | Significado |
+| :--- | :--- |
+| `*` | Cualquier cantidad de caracteres |
+| `?` | Un carácter |
+| `[0-9]` | Un carácter del rango |
+| `**` | Cualquier nivel de subcarpetas (lo usa `rglob`) |
+
+## 1.11. Información, renombrar y eliminar archivos
+
+```python
+ruta = Path("nota.txt")
+
+print(ruta.stat().st_size)         # tamaño en bytes
+
+ruta.rename("nota_vieja.txt")      # renombrar o mover
+Path("nota_vieja.txt").replace("copia/nota.txt")   # sobrescribe si existe
+
+Path("copia/nota.txt").unlink()               # elimina el archivo
+Path("copia/otra.txt").unlink(missing_ok=True)  # sin error si no existe (3.8+)
+```
+
+Para copiar o eliminar carpetas completas se utiliza el módulo `shutil`:
+
+```python
+import shutil
+
+shutil.copy("origen.txt", "destino.txt")
+shutil.rmtree("carpeta")     # elimina la carpeta y su contenido
+```
+
+## 1.12. pathlib con otras bibliotecas
+
+```python
+import pandas as pd
+from pathlib import Path
+
+ruta = Path("data") / "ventas.csv"
+datos = pd.read_csv(ruta)
+
+salida = Path("resultados")
+salida.mkdir(exist_ok=True)
+datos.to_csv(salida / "resumen.csv", index=False)
+```
+
+## 1.13. Comparación con os y os.path
+
+| Tarea | `os` / `os.path` | `pathlib` |
+| :--- | :--- | :--- |
+| Unir rutas | `os.path.join("a", "b")` | `Path("a") / "b"` |
+| Nombre del archivo | `os.path.basename(r)` | `ruta.name` |
+| Extensión | `os.path.splitext(r)[1]` | `ruta.suffix` |
+| Carpeta padre | `os.path.dirname(r)` | `ruta.parent` |
+| ¿Existe? | `os.path.exists(r)` | `ruta.exists()` |
+| Crear carpetas | `os.makedirs(r, exist_ok=True)` | `ruta.mkdir(parents=True, exist_ok=True)` |
+| Listar | `os.listdir(r)` | `ruta.iterdir()` |
+| Directorio actual | `os.getcwd()` | `Path.cwd()` |
+
+## 1.14. Buenas prácticas
+
+* Usa siempre `Path` en lugar de concatenar cadenas con `/` o `\`.
+* Indica `encoding="utf-8"` al leer y escribir texto.
+* Construye las rutas a partir de `Path(__file__)` cuando el programa deba funcionar desde cualquier directorio.
+* Comprueba `exists()` antes de leer y usa `exist_ok=True` al crear carpetas.
+* En cadenas de Windows con `\` utiliza cadenas *raw* (`r"C:\datos"`) o barras normales.
+* Ten cuidado con `write_text`, `unlink` y `rmtree`: son operaciones **destructivas**.
+
+## 1.15. Resumen
+
+| Idea clave | Explicación |
+| :--- | :--- |
+| `pathlib` | Módulo estándar para manejar rutas como objetos. |
+| `Path` | Clase principal; `Path.cwd()` y `Path.home()` dan rutas útiles. |
+| Operador `/` | Une partes de una ruta. |
+| Atributos | `name`, `stem`, `suffix`, `parent`, `parts`. |
+| Comprobación | `exists()`, `is_file()`, `is_dir()`. |
+| Carpetas | `mkdir(parents=True, exist_ok=True)`, `iterdir()`, `glob()`, `rglob()`. |
+| Archivos | `read_text()`, `write_text()`, `open()`, `unlink()`, `rename()`. |
+
+---
+
+Pon en práctica lo aprendido con los [ejercicios de pathlib](/WikiJuan/curs-esp/adp/2-pathlib/2-ejercicios-pathlib/).

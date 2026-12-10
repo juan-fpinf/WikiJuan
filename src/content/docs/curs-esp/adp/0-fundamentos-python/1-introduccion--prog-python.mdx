@@ -1,0 +1,98 @@
+---
+title: 1. Introducción a la programación
+description: Conceptos generales de programación explicados con ejemplos en Python.
+sidebar:
+  label: 1. Introducción a la programación
+  order: 1
+---
+
+Antes de analizar datos con Python conviene entender qué es programar y cuáles son las ideas comunes a casi todos los lenguajes.
+
+## 1.1. ¿Qué es programar?
+
+**Programar** es escribir una secuencia de instrucciones que un ordenador puede ejecutar para resolver un problema. Un **programa** recibe unos datos de entrada, los procesa y produce un resultado de salida.
+
+```text
+Entrada  →  Proceso  →  Salida
+```
+
+## 1.2. Algoritmos
+
+Un **algoritmo** es una serie ordenada y finita de pasos que resuelve un problema. Antes de programar, se piensa el algoritmo. Por ejemplo, calcular la media de tres notas:
+
+1. Leer las tres notas.
+2. Sumarlas.
+3. Dividir la suma entre 3.
+4. Mostrar el resultado.
+
+En Python:
+
+```python
+n1 = 7
+n2 = 8.5
+n3 = 6
+media = (n1 + n2 + n3) / 3
+print(media)
+```
+
+## 1.3. Lenguajes de programación
+
+Los ordenadores solo entienden **código máquina** (ceros y unos). Los **lenguajes de programación** permiten escribir instrucciones legibles para las personas, que luego se traducen a código máquina.
+
+| Tipo | Funcionamiento | Ejemplos |
+| :--- | :--- | :--- |
+| **Compilado** | Se traduce todo el programa antes de ejecutarlo. | C, C++, Rust |
+| **Interpretado** | Un intérprete ejecuta el código línea a línea. | **Python**, JavaScript |
+
+Python es un lenguaje **interpretado** y de **alto nivel**: se parece más al lenguaje humano que al de la máquina.
+
+## 1.4. Conceptos básicos
+
+| Concepto | Descripción | Ejemplo en Python |
+| :--- | :--- | :--- |
+| **Variable** | Nombre que almacena un valor. | `edad = 20` |
+| **Tipo de dato** | Clase de valor: número, texto, lógico... | `int`, `float`, `str`, `bool` |
+| **Operador** | Símbolo que realiza una operación. | `+`, `-`, `*`, `/`, `==` |
+| **Condicional** | Ejecuta código según se cumpla una condición. | `if edad >= 18:` |
+| **Bucle** | Repite un bloque de instrucciones. | `for i in range(5):` |
+| **Función** | Bloque de código reutilizable con un nombre. | `def saludar():` |
+| **Comentario** | Texto ignorado por el intérprete. | `# esto es un comentario` |
+
+## 1.5. Ejemplo que combina los conceptos
+
+```python
+def es_mayor_de_edad(edad):
+    if edad >= 18:
+        return True
+    return False
+
+edades = [15, 22, 17, 30]
+
+for edad in edades:
+    if es_mayor_de_edad(edad):
+        print(edad, "es mayor de edad")
+    else:
+        print(edad, "es menor de edad")
+```
+
+Fíjate en que Python usa la **indentación** (los espacios al inicio de línea) para delimitar los bloques de código.
+
+## 1.6. Errores en programación
+
+* **Errores de sintaxis:** el código no respeta las reglas del lenguaje y no llega a ejecutarse.
+* **Errores de ejecución:** ocurren mientras el programa se ejecuta, por ejemplo dividir entre cero.
+* **Errores lógicos:** el programa funciona pero da un resultado incorrecto.
+
+Depurar (*debugging*) es el proceso de localizar y corregir estos errores.
+
+## 1.7. Ciclo de trabajo
+
+1. **Analizar** el problema.
+2. **Diseñar** el algoritmo.
+3. **Escribir** el código.
+4. **Probar** y depurar.
+5. **Mejorar** y documentar.
+
+---
+
+En la siguiente sección conocerás el lenguaje que vamos a utilizar: [2. Introducción a Python](/WikiJuan/curs-esp/adp/0-fundamentos-python/2-introduccion-a-python/).

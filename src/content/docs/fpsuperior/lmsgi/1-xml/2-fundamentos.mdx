@@ -1,0 +1,113 @@
+---
+title: "2. Fundamentos básicos de XML"
+description: "Componentes básicos de un documento XML: prólogo, elementos, atributos, texto, comentarios y reglas de buena formación."
+sidebar:
+  label: "2. Fundamentos de XML"
+  order: 2
+---
+
+Un documento XML es un archivo de texto que describe información de forma jerárquica mediante **marcas** (*markup*). Antes de crear documentos, conviene conocer sus componentes básicos.
+
+## 2.1. Ejemplo de documento XML
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Catálogo de libros -->
+<biblioteca>
+  <libro id="1" idioma="es">
+    <titulo>El Quijote</titulo>
+    <autor>Miguel de Cervantes</autor>
+    <precio moneda="EUR">19.95</precio>
+  </libro>
+</biblioteca>
+```
+
+## 2.2. Componentes básicos
+
+| Componente | Descripción | Ejemplo |
+| :--- | :--- | :--- |
+| **Prólogo** (*prolog*) | Declaración inicial con la versión y la codificación. Debe ir al principio del documento. | `<?xml version="1.0" encoding="UTF-8"?>` |
+| **Elemento** (*element*) | Unidad básica de información, delimitada por una etiqueta de apertura y otra de cierre. | `<titulo>El Quijote</titulo>` |
+| **Elemento raíz** (*root*) | Único elemento que contiene a todos los demás. | `<biblioteca>...</biblioteca>` |
+| **Atributo** (*attribute*) | Par nombre-valor que aporta información adicional a un elemento. El valor va entre comillas. | `<libro id="1">` |
+| **Contenido de texto** | Datos de carácter que hay entre las etiquetas. | `Miguel de Cervantes` |
+| **Comentario** (*comment*) | Texto ignorado por el analizador, útil para documentar. | `<!-- comentario -->` |
+| **Instrucción de procesamiento** | Información dirigida a la aplicación que procesa el documento. | `<?xml-stylesheet href="estilo.css"?>` |
+
+### Elementos
+
+Un elemento consta de una **etiqueta de apertura**, un **contenido** y una **etiqueta de cierre**:
+
+```xml
+<nombre>Ana</nombre>
+```
+
+Si no tiene contenido, puede escribirse como **elemento vacío**:
+
+```xml
+<salto/>
+```
+
+Los elementos pueden contener texto, otros elementos (anidados) o ambos.
+
+### Atributos
+
+Los atributos se escriben en la etiqueta de apertura y su valor siempre va entre comillas, simples o dobles:
+
+```xml
+<alumno dni="12345678A" curso="1DAW">Ana</alumno>
+```
+
+Como norma general, se usan **elementos** para los datos en sí y **atributos** para metadatos (identificadores, unidades, idioma, etc.).
+
+## 2.3. Estructura jerárquica
+
+Los elementos forman un **árbol**. Se utiliza la terminología familiar:
+
+* **Padre** (*parent*): elemento que contiene a otros. `<libro>` es padre de `<titulo>`.
+* **Hijo** (*child*): elemento contenido directamente en otro.
+* **Hermanos** (*siblings*): hijos de un mismo padre, como `<titulo>` y `<autor>`.
+* **Raíz** (*root*): el elemento de nivel superior, del que descienden todos los demás.
+
+## 2.4. Reglas de un documento bien formado
+
+Un documento es **bien formado** (*well-formed*) cuando cumple estas reglas de sintaxis:
+
+1. Tiene **un único elemento raíz**.
+2. Toda etiqueta de apertura tiene su **etiqueta de cierre** (o es un elemento vacío `<x/>`).
+3. Los elementos se **anidan correctamente**, sin solaparse: `<a><b></b></a>` es correcto; `<a><b></a></b>` no.
+4. Los nombres distinguen **mayúsculas y minúsculas**: `<Libro>` y `<libro>` son distintos.
+5. Los **valores de los atributos** van siempre entre comillas.
+6. Un elemento **no puede repetir un atributo** con el mismo nombre.
+7. Los caracteres especiales (`<`, `>`, `&`, `'`, `"`) deben escribirse con **entidades**: `&lt;`, `&gt;`, `&amp;`, `&apos;`, `&quot;`.
+
+### Reglas para los nombres
+
+* Pueden contener letras, dígitos, guiones (`-`), guiones bajos (`_`) y puntos (`.`).
+* Deben comenzar por una letra o un guion bajo.
+* No pueden contener espacios.
+* No deben comenzar por `xml` (en cualquier combinación de mayúsculas y minúsculas), que está reservado.
+
+### Ejemplo incorrecto
+
+```xml
+<libro>
+  <titulo>El Quijote</Titulo>
+  <precio moneda=EUR>19.95</precio>
+</libro>
+<libro></libro>
+```
+
+Errores: `<titulo>` se cierra con `</Titulo>`, el atributo `moneda` no tiene comillas y hay dos elementos raíz.
+
+## 2.5. Comentarios
+
+```xml
+<!-- Esto es un comentario -->
+```
+
+No pueden contener `--` en su interior ni colocarse antes de la declaración XML.
+
+---
+
+En la siguiente sección veremos cómo crear un documento XML en la práctica: [3. Cómo se crea un documento XML](/WikiJuan/fpsuperior/lmsgi/1-xml/3-creacion/).

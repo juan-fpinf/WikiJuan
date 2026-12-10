@@ -1,0 +1,127 @@
+---
+title: 7. Ejercicios de iniciación a Python
+description: Ejercicios básicos para practicar variables, operadores, condicionales, bucles, listas, diccionarios y funciones en Python.
+sidebar:
+  label: 7. Ejercicios
+  order: 7
+---
+
+Practica lo aprendido en las secciones anteriores. Escribe cada ejercicio en un archivo `.py` dentro de tu entorno virtual y ejecútalo desde VS Code. Cuando termines, compara con las [soluciones](/WikiJuan/curs-esp/adp/1-python/8-soluciones/).
+
+## Bloque 1. Salida, variables y operadores
+
+### Ejercicio 1. Hola, mundo
+
+Escribe un programa que muestre por pantalla el mensaje `¡Hola, mundo!`.
+
+### Ejercicio 2. Presentación
+
+Crea tres variables con tu nombre, tu edad y tu ciudad, y muestra una frase como: `Me llamo Ana, tengo 21 años y vivo en Valencia.` Usa una *f-string*.
+
+### Ejercicio 3. Operaciones básicas
+
+Dados `a = 17` y `b = 5`, muestra el resultado de la suma, la resta, la multiplicación, la división, la división entera, el resto y la potencia `a ** b`.
+
+### Ejercicio 4. Área y perímetro
+
+Pide por teclado la base y la altura de un rectángulo y muestra su área y su perímetro.
+
+### Ejercicio 5. Conversor de temperatura
+
+Pide una temperatura en grados Celsius y muestra su equivalente en Fahrenheit con un decimal. Fórmula: `F = C * 9 / 5 + 32`.
+
+## Bloque 2. Condicionales
+
+### Ejercicio 6. Par o impar
+
+Pide un número entero y indica si es par o impar.
+
+### Ejercicio 7. Mayor de tres números
+
+Pide tres números y muestra cuál es el mayor.
+
+### Ejercicio 8. Calificación
+
+Pide una nota entre 0 y 10 y muestra la calificación: *Suspenso* (menos de 5), *Aprobado* (5 a 6,9), *Notable* (7 a 8,9) o *Sobresaliente* (9 o más). Si la nota no está entre 0 y 10, muestra un mensaje de error.
+
+## Bloque 3. Bucles
+
+### Ejercicio 9. Cuenta atrás
+
+Muestra los números del 10 al 1 y, al final, el mensaje `¡Despegue!`.
+
+### Ejercicio 10. Tabla de multiplicar
+
+Pide un número y muestra su tabla de multiplicar del 1 al 10.
+
+### Ejercicio 11. Suma de números
+
+Pide números al usuario hasta que escriba `0` y muestra la suma de todos los introducidos.
+
+### Ejercicio 12. Números primos
+
+Pide un número entero positivo y muestra si es primo o no.
+
+## Bloque 4. Listas y diccionarios
+
+### Ejercicio 13. Estadísticas de una lista
+
+Dada la lista `notas = [7, 4.5, 8, 9.5, 6, 3]`, muestra el número de notas, la nota máxima, la mínima, la suma y la media.
+
+### Ejercicio 14. Filtrar aprobados
+
+Con la misma lista del ejercicio anterior, crea una nueva lista que contenga solo las notas iguales o superiores a 5 y muéstrala. Hazlo primero con un bucle y después con una comprensión de listas.
+
+### Ejercicio 15. Agenda
+
+Crea un diccionario con tres contactos (nombre como clave y teléfono como valor). Pide un nombre y muestra su teléfono o el mensaje `Contacto no encontrado` si no existe.
+
+### Ejercicio 16. Contador de palabras
+
+Pide una frase y muestra cuántas veces aparece cada palabra. Usa un diccionario.
+
+## Bloque 5. Funciones
+
+### Ejercicio 17. Función de saludo
+
+Define una función `saludar(nombre)` que devuelva `Hola, <nombre>` y llámala con dos nombres distintos.
+
+### Ejercicio 18. Función con valor por defecto
+
+Define una función `calcular_precio_final(precio, iva=0.21)` que devuelva el precio con IVA. Pruébala con y sin el segundo argumento.
+
+### Ejercicio 19. Media de una lista
+
+Define una función `media(valores)` que devuelva la media de una lista de números. Si la lista está vacía, debe devolver `None`.
+
+### Ejercicio 20. Palíndromo
+
+Define una función `es_palindromo(texto)` que indique si un texto se lee igual de izquierda a derecha que de derecha a izquierda, ignorando mayúsculas y espacios. Por ejemplo, `"Anita lava la tina"` es un palíndromo.
+
+## Bloque 6. Gestión de errores
+
+### Ejercicio 21. Entrada segura
+
+Pide un número entero. Si el usuario escribe algo que no es un número, muestra un mensaje de error en lugar de que el programa se detenga.
+
+### Ejercicio 22. División segura
+
+Pide dos números y muestra su división. Controla tanto la entrada no numérica como la división entre cero.
+
+## Bloque 7. Retos
+
+### Ejercicio 23. Adivina el número
+
+El programa elige un número aleatorio entre 1 y 20 (módulo `random`). El usuario debe adivinarlo y el programa le indicará si el número es mayor o menor. Al acertar, muestra el número de intentos.
+
+### Ejercicio 24. Calculadora
+
+Crea una calculadora que pida dos números y una operación (`+`, `-`, `*`, `/`) y muestre el resultado. Debe controlar la división entre cero y las operaciones no válidas.
+
+### Ejercicio 25. FizzBuzz
+
+Muestra los números del 1 al 50, pero: para los múltiplos de 3 escribe `Fizz`, para los múltiplos de 5 escribe `Buzz` y para los múltiplos de ambos escribe `FizzBuzz`.
+
+---
+
+Cuando termines, consulta las soluciones: [8. Soluciones](/WikiJuan/curs-esp/adp/1-python/8-soluciones/).

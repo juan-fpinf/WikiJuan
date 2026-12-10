@@ -1,0 +1,166 @@
+---
+title: 4. Bibliotecas de Python
+description: Qué son las bibliotecas de Python, cómo se usan y cuáles son las más habituales en análisis de datos.
+sidebar:
+  label: 4. Bibliotecas
+  order: 4
+---
+
+## 4.1. ¿Qué es una biblioteca?
+
+Una **biblioteca** (o *librería*) es una colección de código ya escrito y probado que puedes reutilizar en tus programas. En lugar de programar desde cero cómo leer un CSV, calcular una media o dibujar un gráfico, importas una biblioteca que ya lo hace.
+
+Las bibliotecas se organizan en **módulos** (archivos `.py`) y **paquetes** (carpetas de módulos). En la práctica, los tres términos se usan casi como sinónimos.
+
+## 4.2. Tipos de bibliotecas
+
+| Tipo | Descripción | Ejemplos |
+| :--- | :--- | :--- |
+| **Biblioteca estándar** | Incluida con Python; no hay que instalar nada. | `math`, `random`, `datetime`, `csv`, `json`, `pathlib`, `os` |
+| **Bibliotecas de terceros** | Creadas por la comunidad; se instalan con `pip` desde PyPI. | `numpy`, `pandas`, `matplotlib`, `requests` |
+| **Bibliotecas propias** | Módulos que escribes tú para reutilizar en tus proyectos. | `utilidades.py` |
+
+## 4.3. Usar una biblioteca
+
+### Importar
+
+```python
+import math
+
+print(math.sqrt(16))   # 4.0
+```
+
+### Importar con alias
+
+Es habitual usar alias convencionales para acortar nombres:
+
+```python
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+```
+
+### Importar solo lo necesario
+
+```python
+from math import pi, sqrt
+from datetime import date
+
+print(pi)
+print(date.today())
+```
+
+## 4.4. Instalar bibliotecas de terceros
+
+Con el entorno virtual activado:
+
+```bash
+python -m pip install pandas
+```
+
+Para actualizar o desinstalar:
+
+```bash
+python -m pip install --upgrade pandas
+python -m pip uninstall pandas
+```
+
+Para consultar la información de una biblioteca instalada:
+
+```bash
+pip show pandas
+```
+
+## 4.5. Biblioteca estándar: algunos ejemplos
+
+| Módulo | Función | Ejemplo |
+| :--- | :--- | :--- |
+| `math` | Funciones matemáticas. | `math.sqrt(25)` |
+| `random` | Números aleatorios. | `random.randint(1, 10)` |
+| `statistics` | Estadística básica. | `statistics.mean([4, 8, 6])` |
+| `datetime` | Fechas y horas. | `datetime.date.today()` |
+| `csv` | Lectura y escritura de CSV. | `csv.reader(archivo)` |
+| `json` | Datos en formato JSON. | `json.loads(texto)` |
+| `pathlib` | Rutas de archivos y carpetas. | `Path("data/ventas.csv")` |
+| `os` | Interacción con el sistema operativo. | `os.getcwd()` |
+| `collections` | Estructuras de datos adicionales. | `Counter(["a", "b", "a"])` |
+
+```python
+import statistics
+
+notas = [7, 8.5, 6, 9]
+print(statistics.mean(notas))     # 7.625
+print(statistics.median(notas))   # 7.75
+```
+
+## 4.6. Bibliotecas para análisis de datos
+
+| Biblioteca | Para qué sirve | Instalación |
+| :--- | :--- | :--- |
+| **NumPy** | Arreglos numéricos y cálculo vectorizado. | `pip install numpy` |
+| **Pandas** | Tablas de datos (`DataFrame`), lectura de CSV/Excel, limpieza y agrupación. | `pip install pandas` |
+| **Matplotlib** | Gráficos de líneas, barras, histogramas, etc. | `pip install matplotlib` |
+| **Seaborn** | Gráficos estadísticos atractivos sobre Matplotlib. | `pip install seaborn` |
+| **SciPy** | Algoritmos científicos y estadísticos. | `pip install scipy` |
+| **Plotly** | Gráficos interactivos. | `pip install plotly` |
+| **Statsmodels** | Modelos estadísticos y contrastes de hipótesis. | `pip install statsmodels` |
+| **scikit-learn** | Aprendizaje automático. | `pip install scikit-learn` |
+| **openpyxl** | Lectura y escritura de archivos de Excel. | `pip install openpyxl` |
+| **Jupyter** | Cuadernos interactivos. | `pip install jupyter` |
+
+## 4.7. Otras bibliotecas populares
+
+| Ámbito | Bibliotecas |
+| :--- | :--- |
+| **Web y APIs** | `requests`, `Flask`, `Django`, `FastAPI` |
+| **Extracción web** | `BeautifulSoup`, `Scrapy` |
+| **Bases de datos** | `sqlite3` (estándar), `SQLAlchemy` |
+| **Inteligencia artificial** | `TensorFlow`, `PyTorch`, `Keras` |
+| **Imágenes** | `Pillow`, `OpenCV` |
+| **Pruebas** | `unittest` (estándar), `pytest` |
+| **Interfaces gráficas** | `tkinter` (estándar), `PyQt` |
+| **Procesamiento de texto** | `re` (estándar), `NLTK`, `spaCy` |
+
+## 4.8. Ejemplo combinado
+
+```python
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+ventas = pd.DataFrame({
+    "mes": ["Ene", "Feb", "Mar", "Abr"],
+    "importe": [1200, 1500, 1100, 1800],
+})
+
+print("Media:", np.mean(ventas["importe"]))
+
+ventas.plot(x="mes", y="importe", kind="bar")
+plt.title("Ventas mensuales")
+plt.show()
+```
+
+## 4.9. Cómo elegir y usar bibliotecas con criterio
+
+* Comprueba si la **biblioteca estándar** ya resuelve tu necesidad.
+* Elige proyectos **mantenidos** y con buena documentación.
+* Consulta la ficha en [PyPI](https://pypi.org/) y su documentación oficial.
+* Instálalas siempre dentro de un **entorno virtual** y guárdalas en `requirements.txt`.
+* Usa `help(modulo)` o `dir(modulo)` para explorar lo que ofrece una biblioteca desde Python.
+
+```python
+import math
+
+print(dir(math))
+help(math.sqrt)
+```
+
+## 4.10. Resumen
+
+| Idea clave | Explicación |
+| :--- | :--- |
+| Biblioteca | Código reutilizable agrupado en módulos y paquetes. |
+| Estándar | Viene con Python (`math`, `json`, `pathlib`...). |
+| Terceros | Se instalan con `pip` (`numpy`, `pandas`...). |
+| Importación | `import`, `import ... as ...`, `from ... import ...`. |
+| Análisis de datos | NumPy, Pandas, Matplotlib, Seaborn, SciPy. |

@@ -1,0 +1,183 @@
+---
+title: 3. Crear un entorno virtual y comenzar un proyecto
+description: Cómo crear y activar un entorno virtual, instalar dependencias y organizar un proyecto de Python en VS Code.
+sidebar:
+  label: 3. Entorno virtual y proyecto
+  order: 3
+---
+
+Cada proyecto de Python debe tener su propio **entorno virtual**: una copia aislada del intérprete y de las bibliotecas. Así, las versiones que instales para un proyecto no afectan a otros.
+
+## 3.1. ¿Por qué usar un entorno virtual?
+
+* Evita conflictos entre versiones de una misma biblioteca.
+* No ensucia la instalación global de Python.
+* Permite reproducir el proyecto en otro equipo con las mismas dependencias.
+* Facilita compartir el trabajo (`requirements.txt`).
+
+## 3.2. Crear la carpeta del proyecto
+
+```bash
+mkdir analisis-ventas
+cd analisis-ventas
+code .
+```
+
+El último comando abre la carpeta en VS Code. También puedes usar *Archivo > Abrir carpeta*.
+
+## 3.3. Crear el entorno virtual
+
+Abre la terminal integrada (`` Ctrl + ` ``) y ejecuta:
+
+```bash
+python -m venv .venv
+```
+
+Esto crea la carpeta `.venv` con una copia del intérprete. En macOS y Linux puede ser necesario usar `python3`.
+
+## 3.4. Activar el entorno
+
+| Sistema | Comando |
+| :--- | :--- |
+| Windows (PowerShell) | `.venv\Scripts\Activate.ps1` |
+| Windows (cmd) | `.venv\Scripts\activate.bat` |
+| macOS / Linux | `source .venv/bin/activate` |
+
+Cuando está activo, el prompt muestra `(.venv)` al principio:
+
+```text
+(.venv) PS C:\proyectos\analisis-ventas>
+```
+
+Si PowerShell bloquea la activación, ejecuta una vez:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+Para salir del entorno:
+
+```bash
+deactivate
+```
+
+## 3.5. Seleccionar el entorno en VS Code
+
+1. Pulsa `Ctrl + Shift + P`.
+2. Ejecuta **Python: Select Interpreter**.
+3. Elige el intérprete que aparece como `.venv`.
+
+VS Code suele proponerlo automáticamente al detectar la carpeta `.venv`. Las nuevas terminales lo activarán solas.
+
+## 3.6. Instalar dependencias
+
+Con el entorno activado:
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install numpy pandas matplotlib jupyter
+```
+
+Comprueba lo instalado:
+
+```bash
+pip list
+```
+
+### Guardar y restaurar las dependencias
+
+```bash
+pip freeze > requirements.txt
+```
+
+Para recrear el entorno en otro equipo:
+
+```bash
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+## 3.7. Estructura recomendada del proyecto
+
+```text
+analisis-ventas/
+├── .venv/              # Entorno virtual (no se sube a Git)
+├── data/               # Datos de entrada (CSV, Excel...)
+├── notebooks/          # Cuadernos Jupyter
+├── src/                # Código fuente
+│   └── main.py
+├── .gitignore
+├── README.md
+└── requirements.txt
+```
+
+Crea la estructura desde la terminal:
+
+```bash
+mkdir data notebooks src
+```
+
+## 3.8. Primer programa del proyecto
+
+Crea el archivo `src/main.py`:
+
+```python
+import pandas as pd
+
+datos = pd.DataFrame({
+    "producto": ["Teclado", "Ratón", "Monitor"],
+    "precio": [29.9, 15.5, 149.0],
+})
+
+print(datos)
+print("Precio medio:", datos["precio"].mean())
+```
+
+Ejecútalo desde la terminal:
+
+```bash
+python src/main.py
+```
+
+o con el botón **▶ Run Python File** de VS Code.
+
+## 3.9. Control de versiones con Git
+
+Si usas Git, crea un `.gitignore` para no subir el entorno ni los archivos temporales:
+
+```text
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+```
+
+Después inicializa el repositorio:
+
+```bash
+git init
+git add .
+git commit -m "Estructura inicial del proyecto"
+```
+
+## 3.10. Resumen de pasos
+
+1. Crear y abrir la carpeta del proyecto.
+2. `python -m venv .venv`.
+3. Activar el entorno.
+4. Seleccionar el intérprete en VS Code.
+5. Instalar las dependencias con `pip` y guardarlas en `requirements.txt`.
+6. Organizar carpetas y crear el primer script.
+7. Añadir `.gitignore` y empezar el control de versiones.
+
+## 3.11. Problemas frecuentes
+
+| Problema | Solución |
+| :--- | :--- |
+| `python` no se reconoce | Reinstala marcando *Add to PATH* o usa `py -m venv .venv` en Windows. |
+| No se puede ejecutar `Activate.ps1` | Cambia la política de ejecución como se indica en 3.4. |
+| VS Code usa otro intérprete | Ejecuta *Python: Select Interpreter* y elige `.venv`. |
+| `ModuleNotFoundError` | El paquete no está instalado en el entorno activo: ejecuta `pip install paquete`. |
+| `pip` instala fuera del entorno | Usa siempre `python -m pip install ...` con el entorno activo. |
+| Se movió la carpeta del proyecto y el entorno falla | Borra `.venv` y vuelve a crearlo con `requirements.txt`. |

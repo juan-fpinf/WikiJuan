@@ -23,7 +23,7 @@ let sectionLabel = 'Módulo activo';
 
 if (isPython) {
   moduleTitle = 'Análisis de datos con Python';
-  moduleHome = '/WikiJuan/curs-esp/adp/';
+  moduleHome = '/WikiJuan/curs-esp/adp/areas-adp/';
 } else if (isMarcas) {
   moduleTitle = 'Lenguajes de marcas';
   moduleHome = '/WikiJuan/fpsuperior/lmsgi/areas/';
@@ -74,7 +74,7 @@ function containsCurrentPage(entry: SidebarEntry): boolean {
     : entry.entries.some(containsCurrentPage);
 }
 
-const visibleItems = isMarcas
+const visibleItems = isMarcas || isPython
   ? rawItems.filter((entry, index) => index < 3 || containsCurrentPage(entry))
   : rawItems;
 

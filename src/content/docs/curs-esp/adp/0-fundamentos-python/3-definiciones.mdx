@@ -1,0 +1,104 @@
+---
+title: Definiciones de Python y análisis de datos
+description: Glosario de conceptos básicos de Python, programación y análisis de datos, con tabla resumen.
+sidebar:
+  label: 5. Definiciones
+  order: 5
+---
+
+## Programación y lenguaje Python
+
+| Término | Descripción | Ejemplo |
+| :--- | :--- | :--- |
+| **Python** | Lenguaje de programación de alto nivel, interpretado y de propósito general, conocido por su sintaxis clara. | `print("Hola")` |
+| **Intérprete** | Programa que lee y ejecuta el código fuente instrucción a instrucción, sin compilarlo previamente. | El comando `python` ejecuta un archivo `.py`. |
+| **Script** | Archivo de texto con instrucciones que se ejecutan en secuencia. | `analisis.py` |
+| **Módulo** | Archivo de Python que contiene definiciones y código reutilizable que se puede importar. | `import math` |
+| **Paquete** | Conjunto de módulos organizados en una carpeta. | `pandas` es un paquete. |
+| **Biblioteca (librería)** | Colección de código reutilizable para realizar funciones concretas. | NumPy para cálculo numérico. |
+| **Importar** | Cargar un módulo o una biblioteca para poder usarlos en el programa. | `import numpy as np` |
+| **pip** | Gestor de paquetes de Python que instala bibliotecas desde el repositorio PyPI. | `pip install pandas` |
+| **PyPI** (*Python Package Index*) | Repositorio público donde se publican los paquetes de Python. | `pandas` se descarga desde PyPI. |
+| **Entorno virtual** | Copia aislada de Python y de sus paquetes para un proyecto concreto, que evita conflictos entre versiones. | `python -m venv .venv` |
+| **REPL** | Intérprete interactivo que lee una instrucción, la evalúa y muestra el resultado. | `>>> 2 + 3` devuelve `5`. |
+| **Indentación** | Espacios al inicio de línea que en Python delimitan los bloques de código. | El cuerpo de un `if` va sangrado. |
+| **Comentario** | Texto que el intérprete ignora y que sirve para documentar el código. | `# Calcula la media` |
+
+## Conceptos básicos de programación
+
+| Término | Descripción | Ejemplo |
+| :--- | :--- | :--- |
+| **Variable** | Nombre que hace referencia a un valor almacenado en memoria. | `edad = 20` |
+| **Tipo de dato** | Clase de valor que determina qué operaciones se pueden realizar con él. | `int`, `float`, `str`, `bool` |
+| **Cadena (`str`)** | Secuencia de caracteres de texto. | `"Hola"` |
+| **Entero (`int`)** | Número sin parte decimal. | `42` |
+| **Flotante (`float`)** | Número con parte decimal. | `3.14` |
+| **Booleano (`bool`)** | Valor lógico que solo puede ser verdadero o falso. | `True`, `False` |
+| **Operador** | Símbolo que realiza una operación sobre uno o más valores. | `+`, `==`, `and` |
+| **Expresión** | Combinación de valores, variables y operadores que produce un resultado. | `(a + b) / 2` |
+| **Condicional** | Estructura que ejecuta código solo si se cumple una condición. | `if nota >= 5:` |
+| **Bucle** | Estructura que repite un bloque de instrucciones. | `for i in range(3):` |
+| **Función** | Bloque de código con nombre que puede reutilizarse y devolver un resultado. | `def media(a, b):` |
+| **Parámetro / argumento** | Dato que una función recibe para trabajar con él. | En `media(4, 6)`, `4` y `6` son argumentos. |
+| **Excepción** | Error que se produce durante la ejecución y que puede gestionarse. | `ZeroDivisionError` al dividir entre cero. |
+| **Depuración** (*debugging*) | Proceso de localizar y corregir errores en un programa. | Ejecutar el código paso a paso. |
+
+## Estructuras de datos de Python
+
+| Término | Descripción | Ejemplo |
+| :--- | :--- | :--- |
+| **Lista** (`list`) | Colección ordenada y modificable de elementos. | `[1, 2, 3]` |
+| **Tupla** (`tuple`) | Colección ordenada e inmutable de elementos. | `(40.4, -3.7)` |
+| **Diccionario** (`dict`) | Colección de pares clave-valor. | `{"nombre": "Ana", "edad": 20}` |
+| **Conjunto** (`set`) | Colección sin orden y sin elementos repetidos. | `{1, 2, 3}` |
+| **Índice** | Posición de un elemento en una secuencia; en Python empieza en 0. | `lista[0]` es el primer elemento. |
+| **Segmentación** (*slicing*) | Extracción de una parte de una secuencia. | `lista[1:3]` |
+| **Comprensión de listas** | Forma compacta de crear una lista a partir de otra secuencia. | `[x * 2 for x in range(5)]` |
+
+## Análisis de datos
+
+| Término | Descripción | Ejemplo |
+| :--- | :--- | :--- |
+| **Dato** | Valor que representa un hecho, una medida o una observación. | La temperatura `21.5`. |
+| **Conjunto de datos** (*dataset*) | Colección organizada de datos sobre un mismo tema. | Un archivo con las ventas de un año. |
+| **Registro (fila)** | Cada observación individual de un conjunto de datos. | Una venta concreta. |
+| **Variable (columna)** | Característica medida en cada registro. | La columna `precio`. |
+| **Análisis de datos** | Proceso de inspeccionar, limpiar, transformar y modelar datos para extraer conclusiones. | Calcular las ventas medias por mes. |
+| **Limpieza de datos** (*data cleaning*) | Corrección o eliminación de datos erróneos, duplicados o incompletos. | Eliminar filas con valores vacíos. |
+| **Valor nulo / faltante** | Dato ausente en un registro. | `NaN` en Pandas. |
+| **Valor atípico** (*outlier*) | Valor muy alejado del resto de los datos. | Una edad de `250`. |
+| **Estadística descriptiva** | Conjunto de medidas que resumen un conjunto de datos. | Media, mediana y desviación típica. |
+| **Visualización de datos** | Representación gráfica de datos para facilitar su comprensión. | Un gráfico de barras de ventas. |
+| **CSV** (*Comma-Separated Values*) | Formato de texto en el que cada línea es un registro y los valores se separan con un delimitador. | `nombre,edad` |
+
+## Bibliotecas y herramientas
+
+| Término | Descripción | Ejemplo |
+| :--- | :--- | :--- |
+| **NumPy** | Biblioteca para el cálculo numérico con arreglos multidimensionales. | `np.array([1, 2, 3])` |
+| **Arreglo (`ndarray`)** | Estructura de NumPy que almacena elementos del mismo tipo en una cuadrícula. | `np.zeros((2, 3))` |
+| **Pandas** | Biblioteca para manipular y analizar datos tabulares. | `pd.read_csv("datos.csv")` |
+| **Series** | Estructura de Pandas unidimensional con etiquetas. | `pd.Series([1, 2, 3])` |
+| **DataFrame** | Estructura de Pandas bidimensional, formada por filas y columnas con etiquetas. | `df["precio"]` selecciona una columna. |
+| **Matplotlib** | Biblioteca para crear gráficos en Python. | `plt.plot(x, y)` |
+| **Jupyter Notebook** | Documento interactivo que combina código, resultados y texto en celdas. | Un archivo `.ipynb`. |
+| **Celda** | Bloque de un cuaderno Jupyter que contiene código o texto. | Se ejecuta con `Shift + Enter`. |
+| **Kernel** | Proceso que ejecuta el código de un cuaderno Jupyter. | El kernel de Python de un entorno virtual. |
+| **IDE** (*Integrated Development Environment*) | Entorno que integra editor, depurador y herramientas de desarrollo. | PyCharm o Visual Studio Code con extensiones. |
+
+## Tabla resumen
+
+| Concepto | En una frase | Herramienta o ejemplo |
+| :--- | :--- | :--- |
+| **Python** | Lenguaje sencillo y versátil para programar y analizar datos. | `python archivo.py` |
+| **Entorno virtual** | Aísla las bibliotecas de cada proyecto. | `.venv` |
+| **pip** | Instala bibliotecas externas. | `pip install numpy` |
+| **Variables y tipos** | Almacenan valores de distinta naturaleza. | `int`, `float`, `str`, `bool` |
+| **Control de flujo** | Decide qué se ejecuta y cuántas veces. | `if`, `for`, `while` |
+| **Funciones** | Reutilizan código con un nombre. | `def` |
+| **Estructuras de datos** | Agrupan varios valores. | Lista, tupla, diccionario, conjunto |
+| **NumPy** | Cálculo numérico rápido con arreglos. | `ndarray` |
+| **Pandas** | Manipulación de datos tabulares. | `DataFrame`, `Series` |
+| **Matplotlib** | Gráficos y visualización. | `plt.plot()` |
+| **Jupyter** | Código, resultados y explicaciones en un mismo documento. | Archivos `.ipynb` |
+| **VS Code** | Editor donde se escribe y ejecuta el código. | Extensiones Python, Pylance y Jupyter |
