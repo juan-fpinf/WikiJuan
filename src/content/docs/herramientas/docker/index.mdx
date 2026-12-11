@@ -1,0 +1,90 @@
+---
+title: Docker
+description: Qué es Docker, cómo funcionan sus contenedores y para qué se utiliza.
+---
+
+## ¿Qué es Docker?
+
+**Docker** es una plataforma que permite crear, distribuir y ejecutar aplicaciones en **contenedores**. Un contenedor reúne una aplicación y los archivos y dependencias que necesita para funcionar, y la ejecuta de forma aislada de otros procesos.
+
+Esto ayuda a preparar entornos de desarrollo y despliegue más consistentes. Por ejemplo, un equipo puede utilizar la misma imagen para ejecutar una aplicación con una versión concreta de Python y sus bibliotecas.
+
+## Conceptos básicos
+
+| Concepto | Descripción |
+| :--- | :--- |
+| **Imagen** | Plantilla que contiene los archivos y la configuración necesarios para crear un contenedor. |
+| **Contenedor** | Instancia de una imagen que puede iniciarse, detenerse y eliminarse. Una imagen puede utilizarse para crear varios contenedores. |
+| **Dockerfile** | Archivo de instrucciones para construir una imagen, por ejemplo indicando una imagen base y los archivos de la aplicación. |
+| **Docker Engine** | Componentes que permiten construir imágenes y gestionar y ejecutar contenedores. |
+| **Docker Hub** | Servicio de registro donde se pueden encontrar y compartir imágenes. |
+| **Volumen** | Mecanismo para almacenar datos fuera de la capa de escritura de un contenedor y conservarlos al reemplazarlo o eliminarlo. |
+| **Docker Compose** | Herramienta para definir y gestionar aplicaciones con uno o varios contenedores mediante un archivo de configuración. |
+
+Una imagen es el punto de partida; el contenedor es la instancia creada a partir de ella. Los cambios escritos solo dentro del contenedor pueden perderse al eliminarlo: utiliza volúmenes o montajes adecuados para los datos que deban conservarse.
+
+## Contenedores y máquinas virtuales
+
+Una **máquina virtual** ejecuta un sistema operativo invitado con su propio núcleo. Los contenedores, en cambio, comparten el núcleo del sistema en el que se ejecutan y aíslan sus procesos y recursos. Por ello suelen requerir menos recursos y arrancar más rápido, aunque no ofrecen exactamente el mismo aislamiento que una máquina virtual.
+
+En Windows y macOS, Docker Desktop puede utilizar un entorno Linux virtualizado para ejecutar contenedores Linux. Los requisitos y las opciones disponibles dependen del sistema y de la configuración.
+
+## ¿Para qué se utiliza?
+
+Docker permite:
+
+- Preparar entornos de desarrollo reproducibles para distintos proyectos.
+- Ejecutar aplicaciones con diferentes versiones de lenguajes y dependencias.
+- Probar servicios como bases de datos sin instalarlos directamente en el sistema principal.
+- Distribuir una imagen para ejecutar una aplicación en otros equipos compatibles.
+- Coordinar varios servicios, como una aplicación web y una base de datos, con Docker Compose.
+- Automatizar pruebas y despliegues en procesos de integración y entrega continua.
+
+Los contenedores facilitan la portabilidad, pero no garantizan por sí solos que una aplicación funcione en cualquier entorno: también importan la arquitectura, la configuración, los recursos y los servicios externos.
+
+## Docker Desktop y licencias
+
+**Docker Desktop** es una aplicación para gestionar Docker desde Windows, macOS y Linux. Incluye herramientas para trabajar con imágenes, contenedores y Docker Compose. También es posible instalar Docker Engine directamente en sistemas Linux compatibles.
+
+Docker Engine es un proyecto de código abierto. Docker Desktop tiene condiciones de licencia propias: es gratuito para uso personal, educación y otros casos contemplados por Docker, pero algunas organizaciones y usos profesionales requieren una suscripción. Consulta las condiciones vigentes antes de utilizarlo en una entidad.
+
+- [Sitio web oficial de Docker](https://www.docker.com/)
+- [Documentación de Docker](https://docs.docker.com/)
+- [Instalación de Docker](https://docs.docker.com/get-started/get-docker/)
+- [Licencia de Docker Desktop](https://docs.docker.com/subscription-billing/desktop-license/)
+
+## Primeros comandos
+
+Sigue la [guía de instalación de Docker](/WikiJuan/herramientas/docker/0-instalacion-docker/instalacion-docker/) para preparar Docker en tu equipo. Una vez instalado y en ejecución Docker Engine o Docker Desktop, abre una terminal y comprueba la instalación:
+
+```text
+docker --version
+docker compose version
+```
+
+Para comprobar que Docker puede descargar una imagen y ejecutar un contenedor, utiliza:
+
+```text
+docker run --rm hello-world
+```
+
+Si la imagen no está disponible localmente, Docker intentará descargarla. El contenedor muestra un mensaje de prueba y termina; la opción `--rm` elimina ese contenedor al finalizar.
+
+Otros comandos útiles son:
+
+```text
+docker ps
+docker ps -a
+docker images
+```
+
+`docker ps` muestra los contenedores en ejecución; con `-a` también incluye los detenidos. `docker images` muestra las imágenes disponibles localmente.
+
+## Seguridad y buenas prácticas
+
+- Utiliza imágenes de fuentes fiables y revisa sus versiones y actualizaciones.
+- No guardes contraseñas ni claves dentro de imágenes o archivos compartidos.
+- Evita conceder permisos innecesarios a los contenedores.
+- Comprueba dónde se almacenan los datos antes de eliminar o reemplazar un contenedor.
+
+Docker ayuda a aislar aplicaciones, pero no sustituye otras medidas de seguridad, como mantener el sistema actualizado y controlar el acceso a los servicios.

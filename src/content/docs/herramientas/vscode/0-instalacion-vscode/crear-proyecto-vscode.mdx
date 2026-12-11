@@ -1,0 +1,124 @@
+---
+title: Crear un proyecto en Visual Studio Code
+description: Cómo crear un proyecto desde cero, organizar sus carpetas y trabajar de forma segura.
+sidebar:
+  label: 3. Crear un proyecto
+  order: 3
+---
+
+## ¿Qué es un proyecto en VS Code?
+
+Un proyecto suele ser una **carpeta** que reúne los archivos y subcarpetas necesarios para realizar un trabajo. Visual Studio Code abre esa carpeta como espacio de trabajo y muestra su contenido en el explorador lateral.
+
+VS Code es un editor: crear una carpeta de proyecto no instala automáticamente un lenguaje, una biblioteca ni un servidor. Las herramientas necesarias dependen del tipo de proyecto.
+
+## 1. Crear la carpeta del proyecto
+
+1. En tu equipo, abre el explorador de archivos.
+2. Busca una ubicación de trabajo en el disco local, por ejemplo `Documentos\Proyectos` en Windows. Puedes crear la carpeta `Proyectos` si todavía no existe.
+3. Dentro de ella, crea una carpeta para el proyecto, por ejemplo `mi-primera-web`.
+4. Comprueba que tienes permiso para guardar archivos en esa ubicación.
+
+Una posible ruta en Windows sería `C:\Users\TuUsuario\Documents\Proyectos\mi-primera-web`. Tu ruta real puede ser distinta. En macOS y Linux también puedes crear una carpeta de proyectos dentro de tu directorio personal.
+
+Usa una carpeta independiente para cada proyecto y nombres claros. Por ejemplo, `mi-primera-web` es más fácil de reconocer que `nuevo` o `trabajo-final-final`.
+
+## 2. Abrir la carpeta en VS Code
+
+1. Abre Visual Studio Code.
+2. Selecciona **Archivo → Abrir carpeta**.
+3. Busca `mi-primera-web`, selecciónala y pulsa **Seleccionar carpeta** o **Abrir**.
+4. Comprueba que el nombre de la carpeta aparece en el **Explorador** de la barra lateral.
+
+Si VS Code pregunta si confías en los autores, acepta únicamente cuando conozcas y confíes en el contenido. Para un proyecto descargado que todavía no has revisado, utiliza el modo restringido hasta comprobarlo.
+
+Es importante abrir la **carpeta raíz del proyecto**, no solo un archivo suelto ni todo el disco: así verás sus archivos juntos y las herramientas podrán trabajar con el contexto adecuado.
+
+## 3. Crear archivos y directorios
+
+Vamos a preparar una página web sencilla:
+
+1. En el Explorador de VS Code, selecciona la carpeta del proyecto y pulsa **Nuevo archivo**.
+2. Escribe `index.html` y confirma el nombre.
+3. Selecciona **Nueva carpeta** y crea una carpeta llamada `css`.
+4. Dentro de `css`, crea un archivo llamado `estilos.css`. Puedes crear también una carpeta `imagenes` para las imágenes que añadas más adelante.
+
+La estructura será:
+
+```text
+mi-primera-web/
+├── index.html
+├── css/
+│   └── estilos.css
+└── imagenes/
+```
+
+La carpeta `mi-primera-web` es la **raíz** del proyecto. Mantener los archivos organizados por función facilita encontrarlos y compartir el proyecto completo.
+
+## 4. Escribir y guardar el contenido
+
+Abre `index.html` y escribe:
+
+```html
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Mi primera web</title>
+    <link rel="stylesheet" href="css/estilos.css">
+  </head>
+  <body>
+    <h1>Hola, mundo</h1>
+    <p>Este es mi primer proyecto en VS Code.</p>
+  </body>
+</html>
+```
+
+Abre `css/estilos.css` y añade:
+
+```css
+body {
+  font-family: sans-serif;
+}
+```
+
+Guarda ambos archivos con **Archivo → Guardar** o `Ctrl + S` en Windows y Linux (`Cmd + S` en macOS). Para comprobar la página, abre `index.html` en un navegador desde el explorador de archivos del sistema.
+
+La ruta `css/estilos.css` es relativa a `index.html`: indica que la hoja de estilos está dentro de la carpeta `css`. Consulta la [guía de rutas de acceso](/WikiJuan/fpsuperior/lmsgi/0-introduccion/4-rutas/) para aprender a utilizar `../` y otras rutas.
+
+## 5. Utilizar la terminal integrada
+
+Selecciona **Ver → Terminal** para abrir una terminal dentro de VS Code. Comprueba que su ubicación corresponda a la carpeta del proyecto antes de ejecutar comandos; si no es así, utiliza `cd` con la ruta adecuada.
+
+No ejecutes comandos que no comprendas ni instales dependencias de fuentes desconocidas. La página HTML de este ejemplo no necesita ejecutar comandos para abrirse en el navegador; otros proyectos pueden requerir herramientas adicionales.
+
+## ¿Por qué trabajar en el disco local?
+
+Como norma de trabajo, **evita editar y ejecutar el proyecto directamente desde un pendrive USB**. Una desconexión accidental, una extracción incorrecta o un dispositivo lento pueden interrumpir operaciones y provocar pérdida de datos o archivos incompletos.
+
+Una forma más segura de trabajar es:
+
+1. Copiar el proyecto completo desde el USB a una carpeta local, si procede.
+2. Abrir y editar la copia local en VS Code.
+3. Guardar los cambios y crear una copia actualizada en el USB u otro soporte al terminar.
+4. Comprobar que la copia se completó antes de cerrar o desconectar el dispositivo y expulsarlo de forma segura.
+
+El USB puede servir para trasladar archivos o mantener una copia, pero no debe ser la única copia. En equipos compartidos, comprueba dónde se guardan tus archivos y sigue las normas del centro: algunas ubicaciones locales pueden borrarse al cerrar la sesión.
+
+## Copias de seguridad y Git
+
+- Guarda el trabajo con frecuencia y mantén copias actualizadas en otro dispositivo o servicio autorizado.
+- Comprueba que las copias se pueden abrir. No dependas de una única ubicación.
+- Si trabajas en varios equipos, verifica qué copia contiene los últimos cambios antes de sustituir archivos.
+- Puedes utilizar Git para registrar el historial y GitHub como repositorio remoto. Una subida requiere confirmar y enviar los cambios; no ocurre automáticamente. Consulta [cómo vincular un proyecto](/WikiJuan/herramientas/github/1-iniciacion/vincular-proyecto/).
+- Un repositorio remoto no sustituye por sí solo una estrategia de copias de seguridad. No subas contraseñas, claves ni datos personales sin autorización.
+
+## Otras consideraciones
+
+- Guarda los archivos dentro de la carpeta correcta y revisa sus extensiones: `index.html` no es lo mismo que `index.html.txt`.
+- Mantén la estructura al copiar o compartir el proyecto para que las rutas relativas sigan funcionando.
+- Respeta mayúsculas y minúsculas en los nombres; pueden importar al publicar en otro sistema.
+- No confundas una carpeta sincronizada en la nube con una copia de seguridad independiente: comprueba que la sincronización haya terminado y que puedas recuperar versiones anteriores.
+- Instala solo las [extensiones](/WikiJuan/herramientas/vscode/0-instalacion-vscode/instalacion-extensiones/) que necesites y revisa los requisitos de cada proyecto.
+
+Para más información sobre la seguridad al abrir carpetas, consulta la [documentación de confianza del espacio de trabajo](https://code.visualstudio.com/docs/editing/workspaces/workspace-trust).

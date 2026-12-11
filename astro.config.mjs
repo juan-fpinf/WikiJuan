@@ -14,6 +14,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "WikiJuan",
+      favicon: "/WikiFP.png",
       locales: {
         root: {
           label: "Español",
@@ -39,6 +40,14 @@ export default defineConfig({
               label: "Instalación",
               items: [{ autogenerate: { directory: "herramientas/github/0-instalacion-github" } }],
             },
+            {
+              label: "Iniciación",
+              items: [{ autogenerate: { directory: "herramientas/github/1-iniciacion" } }],
+            },
+            {
+              label: "Trabajando con GitHub",
+              items: [{ autogenerate: { directory: "herramientas/github/2-trabajando" } }],
+            },
           ],
         },
         {
@@ -48,6 +57,16 @@ export default defineConfig({
             {
               label: "Instalación",
               items: [{ autogenerate: { directory: "herramientas/vscode/0-instalacion-vscode" } }],
+            },
+          ],
+        },
+        {
+          label: "Docker",
+          items: [
+            { label: "Introducción", slug: "herramientas/docker" },
+            {
+              label: "Instalación",
+              items: [{ autogenerate: { directory: "herramientas/docker/0-instalacion-docker" } }],
             },
           ],
         },

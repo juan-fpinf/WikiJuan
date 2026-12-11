@@ -14,6 +14,7 @@ const isDigitalizacion = path.includes('/fpsuperior/dasp');
 const isBigData = path.includes('/curs-esp/sbd');
 const isGithub = path.includes('/herramientas/github');
 const isVscode = path.includes('/herramientas/vscode');
+const isDocker = path.includes('/herramientas/docker');
 const isObs = path.includes('/herramientas/osbstudio');
 const isOtros = path.includes('/herramientas/otros');
 
@@ -41,6 +42,10 @@ if (isPython) {
   moduleTitle = 'GitHub';
   moduleHome = '/WikiJuan/herramientas/github/';
   sectionLabel = 'Herramienta activa';
+} else if (isDocker) {
+  moduleTitle = 'Docker';
+  moduleHome = '/WikiJuan/herramientas/docker/';
+  sectionLabel = 'Herramienta activa';
 } else if (isObs) {
   moduleTitle = 'OBS Studio';
   moduleHome = '/WikiJuan/herramientas/osbstudio/';
@@ -58,6 +63,7 @@ const filteredSidebar = sidebar.filter((entry) => {
   if (isBigData) return entry.label === 'Sistemas de Big Data';
   if (isVscode) return entry.label === 'Visual Studio Code';
   if (isGithub) return entry.label === 'GitHub';
+  if (isDocker) return entry.label === 'Docker';
   if (isObs) return entry.label === 'OBS Studio';
   if (isOtros) return entry.label === 'Otras herramientas';
   return false;

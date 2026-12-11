@@ -1,0 +1,66 @@
+---
+title: Visualizar la estructura de un repositorio
+description: Cómo consultar archivos y diagramas de repositorios públicos con GitIngest y GitDiagram.
+sidebar:
+  label: Esquemas de repositorios
+  order: 3
+---
+
+Al estudiar un proyecto en GitHub puede resultar útil obtener una visión general de sus carpetas, archivos y componentes. **GitIngest** y **GitDiagram** son servicios externos que permiten analizar un repositorio desde el navegador.
+
+Para acceder rápidamente a cada servicio, cambia la parte `hub` de `github.com`: conserva `git` y sustitúyela por `ingest` o `diagram`.
+
+| Servicio | Dirección del repositorio |
+| :--- | :--- |
+| GitHub | `https://github.com/usuario/repositorio` |
+| GitIngest | `https://gitingest.com/usuario/repositorio` |
+| GitDiagram | `https://gitdiagram.com/usuario/repositorio` |
+
+No modificas el repositorio al cambiar la dirección en tu navegador: estás abriendo una página de otro servicio.
+
+## GitIngest: estructura y contenido en texto
+
+[GitIngest](https://gitingest.com/) genera una representación textual del repositorio, que puede incluir un resumen, el árbol de carpetas y el contenido de archivos seleccionados. Puede ser útil para estudiar la estructura o preparar información para analizarla con otras herramientas.
+
+Para utilizarlo:
+
+1. Abre un repositorio público en GitHub.
+2. En la barra de direcciones, cambia `github.com` por `gitingest.com`, manteniendo el nombre del usuario y del repositorio.
+3. Pulsa **Intro** y espera a que el servicio procese el proyecto.
+4. Revisa el resumen, las carpetas y los archivos mostrados. Según sus opciones y límites, puede que no se incluya todo el contenido.
+
+Por ejemplo:
+
+```text
+https://github.com/octocat/Hello-World
+https://gitingest.com/octocat/Hello-World
+```
+
+También puedes entrar en [gitingest.com](https://gitingest.com/) y proporcionar allí la dirección del repositorio.
+
+## GitDiagram: diagrama del proyecto
+
+[GitDiagram](https://gitdiagram.com/) genera una representación visual de los componentes del repositorio y sus posibles relaciones. Puede ayudar a explorar un proyecto antes de leer sus archivos.
+
+1. Abre el repositorio público en GitHub.
+2. Cambia `github.com` por `gitdiagram.com` en la barra de direcciones.
+3. Pulsa **Intro** y espera a que se genere o cargue el diagrama.
+4. Explora sus elementos y contrasta las relaciones con el código original.
+
+Por ejemplo:
+
+```text
+https://github.com/octocat/Hello-World
+https://gitdiagram.com/octocat/Hello-World
+```
+
+También puedes introducir la dirección del repositorio en [gitdiagram.com](https://gitdiagram.com/). La disponibilidad y las funciones pueden cambiar según el servicio y el tamaño del proyecto.
+
+## Privacidad y precauciones
+
+- Utiliza preferentemente **repositorios públicos** y comprueba que tienes derecho a analizar y compartir su contenido.
+- Ambos son servicios de terceros independientes de GitHub. Al usarlos, el servicio procesa información del repositorio; revisa sus condiciones y política de privacidad.
+- No envíes código privado, datos personales ni información confidencial sin autorización expresa y sin conocer las condiciones de tratamiento. No compartas contraseñas ni tokens en enlaces o capturas.
+- Los resúmenes y diagramas son orientativos: pueden omitir archivos, contener errores o no reflejar los cambios más recientes. Comprueba siempre el repositorio original.
+
+Estas herramientas ayudan a explorar un proyecto, pero no sustituyen la lectura de su documentación y su código.

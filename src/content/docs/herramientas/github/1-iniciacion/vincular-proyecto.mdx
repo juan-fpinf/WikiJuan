@@ -1,0 +1,146 @@
+---
+title: Vincular un proyecto local con GitHub
+description: Cómo conectar por primera vez un proyecto del equipo con un repositorio de GitHub y subir sus archivos.
+sidebar:
+  label: Vincular un proyecto
+  order: 2
+---
+
+Vincular un proyecto permite conectar una carpeta de tu equipo con un repositorio remoto de GitHub. Git guarda los cambios en el repositorio local y después puedes enviarlos a GitHub mediante un **push**.
+
+Esta guía utiliza la terminal y parte de un proyecto que ya tienes en el equipo y un **repositorio nuevo y vacío** en GitHub. El repositorio puede ser público o privado.
+
+## 1. Antes de empezar
+
+Necesitas:
+
+- Una [cuenta de GitHub](/WikiJuan/herramientas/github/0-instalacion-github/2-crear-cuenta/).
+- Git instalado y el nombre y correo del autor configurados. Consulta la [guía de instalación y configuración](/WikiJuan/herramientas/github/0-instalacion-github/1-instalacion-github/).
+- Una carpeta con los archivos del proyecto.
+- Permisos para escribir en el repositorio de GitHub.
+
+No incluyas contraseñas, claves de acceso ni datos sensibles, tampoco en repositorios privados. Revisa los archivos antes de añadirlos a Git.
+
+## 2. Crea el repositorio en GitHub
+
+1. Inicia sesión en GitHub y selecciona **+ → New repository**.
+2. Escribe un nombre y elige **Public** o **Private**.
+3. Para este procedimiento, **no** añadas un README, `.gitignore` ni licencia desde GitHub: el repositorio remoto debe estar vacío. Podrás añadirlos después.
+4. Pulsa **Create repository**.
+5. En la página del repositorio, selecciona **HTTPS** y copia la dirección. Tendrá una forma similar a `https://github.com/tu-usuario/mi-proyecto.git`.
+
+Encontrarás más detalles en la [guía para crear un repositorio](/WikiJuan/herramientas/github/1-iniciacion/crear-repositorio/).
+
+Si el repositorio de GitHub ya contiene archivos o confirmaciones, no sigas estos pasos directamente: primero hay que integrar su historial con el del proyecto local. No uses `push --force` para evitar el aviso, ya que podrías sobrescribir cambios remotos.
+
+## 3. Abre la carpeta del proyecto
+
+Abre una terminal, como PowerShell en Windows o la terminal integrada de Visual Studio Code, y accede a la carpeta raíz del proyecto. Sustituye la ruta por la de tu equipo:
+
+```powershell
+cd "C:\Users\TuUsuario\Desktop\mi-proyecto"
+```
+
+En macOS o Linux, utiliza la ruta correspondiente de tu sistema. Después, comprueba si la carpeta ya pertenece a un repositorio Git:
+
+```text
+git rev-parse --show-toplevel
+```
+
+Si el comando muestra la raíz de tu proyecto, Git ya está inicializado: conserva su historial y pasa al siguiente apartado sin ejecutar `git init`. Si muestra una carpeta superior distinta, detente y comprueba si estás dentro de otro repositorio antes de continuar. Si indica que no es un repositorio Git, inicialízalo con:
+
+```text
+git init -b main
+```
+
+Este comando crea el repositorio local con una rama inicial llamada `main`. Requiere Git 2.28 o posterior.
+
+## 4. Prepara y confirma los archivos
+
+Antes de añadir los archivos, crea o revisa el archivo `.gitignore` en la raíz del proyecto para excluir los archivos locales que no deban formar parte del repositorio. Por ejemplo, si tu proyecto los utiliza:
+
+```gitignore
+.env
+node_modules/
+```
+
+El archivo `.gitignore` no deja de seguir automáticamente archivos que Git ya estuviera siguiendo. Comprueba también el historial si el proyecto ya tenía commits.
+
+Consulta la [guía de .gitignore](/WikiJuan/herramientas/github/1-iniciacion/gitignore/) para conocer sus reglas y comprobar qué archivos se ignoran.
+
+Revisa el estado, prepara los archivos y vuelve a comprobar lo que se va a confirmar:
+
+```text
+git status
+git add .
+git status
+```
+
+No continúes hasta asegurarte de que no hay archivos sensibles o innecesarios entre los cambios preparados. Después, crea la primera confirmación:
+
+```text
+git commit -m "Primer commit"
+```
+
+Un **commit** guarda una versión de los cambios en el repositorio local. Si el proyecto ya tenía commits y no hay cambios nuevos, no necesitas crear otro para vincularlo.
+
+## 5. Conecta el repositorio remoto
+
+Comprueba si ya existe alguna conexión remota:
+
+```text
+git remote -v
+```
+
+Si no aparece `origin`, añade el repositorio de GitHub con la dirección HTTPS que copiaste. Sustituye la dirección de ejemplo por la tuya:
+
+```text
+git remote add origin https://github.com/tu-usuario/mi-proyecto.git
+```
+
+`origin` es el nombre habitual de la conexión remota. Vuelve a ejecutar `git remote -v` para comprobar que apunta al repositorio correcto.
+
+Si `origin` ya existe, comprueba su dirección y no añadas otro con el mismo nombre. Continúa solo si corresponde al repositorio que quieres utilizar; si apunta a otro proyecto, revisa la [documentación sobre repositorios remotos](https://docs.github.com/es/get-started/git-basics/managing-remote-repositories) antes de modificarlo.
+
+## 6. Sube el proyecto por primera vez
+
+Comprueba el nombre de la rama actual:
+
+```text
+git branch --show-current
+```
+
+Si la rama se llama `main`, sube los commits con:
+
+```text
+git push -u origin main
+```
+
+Si tu proyecto ya tenía otra rama, sustituye `main` por el nombre que mostró el comando anterior. La opción `-u` configura el seguimiento de la rama remota para los siguientes envíos.
+
+Git puede pedirte que te autentiques. Sigue las indicaciones del gestor de credenciales o del navegador. Si se solicita un token para HTTPS, utiliza un token de acceso personal adecuado: GitHub no acepta la contraseña de la cuenta para las operaciones Git por HTTPS. No compartas el token.
+
+Cuando termine el envío, actualiza la página del repositorio en GitHub y comprueba que aparecen tus archivos y el commit.
+
+## 7. Envía cambios posteriores
+
+Después de modificar el proyecto, revisa los cambios y confirma únicamente los archivos que quieras compartir:
+
+```text
+git status
+git add .
+git status
+git commit -m "Describe los cambios"
+git push
+```
+
+Antes de cada commit, revisa los archivos preparados. Si trabajas con otras personas, puede que debas incorporar primero sus cambios; si Git rechaza el envío, lee el mensaje y resuelve la situación sin forzar el push.
+
+## Problemas frecuentes
+
+- **`not a git repository`:** comprueba que la terminal esté en la carpeta correcta y que el proyecto se haya inicializado.
+- **`remote origin already exists`:** ejecuta `git remote -v` y comprueba la dirección existente antes de cambiarla.
+- **Error de autenticación o permisos:** revisa la cuenta, el método de autenticación y que tengas permiso de escritura en el repositorio.
+- **Envío rechazado:** el remoto puede contener cambios que no están en tu equipo. Revisa su historial y la guía de GitHub antes de integrarlos; no fuerces el envío.
+
+Consulta la [documentación oficial para añadir código local a GitHub](https://docs.github.com/es/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github) y la [guía de autenticación](https://docs.github.com/es/authentication/keeping-your-account-and-data-secure/about-authentication-to-github).

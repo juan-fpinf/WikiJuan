@@ -1,0 +1,130 @@
+---
+title: Subir cambios con git push
+description: Aprende a preparar, confirmar y enviar los cambios de un proyecto local a GitHub.
+sidebar:
+  label: Git push
+  order: 2
+---
+
+## ¿Qué es git push?
+
+**`git push`** envía commits de un repositorio local a un repositorio remoto, como GitHub. Sirve para guardar allí los cambios confirmados y compartirlos con otras personas que tengan acceso.
+
+El proceso habitual tiene tres pasos:
+
+1. **Preparar** los archivos con `git add`.
+2. **Confirmar** los cambios localmente con `git commit`.
+3. **Enviar** los commits con `git push`.
+
+`git push` no envía automáticamente los cambios que todavía no forman parte de un commit. Para recibir cambios del remoto se utiliza [`git pull`](/WikiJuan/herramientas/github/2-trabajando/pull/).
+
+## Antes de empezar
+
+Necesitas Git instalado, un proyecto local vinculado a un repositorio de GitHub y permiso de escritura en el repositorio de destino. Si aún no tienes el proyecto vinculado, consulta [cómo vincular un proyecto local](/WikiJuan/herramientas/github/1-iniciacion/vincular-proyecto/).
+
+En Visual Studio Code, selecciona **Archivo → Abrir carpeta** y abre el proyecto. Después, abre la terminal integrada desde **Ver → Terminal** y comprueba que está situada en la carpeta del proyecto.
+
+Comprueba el estado, la rama y el repositorio remoto:
+
+```text
+git status
+git branch --show-current
+git remote -v
+git branch -vv
+```
+
+Revisa que la rama actual sea la que quieres enviar y que el remoto —habitualmente `origin`— apunte al repositorio correcto. `git branch -vv` también muestra la rama de seguimiento si está configurada.
+
+No incluyas contraseñas, tokens ni otros datos sensibles, tampoco en repositorios privados. Revisa las reglas de [`.gitignore`](/WikiJuan/herramientas/github/1-iniciacion/gitignore/) antes de preparar los archivos.
+
+## 1. Revisar y preparar los cambios
+
+Para ver el estado de los archivos:
+
+```text
+git status
+```
+
+Puedes consultar los cambios de archivos ya rastreados que todavía no has preparado con `git diff`. Los archivos nuevos aparecen como **untracked** en `git status`; revisa su contenido antes de añadirlos.
+
+Para preparar un archivo concreto, sustituye el nombre de ejemplo por su ruta:
+
+```text
+git add archivo.txt
+```
+
+Si has revisado todos los cambios y quieres preparar todos los archivos no ignorados del directorio actual y sus subcarpetas, puedes ejecutar `git add .` desde la raíz del proyecto.
+
+Comprueba de nuevo lo preparado:
+
+```text
+git status
+git diff --cached
+```
+
+`git diff --cached` muestra el contenido preparado para el próximo commit. Si aparece algo que no quieres incluir, retíralo del área de preparación y revisa el resultado antes de continuar. Por ejemplo:
+
+```text
+git restore --staged archivo.txt
+```
+
+Este comando conserva los cambios del archivo en tu equipo. Si el repositorio aún no tiene ningún commit, consulta las indicaciones que muestra `git status` para retirar un archivo preparado.
+
+## 2. Crear un commit
+
+Cuando los archivos preparados estén correctos, crea una confirmación con un mensaje descriptivo:
+
+```text
+git commit -m "Añade la página de contacto"
+```
+
+El commit queda guardado en tu repositorio **local**. Si Git informa de que no hay cambios preparados, revisa `git status`: puede que tengas que añadir archivos o que no haya nada nuevo que confirmar. Si ya tienes commits locales pendientes de envío, no necesitas crear otro para hacer *push*.
+
+## 3. Enviar los commits a GitHub
+
+Si tu rama ya tiene una rama remota de seguimiento configurada y corresponde al destino deseado, ejecuta:
+
+```text
+git push
+```
+
+La primera vez que envías una rama, puedes indicar el remoto y configurar el seguimiento. Por ejemplo, **si la rama local actual se llama `main`** y quieres enviarla a `main` en `origin`:
+
+```text
+git push -u origin main
+```
+
+Sustituye los nombres por los de tu proyecto. La opción `-u` configura la rama remota de seguimiento para usos posteriores. Comprueba siempre la rama y el destino antes de enviar.
+
+Git puede pedirte que te autentiques mediante el gestor de credenciales o el navegador. Si se solicita un token por HTTPS, utiliza un token de acceso personal adecuado: la contraseña de tu cuenta no sirve para las operaciones Git por HTTPS.
+
+## 4. Comprobar el resultado
+
+Cuando termine el comando:
+
+1. Ejecuta `git status` y comprueba si quedan cambios o commits pendientes.
+2. Abre el repositorio en GitHub, selecciona la rama a la que has enviado los cambios y actualiza la página.
+3. Comprueba que aparecen el commit y los archivos esperados.
+
+Si Git muestra `Everything up-to-date`, no hay commits nuevos que enviar a ese destino. Esto no significa que los cambios sin confirmar se hayan subido.
+
+## Enviar cambios con Visual Studio Code
+
+También puedes utilizar la interfaz gráfica:
+
+1. Abre **Control de código fuente** en la barra lateral y revisa los archivos modificados.
+2. Usa el botón **+** para preparar los archivos que quieras incluir y revisa sus cambios.
+3. Escribe un mensaje y pulsa **Confirmar** (*Commit*).
+4. Utiliza **Sincronizar cambios** o la opción **Insertar** (*Push*) del menú, según lo que muestre VS Code, y sigue las indicaciones de autenticación.
+
+**Sincronizar cambios** puede recibir cambios remotos además de enviar los locales. Comprueba el resultado en GitHub y resuelve cualquier error que aparezca.
+
+## Problemas frecuentes
+
+- **El envío se rechaza porque la rama remota tiene cambios nuevos:** revisa e incorpora esos cambios antes de volver a enviar. Consulta la [guía de `git pull`](/WikiJuan/herramientas/github/2-trabajando/pull/). No uses `push --force` para evitar el rechazo.
+- **Sin permisos o error de autenticación:** comprueba la cuenta, la dirección remota y que tengas permiso de escritura.
+- **La rama está protegida:** el proyecto puede exigir una rama separada y una *pull request* en lugar de permitir el envío directo.
+- **No hay rama de seguimiento:** comprueba la rama y el remoto; si corresponde, configura el seguimiento con `git push -u origin nombre-rama`.
+- **GitHub bloquea un secreto:** no ignores el aviso. Sigue las instrucciones para retirar el secreto de los commits y, si ha quedado expuesto, revócalo o cámbialo.
+
+Para más información, consulta la [documentación oficial sobre git push](https://docs.github.com/es/get-started/using-git/pushing-commits-to-a-remote-repository).

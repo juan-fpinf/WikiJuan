@@ -1,0 +1,105 @@
+---
+title: Descargar un repositorio de GitHub
+description: Cómo descargar un repositorio como ZIP o clonarlo con Git o GitHub Desktop.
+sidebar:
+  label: Descargar un repositorio
+  order: 4
+---
+
+Puedes obtener una copia de un repositorio de GitHub en tu equipo de distintas maneras. La elección depende de si solo necesitas sus archivos o si también quieres trabajar con Git.
+
+| Opción | Qué obtienes | Cuándo utilizarla |
+| :--- | :--- | :--- |
+| **Download ZIP** | Una instantánea de los archivos de la rama o versión seleccionada, sin el historial de Git ni conexión con el remoto. | Para consultar o utilizar los archivos sin gestionar cambios con Git. |
+| **Clonar** | Una copia local del repositorio con su historial Git y una conexión al repositorio remoto. | Para trabajar con Git, recibir cambios y, si tienes permiso, subir los tuyos. |
+
+Para descargar o clonar un repositorio privado necesitas iniciar sesión con una cuenta que tenga acceso. Para enviar cambios a cualquier repositorio necesitas permiso de escritura; poder descargarlo no concede ese permiso.
+
+## 1. Descargar como archivo ZIP
+
+1. Abre en el navegador la página principal del repositorio en GitHub.
+2. Si necesitas una rama concreta, selecciónala en el menú de ramas situado sobre la lista de archivos.
+3. Pulsa **Code** y selecciona **Download ZIP**.
+4. Guarda el archivo descargado y extráelo. En Windows, puedes hacer clic derecho sobre el ZIP y seleccionar **Extraer todo**.
+5. Abre la carpeta extraída para consultar los archivos.
+
+El ZIP no se actualiza automáticamente y no incluye el historial Git. Si más adelante quieres los cambios publicados, tendrás que volver a descargar los archivos o clonar el repositorio. Antes de ejecutar código descargado, revisa su procedencia y sus instrucciones.
+
+## 2. Clonar con Git desde la terminal
+
+Para esta opción necesitas [Git instalado](/WikiJuan/herramientas/github/0-instalacion-github/1-instalacion-github/) y acceso al repositorio.
+
+### Copiar la dirección
+
+1. En GitHub, abre la página principal del repositorio.
+2. Pulsa **Code** y selecciona **HTTPS**.
+3. Copia la dirección que aparece, por ejemplo `https://github.com/usuario/mi-proyecto.git`.
+
+### Crear la copia local
+
+Abre PowerShell, Git Bash o la terminal de tu editor y entra en la carpeta **donde quieres crear la copia**. Por ejemplo, en Windows:
+
+```powershell
+cd "C:\Users\TuUsuario\Desktop"
+```
+
+Sustituye la ruta por la de tu equipo. Después, ejecuta `git clone` con la dirección copiada:
+
+```text
+git clone https://github.com/usuario/mi-proyecto.git
+```
+
+Git creará una carpeta llamada normalmente como el repositorio. Entra en ella y comprueba su estado y la dirección remota:
+
+```text
+cd mi-proyecto
+git status
+git remote -v
+```
+
+Sustituye `mi-proyecto` por el nombre real de la carpeta. La conexión remota suele llamarse `origin`. No necesitas ejecutar `git init` ni `git remote add origin` después de clonar: Git ya ha preparado el repositorio local y su conexión.
+
+Para un repositorio privado, Git puede solicitar autenticación mediante el gestor de credenciales o el navegador. Si se solicita un token por HTTPS, utiliza un token de acceso personal adecuado; la contraseña de GitHub no sirve para estas operaciones.
+
+### Recibir cambios posteriores
+
+Dentro de la carpeta clonada, puedes comprobar tu estado y traer cambios de la rama remota configurada:
+
+```text
+git status
+git pull
+```
+
+`git pull` descarga e integra cambios; no sustituye automáticamente todos tus archivos. Si tienes modificaciones locales o Git informa de un conflicto, revisa el mensaje y resuélvelo antes de continuar.
+
+Para subir tus propios cambios necesitas crear un commit y tener permiso de escritura en el repositorio remoto. Consulta la [guía para vincular un proyecto](/WikiJuan/herramientas/github/1-iniciacion/vincular-proyecto/) para repasar los commits y el envío con `git push`.
+
+## 3. Clonar con GitHub Desktop
+
+GitHub Desktop es una alternativa gráfica disponible para Windows y macOS:
+
+1. Instala y abre GitHub Desktop. Inicia sesión si el repositorio requiere autenticación.
+2. En la página del repositorio de GitHub, pulsa **Code → Open with GitHub Desktop** y permite que se abra la aplicación.
+3. Comprueba el repositorio y elige la ubicación local.
+4. Pulsa **Clone** y espera a que termine la descarga.
+
+También puedes usar **File → Clone Repository** dentro de GitHub Desktop y elegir un repositorio o introducir su dirección en la pestaña **URL**.
+
+## Repositorios de otras personas
+
+Clonar un repositorio público permite trabajar con una copia local, pero no concede permiso para subir cambios al proyecto original. Si quieres proponer cambios, puedes crear una copia en tu cuenta mediante **Fork**, clonar esa copia y enviar una solicitud de cambios (*pull request*) al proyecto original.
+
+Revisa siempre la licencia del proyecto antes de reutilizar o distribuir su contenido.
+
+## Problemas frecuentes
+
+- **Repositorio no encontrado o acceso denegado:** comprueba la dirección, la cuenta con la que te autenticas y los permisos del repositorio.
+- **`git` no se reconoce:** instala Git y vuelve a abrir la terminal.
+- **La carpeta de destino ya existe y no está vacía:** elige otra ubicación o nombre; no elimines archivos sin comprobarlos.
+- **Faltan dependencias o archivos de configuración:** algunos archivos no se guardan en Git. Consulta el README del proyecto para instalarlos o configurarlos.
+
+## Más información
+
+- [Descargar archivos desde GitHub](https://docs.github.com/es/repositories/working-with-files/using-files/downloading-files-from-github).
+- [Clonar un repositorio](https://docs.github.com/es/repositories/creating-and-managing-repositories/cloning-a-repository).
+- [Clonar repositorios con GitHub Desktop](https://docs.github.com/es/desktop/adding-and-cloning-repositories/cloning-and-forking-repositories-from-github-desktop).

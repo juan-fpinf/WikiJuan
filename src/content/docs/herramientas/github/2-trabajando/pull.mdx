@@ -1,0 +1,154 @@
+---
+title: Actualizar un proyecto con git pull
+description: Aprende a descargar e integrar los cambios de un repositorio remoto con git pull.
+sidebar:
+  label: Git pull
+  order: 1
+---
+
+## ¿Qué es git pull?
+
+**`git pull`** descarga cambios de un repositorio remoto y trata de incorporarlos a la rama local actual. Es útil, por ejemplo, cuando otra persona ha subido cambios a GitHub y necesitas trabajar con una versión actualizada del proyecto.
+
+El proceso tiene dos partes: primero Git obtiene los cambios con **`fetch`** y después los integra en tu rama. La integración puede realizarse mediante una combinación (*merge*), un *rebase* u otra opción, según la configuración o los argumentos utilizados.
+
+`git pull` no envía tus cambios a GitHub: para eso se utiliza `git push`. Tampoco es lo mismo que una **pull request**, que es una propuesta para revisar e incorporar cambios en GitHub.
+
+## Antes de empezar
+
+Necesitas Git instalado, una copia local de un repositorio y acceso de lectura al repositorio remoto. Si todavía no tienes una copia, consulta [cómo descargar y clonar un repositorio](/WikiJuan/herramientas/github/1-iniciacion/descargar-repositorio/).
+
+### Abrir el proyecto en Visual Studio Code
+
+1. En Visual Studio Code, selecciona **Archivo → Abrir carpeta** y abre la carpeta de tu proyecto, por ejemplo `PROYECTO`.
+2. Selecciona **Ver → Terminal** para abrir la terminal integrada. También puedes utilizar el atajo configurado en tu equipo, por ejemplo `Ctrl + ñ`; puede variar según el teclado y la configuración.
+3. Comprueba que la terminal esté situada en la carpeta del proyecto. Si es necesario, entra en ella con `cd` y la ruta correspondiente.
+
+No es necesario inicializar Git de nuevo si el proyecto ya es un repositorio. Si aún no está vinculado a GitHub, consulta [cómo vincular un proyecto local](/WikiJuan/herramientas/github/1-iniciacion/vincular-proyecto/).
+
+### Comprobar el estado y la conexión
+
+En la terminal, comprueba el estado del proyecto:
+
+```text
+git status
+git branch --show-current
+git remote -v
+git branch -vv
+```
+
+- `git status` muestra la rama y los cambios locales pendientes.
+- `git branch --show-current` muestra el nombre de la rama actual.
+- `git remote -v` muestra las direcciones remotas configuradas; el remoto suele llamarse `origin`.
+- `git branch -vv` permite comprobar si la rama actual tiene una rama remota de seguimiento configurada. La información sobre cambios remotos puede estar desactualizada hasta ejecutar `fetch` o `pull`.
+
+Por ejemplo, `git remote -v` puede mostrar:
+
+```text
+origin  https://github.com/usuario/proyecto.git (fetch)
+origin  https://github.com/usuario/proyecto.git (push)
+```
+
+La dirección debe corresponder al repositorio que quieres consultar. Si no aparece ningún remoto, primero tendrás que vincular el proyecto.
+
+Si tienes cambios locales sin confirmar, revísalos y guárdalos de forma segura antes de continuar. Puedes crear un commit si están listos; no descartes cambios para solucionar un error sin entender sus consecuencias.
+
+## Comprobar los cambios de GitHub
+
+Antes de hacer *pull*, puedes obtener la información más reciente del remoto:
+
+```text
+git fetch origin
+```
+
+`git fetch` descarga información y commits del remoto, pero no integra esos cambios en la rama local ni modifica tus archivos de trabajo. Puede pedirte que te autentiques.
+
+Para los siguientes ejemplos, comprueba que tu rama local sea `main` y que siga a `origin/main`. Si utilizas otra rama o remoto, sustituye los nombres en los comandos.
+
+Muestra el último commit de la rama remota conocida después del `fetch`:
+
+```text
+git log -1 --format="%h | %ad | %s" --date=local origin/main
+```
+
+Muestra el último commit de tu rama local:
+
+```text
+git log -1 --format="%h | %ad | %s" --date=local HEAD
+```
+
+Cada línea muestra el identificador abreviado, la fecha local y el mensaje del commit. Si son distintos, eso no indica por sí solo cuál de las ramas está adelantada. Para comparar los commits exclusivos de cada una, ejecuta:
+
+```text
+git rev-list --left-right --count HEAD...origin/main
+```
+
+El primer número corresponde a los commits solo locales y el segundo, a los commits solo remotos. Por ejemplo, `0 2` indica que hay dos commits remotos que todavía no están en la rama local; si ambos números son mayores que cero, las ramas han divergido.
+
+Para ver los nombres de archivos modificados entre el antepasado común y la versión remota, ejecuta:
+
+```text
+git diff --name-status HEAD...origin/main
+```
+
+Esta comparación no muestra tus cambios locales sin confirmar. Utiliza `git status` para revisarlos. Las comparaciones de historial requieren que ambas ramas tengan commits y compartan un antepasado.
+
+## Actualizar la rama actual
+
+Si la rama tiene una rama remota de seguimiento configurada, ejecuta:
+
+```text
+git pull --ff-only
+```
+
+La opción `--ff-only` actualiza la rama solo si Git puede avanzar directamente hasta la versión remota sin combinar historiales divergentes. Si ambas ramas tienen commits distintos, Git se detendrá para que puedas revisar la situación.
+
+También puedes indicar el remoto y la rama explícitamente. Por ejemplo, **si estás situado en tu rama local `main`** y quieres actualizarla desde `main` de `origin`:
+
+```text
+git pull --ff-only origin main
+```
+
+Sustituye `origin` y `main` por los nombres correspondientes a tu proyecto. El comando integra la rama remota indicada en la rama local **actual**, por lo que debes comprobar dónde estás antes de ejecutarlo.
+
+Al finalizar, utiliza `git status` para comprobar el resultado. Si Git indica `Already up to date`, no hay cambios nuevos que incorporar desde la rama consultada.
+
+Si Git solicita autenticación durante la descarga, sigue las indicaciones del gestor de credenciales o del navegador. La actualización incorpora cambios al equipo; para subir tus commits a GitHub se utiliza `git push`.
+
+Sin `--ff-only`, puedes usar `git pull` con la rama de seguimiento configurada, pero el comportamiento al integrar cambios divergentes depende de la configuración de Git o de las opciones indicadas.
+
+## ¿Qué pasa si las ramas han divergido?
+
+Si tienes commits locales y también hay commits remotos que tu rama no contiene, `--ff-only` no puede avanzar directamente. Revisa el estado, el historial y las normas de tu equipo antes de decidir cómo integrar los cambios.
+
+Una opción es combinar los historiales mediante `git pull --no-rebase`, que utiliza *merge*. Otra es usar *rebase* cuando sea apropiado para el proyecto. No fuerces un envío ni elimines commits para evitar el aviso.
+
+## Resolver un conflicto de combinación
+
+Al integrar cambios mediante *merge*, Git puede detectar que no puede combinarlos automáticamente. En ese caso:
+
+1. Ejecuta `git status` para ver qué archivos tienen conflictos.
+2. Abre cada archivo y revisa los bloques delimitados por `<<<<<<<`, `=======` y `>>>>>>>`.
+3. Decide qué contenido conservar, edita el resultado y elimina los marcadores.
+4. Guarda los archivos y márcalos como resueltos con `git add` seguido de los nombres correspondientes.
+5. Ejecuta `git status` y sigue las indicaciones para terminar la combinación, normalmente con `git commit`.
+
+Si decides cancelar una combinación en curso, `git merge --abort` intenta devolverla al estado anterior a la combinación. Este comando es para un *merge*, no para un *rebase*; revisa siempre `git status` antes de actuar.
+
+## Actualizar con GitHub Desktop
+
+1. Abre GitHub Desktop y selecciona el repositorio y la rama que quieras actualizar.
+2. Pulsa **Fetch origin** para buscar cambios remotos.
+3. Si hay cambios disponibles, pulsa **Pull origin** para incorporarlos.
+4. Si aparece un conflicto, sigue las indicaciones de la aplicación y revisa los archivos afectados.
+
+GitHub Desktop no sube tus commits al hacer *pull*: para enviarlos se utiliza **Push origin**.
+
+## Problemas frecuentes
+
+- **No hay rama de seguimiento:** comprueba `git branch -vv` o indica el remoto y la rama explícitamente tras verificar la rama actual.
+- **Cambios locales bloquean la actualización:** revisa y guarda tus cambios antes de volver a intentarlo.
+- **Ramas divergentes:** `--ff-only` se detiene; revisa el historial y decide cómo integrar los cambios.
+- **Error de acceso:** comprueba la dirección con `git remote -v`, tu conexión y tus permisos o credenciales.
+
+Para más información, consulta [cómo obtener cambios de un repositorio remoto](https://docs.github.com/es/get-started/using-git/getting-changes-from-a-remote-repository) y la [documentación de git pull](https://git-scm.com/docs/git-pull).

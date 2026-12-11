@@ -1,0 +1,99 @@
+---
+title: Crear un repositorio en GitHub
+description: Aprende a crear repositorios públicos y privados y a publicar una web con GitHub Pages.
+sidebar:
+  label: Crear un repositorio
+  order: 1
+---
+
+Un **repositorio** es el espacio donde GitHub almacena los archivos de un proyecto y el historial de cambios gestionado por Git. Puedes utilizarlo para guardar ejercicios, colaborar con otras personas o publicar una página web.
+
+Para seguir esta guía necesitas una [cuenta de GitHub](/WikiJuan/herramientas/github/0-instalacion-github/2-crear-cuenta/) y acceso a Internet. Puedes crear y gestionar repositorios desde el navegador.
+
+## Repositorios públicos y privados
+
+Al crear un repositorio debes elegir su visibilidad:
+
+| Visibilidad | Quién puede acceder | Ejemplo de uso |
+| --- | --- | --- |
+| **Public** | Cualquier persona puede ver el contenido; solo quienes tengan permisos pueden modificarlo directamente. | Proyectos que quieres compartir o mostrar en un portafolio. |
+| **Private** | Solo tú y las personas a quienes concedas acceso, así como quienes tengan acceso por la organización propietaria. | Ejercicios o proyectos que aún no quieres compartir públicamente. |
+
+Un repositorio público no concede automáticamente una licencia de uso a otras personas. Si quieres permitir que reutilicen tu código, añade una licencia adecuada.
+
+No subas contraseñas, claves de acceso ni otros datos sensibles, tampoco a repositorios privados. Si haces público un repositorio privado, revisa antes sus archivos y su historial: otra persona podría copiarlos.
+
+## Crear un repositorio
+
+1. Inicia sesión en [GitHub](https://github.com/).
+2. Pulsa **+** en la esquina superior derecha y selecciona **New repository**. También puedes abrir [github.com/new](https://github.com/new).
+3. En **Owner**, selecciona tu cuenta personal. Para usar una organización necesitas permisos de creación.
+4. En **Repository name**, escribe un nombre, por ejemplo `mis-ejercicios`. Puedes añadir una descripción en **Description**.
+5. Selecciona **Public** o **Private** según quién deba acceder.
+6. Para empezar un proyecto nuevo desde GitHub, activa **Add README**. El archivo `README.md` permite explicar para qué sirve el proyecto y cómo utilizarlo.
+7. Opcionalmente, añade un archivo **.gitignore** para indicar qué archivos no debe seguir Git y una **licencia** para especificar los permisos de uso.
+8. Pulsa **Create repository**.
+
+Si vas a subir un repositorio Git que ya existe en tu equipo, crea el repositorio de GitHub sin README, `.gitignore` ni licencia iniciales para evitar conflictos entre historiales. Podrás añadirlos después.
+
+La dirección de un repositorio de una cuenta personal tendrá normalmente esta forma: `https://github.com/tu-usuario/mis-ejercicios`.
+
+## Añadir archivos desde el navegador
+
+1. Abre tu repositorio y selecciona **Add file**.
+2. Elige **Create new file** para crear un archivo o **Upload files** para subir archivos existentes.
+3. Introduce el nombre y el contenido del archivo o selecciona los archivos que quieras subir.
+4. Escribe un mensaje que describa el cambio y pulsa **Commit changes**. Sigue las opciones que aparezcan para confirmar el cambio en la rama elegida.
+
+Un *commit* guarda un conjunto de cambios en el historial del repositorio. También puedes trabajar desde tu equipo con Git o GitHub Desktop; consulta la [guía de instalación y configuración](/WikiJuan/herramientas/github/0-instalacion-github/1-instalacion-github/).
+
+## Compartir un repositorio privado
+
+Para colaborar en un repositorio privado de tu cuenta personal, abre **Settings → Collaborators**, pulsa **Add people** y busca a la persona por su nombre de usuario o correo. La persona deberá aceptar la invitación. La ubicación de estas opciones puede variar según la interfaz y el tipo de cuenta.
+
+Puedes cambiar la visibilidad desde **Settings → General → Danger Zone → Change visibility**, siguiendo las confirmaciones de GitHub. Antes de pasar a público, comprueba los archivos y el historial.
+
+## Crear una web con GitHub Pages
+
+**GitHub Pages** publica sitios web estáticos a partir de un repositorio; no es un tipo distinto de repositorio. Es útil para páginas con HTML, CSS y JavaScript, pero no ejecuta código de servidor como PHP o Python.
+
+Con GitHub Free, el repositorio utilizado para Pages debe ser público. Otros planes permiten usar repositorios privados, pero el sitio publicado puede ser accesible públicamente: no incluyas información confidencial en los archivos publicados.
+
+### Prepara el repositorio y la página
+
+1. Crea un repositorio público siguiendo los pasos anteriores y activa **Add README**.
+2. Para una web de proyecto, puedes utilizar un nombre como `mi-web`. Su dirección habitual será `https://tu-usuario.github.io/mi-web/`.
+3. Si prefieres que sea tu sitio principal de usuario, llama al repositorio `tu-usuario.github.io`, sustituyendo `tu-usuario` por tu nombre de GitHub en minúsculas. Su dirección habitual será `https://tu-usuario.github.io/`.
+4. En el repositorio, selecciona **Add file → Create new file** y crea un archivo llamado `index.html` en la raíz.
+5. Añade, por ejemplo, este contenido y pulsa **Commit changes**:
+
+```html
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Mi primera web</title>
+  </head>
+  <body>
+    <h1>Hola, mundo</h1>
+    <p>Esta es mi primera página con GitHub Pages.</p>
+  </body>
+</html>
+```
+
+### Activa la publicación
+
+1. En el repositorio, abre **Settings → Pages**.
+2. En **Build and deployment → Source**, selecciona **Deploy from a branch**.
+3. En **Branch**, selecciona la rama que contiene `index.html` —habitualmente `main`— y la carpeta **/(root)**. Pulsa **Save**.
+4. Espera a que termine la publicación y utiliza **Visit site** en la sección **Pages** para abrir la dirección de tu web.
+
+La publicación puede tardar unos minutos. Si no aparece, revisa la rama y la carpeta seleccionadas, comprueba que `index.html` esté en la raíz de esa carpeta y consulta la pestaña **Actions** para detectar errores.
+
+Los cambios posteriores que confirmes en la rama y carpeta configuradas volverán a publicarse. Para proyectos que necesiten un proceso de compilación, como algunos generadores de sitios estáticos, puedes configurar la publicación mediante GitHub Actions.
+
+## Más información
+
+- [Crear un repositorio nuevo](https://docs.github.com/es/repositories/creating-and-managing-repositories/creating-a-new-repository).
+- [Invitar a colaboradores a un repositorio personal](https://docs.github.com/es/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository).
+- [Crear un sitio de GitHub Pages](https://docs.github.com/es/pages/getting-started-with-github-pages/creating-a-github-pages-site).

@@ -1,0 +1,102 @@
+---
+title: Instalar extensiones en Visual Studio Code
+description: Cómo instalar y gestionar extensiones de VS Code y cuáles pueden ser útiles para tus proyectos.
+sidebar:
+  label: 2. Extensiones de VS Code
+  order: 2
+---
+
+## ¿Qué son las extensiones?
+
+Las **extensiones** añaden funciones a Visual Studio Code, como soporte para lenguajes, herramientas de depuración, formateadores o nuevos temas. Instala solo las que necesites para tus proyectos: muchas funciones, como el soporte básico de HTML, CSS, JavaScript y Git, ya vienen integradas.
+
+Para seguir esta guía necesitas tener [VS Code instalado](/WikiJuan/herramientas/vscode/0-instalacion-vscode/1-instalacion-vscode/). Algunas extensiones también requieren instalar por separado el lenguaje o la herramienta con la que trabajan.
+
+## Instalar una extensión
+
+1. Abre Visual Studio Code y selecciona el icono **Extensiones** en la barra lateral. También puedes usar **Ver → Extensiones** o `Ctrl + Shift + X` en Windows y Linux (`Cmd + Shift + X` en macOS).
+2. Escribe el nombre de la extensión en el buscador.
+3. Abre el resultado y comprueba su descripción, editor (*publisher*) e identificador. Algunas extensiones tienen nombres parecidos.
+4. Pulsa **Instalar**. Si VS Code solicita confirmar que confías en el editor, revisa la información antes de aceptar.
+5. Si aparece la opción **Recargar** o se solicita reiniciar, sigue las indicaciones para activar la extensión.
+
+Puedes buscar un identificador exacto escribiendo `@id:` seguido del identificador. Por ejemplo:
+
+```text
+@id:ms-python.python
+```
+
+La extensión aparecerá en el panel de instaladas. Algunas se activan al abrir un archivo del tipo correspondiente y pueden necesitar configuración adicional.
+
+## Extensiones recomendadas
+
+No es necesario instalarlas todas. Elige las que correspondan a los lenguajes y herramientas que utilices.
+
+### Python y análisis de datos
+
+| Extensión | Editor e identificador | Para qué sirve |
+| :--- | :--- | :--- |
+| **Python** | Microsoft · `ms-python.python` | Selección de intérprete, ejecución, depuración y pruebas de código Python. |
+| **Pylance** | Microsoft · `ms-python.vscode-pylance` | Autocompletado, navegación y análisis de tipos para Python; puede instalarse junto con la extensión Python. |
+| **Jupyter** | Microsoft · `ms-toolsai.jupyter` | Apertura y ejecución de cuadernos `.ipynb` desde VS Code. |
+| **Ruff** | Astral Software · `charliermarsh.ruff` | Revisión y formato de código Python. |
+
+La extensión Python no instala por sí sola el intérprete: debes [instalar Python](/WikiJuan/curs-esp/adp/1-python/1-instalacion/) y seleccionar el intérprete o entorno adecuado en VS Code. Para los cuadernos, necesitas además un entorno compatible con Jupyter.
+
+### Lenguajes de marcas y desarrollo web
+
+| Extensión | Editor e identificador | Para qué sirve |
+| :--- | :--- | :--- |
+| **XML** | Red Hat · `redhat.vscode-xml` | Autocompletado, validación y otras ayudas para documentos XML. |
+| **Prettier - Code formatter** | Esben Petersen · `esbenp.prettier-vscode` | Formatea código y documentos compatibles, como HTML, CSS, JavaScript y JSON. |
+| **Live Server** | Ritwick Dey · `ritwickdey.LiveServer` | Abre páginas web locales mediante un servidor de desarrollo y actualiza la vista al guardar. |
+| **Astro** | Astro · `astro-build.astro-vscode` | Soporte de edición para archivos `.astro`. |
+
+Prettier puede necesitar configuración como formateador predeterminado y no admite todos los lenguajes. Live Server está pensado para desarrollo local: no sustituye un servidor de producción ni ejecuta código de servidor como PHP por sí solo.
+
+### Herramientas generales
+
+| Extensión | Editor e identificador | Para qué sirve |
+| :--- | :--- | :--- |
+| **Spanish Language Pack** | Microsoft · `MS-CEINTL.vscode-language-pack-es` | Traduce la interfaz de VS Code al español; puede requerir reiniciar el editor. |
+| **GitLens** | GitKraken · `eamodio.gitlens` | Amplía la información de Git con historial y autoría de cambios. |
+| **Container Tools** | Microsoft · `ms-azuretools.vscode-containers` | Facilita el trabajo con contenedores y archivos relacionados desde VS Code. |
+| **Markdown All in One** | Yu Zhang · `yzhang.markdown-all-in-one` | Añade atajos y utilidades para editar Markdown. |
+
+Para utilizar contenedores necesitas un motor compatible, como Docker, además de la extensión. Consulta la [guía de instalación de Docker](/WikiJuan/herramientas/docker/0-instalacion-docker/instalacion-docker/). GitLens complementa las funciones de Git incluidas en VS Code; algunas funciones pueden depender del plan o de la cuenta.
+
+## Administrar extensiones
+
+En el panel **Extensiones**, abre una extensión instalada y usa el botón de engranaje para:
+
+- **Deshabilitarla** temporalmente, de forma global o para el espacio de trabajo.
+- **Habilitarla** de nuevo cuando la necesites.
+- **Desinstalarla** si ya no la utilizas.
+- Acceder a su configuración y consultar sus opciones de actualización.
+
+Si una función deja de funcionar tras instalar una extensión, prueba a deshabilitarla y recargar la ventana. Mantén VS Code y las extensiones actualizados.
+
+## Instalar desde la terminal
+
+Si el comando `code` está disponible en tu terminal, también puedes instalar una extensión mediante su identificador:
+
+```text
+code --install-extension ms-python.python
+```
+
+Para consultar las extensiones instaladas:
+
+```text
+code --list-extensions
+```
+
+Si `code` no se reconoce, utiliza el panel de extensiones o consulta la [documentación de la línea de comandos de VS Code](https://code.visualstudio.com/docs/configure/command-line).
+
+## Seguridad y buenas prácticas
+
+- Comprueba el editor, la documentación y los permisos antes de instalar. Las extensiones pueden ejecutar código con los permisos de VS Code.
+- Instala extensiones de fuentes fiables y evita archivos `.vsix` de procedencia desconocida.
+- Revisa los requisitos de cada extensión y evita instalar varias que hagan lo mismo sin necesidad.
+- Abre solo carpetas de confianza y presta atención a los avisos de seguridad del editor.
+
+Para más información, consulta la [documentación oficial de extensiones](https://code.visualstudio.com/docs/configure/extensions/extension-marketplace).

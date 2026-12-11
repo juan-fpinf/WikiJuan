@@ -1,0 +1,144 @@
+---
+title: Rutas de acceso
+description: Cómo localizar archivos mediante rutas absolutas y relativas y utilizar los segmentos . y ...
+sidebar:
+  label: 5. Rutas de acceso
+  order: 5
+---
+
+## 1. ¿Qué es una ruta de acceso?
+
+Una **ruta de acceso** indica dónde se encuentra un archivo o una carpeta. Se utiliza, por ejemplo, para abrir un documento, enlazar una página HTML, cargar una imagen o aplicar una hoja de estilos.
+
+Los archivos se organizan en carpetas, y estas pueden contener otras carpetas. Para entender los ejemplos, imagina esta estructura:
+
+```text
+portafolio/
+├── index.html
+├── imagenes/
+│   └── logo.png
+├── styles/
+│   └── estilos.css
+├── datos-xml/
+│   └── catalogo.xml
+└── menu/
+    ├── contacto.html
+    └── ayuda/
+        └── preguntas.html
+```
+
+La carpeta `proyecto` contiene el archivo `index.html` y las carpetas `imagenes`, `css`, `xml` y `paginas`. La carpeta `css` contiene la hoja de estilos `estilos.css`, y `xml` contiene el archivo de ejemplo `catalogo.xml`. A su vez, `paginas` contiene el archivo `contacto.html` y la carpeta `ayuda`.
+
+## 2. Rutas absolutas
+
+Una **ruta absoluta** indica la ubicación completa desde un punto de origen fijo. No depende de la carpeta desde la que se consulte.
+
+Por ejemplo, una ruta de un archivo en Windows podría ser:
+
+```text
+C:\Users\Ana\proyecto\imagenes\logo.png
+```
+
+En Linux o macOS, una ruta absoluta podría ser:
+
+```text
+/home/ana/proyecto/imagenes/logo.png
+```
+
+La ubicación real depende del equipo y del sistema operativo. Si el proyecto se mueve a otro ordenador, una ruta absoluta local puede dejar de funcionar.
+
+Una dirección web completa también identifica un recurso de forma absoluta:
+
+```text
+https://ejemplo.com/imagenes/logo.png
+```
+
+En una página web, una ruta como `/imagenes/logo.png` empieza por `/` y se interpreta desde la **raíz del sitio**, no desde la carpeta de la página actual. Por ejemplo, en `https://ejemplo.com/curso/index.html` apunta a `https://ejemplo.com/imagenes/logo.png`, no a la carpeta `curso`.
+
+## 3. Rutas relativas
+
+Una **ruta relativa** indica cómo llegar a un recurso desde una ubicación de referencia. En los enlaces e imágenes de un documento HTML, normalmente se resuelve respecto a la dirección del propio documento.
+
+Si estamos en `proyecto/index.html`, podemos acceder al logotipo y a la página de contacto así:
+
+```html
+<img src="imagenes/logo.png" alt="Logotipo">
+<a href="paginas/contacto.html">Contacto</a>
+```
+
+En `imagenes/logo.png` entramos en la carpeta `imagenes` y buscamos el archivo `logo.png`. No es necesario escribir la ruta completa del equipo o del sitio.
+
+Las rutas relativas facilitan mover o publicar el proyecto, siempre que se conserve la relación entre sus archivos y carpetas.
+
+## 4. ¿Qué significan `./` y `../`?
+
+| Expresión | Significado |
+| :--- | :--- |
+| `archivo.html` | Busca el archivo en la carpeta de referencia. |
+| `./archivo.html` | Busca el archivo en la carpeta actual; `./` suele poder omitirse. |
+| `carpeta/archivo.html` | Entra en `carpeta` y busca el archivo. |
+| `../archivo.html` | Sube a la carpeta padre y busca el archivo. |
+| `../../archivo.html` | Sube dos niveles y busca el archivo. |
+
+Cada `../` significa **subir un nivel** en la jerarquía de carpetas. A partir de ahí, la ruta puede entrar en otra carpeta.
+
+### Ejemplo: subir un nivel
+
+Desde `proyecto/paginas/contacto.html`, para acceder a `proyecto/imagenes/logo.png`:
+
+```html
+<img src="../imagenes/logo.png" alt="Logotipo">
+```
+
+Primero, `../` sube de `paginas` a `proyecto`; después, `imagenes/logo.png` entra en `imagenes` y selecciona el archivo. Desde ese mismo documento, `../index.html` lleva a la página principal.
+
+### Ejemplo: subir dos niveles
+
+Desde `proyecto/paginas/ayuda/preguntas.html`, para volver a `proyecto/index.html`:
+
+```html
+<a href="../../index.html">Volver al inicio</a>
+```
+
+El primer `../` sube de `ayuda` a `paginas`; el segundo sube de `paginas` a `proyecto`. Desde ese mismo archivo, la ruta al logotipo es `../../imagenes/logo.png`.
+
+## 5. Rutas en HTML y CSS
+
+La ubicación de referencia cambia según dónde se escriba la ruta. Por ejemplo, desde `proyecto/index.html` se puede cargar la hoja de estilos así:
+
+```html
+<link rel="stylesheet" href="css/estilos.css">
+```
+
+Sin embargo, una imagen indicada dentro de `proyecto/css/estilos.css` se busca respecto a la ubicación de esa hoja CSS:
+
+```css
+header {
+  background-image: url("../imagenes/logo.png");
+}
+```
+
+En este caso, `../` sube desde `css` a `proyecto` antes de entrar en `imagenes`.
+
+## 6. Consejos para evitar errores
+
+- Comprueba desde qué archivo se resuelve la ruta antes de contar los niveles que debes subir.
+- Usa `/` como separador en las rutas de HTML, CSS y direcciones web, aunque trabajes en Windows.
+- Respeta las mayúsculas y minúsculas de los nombres: en muchos servidores `Logo.png` y `logo.png` son archivos distintos.
+- Evita espacios y caracteres especiales en los nombres cuando sea posible; usa, por ejemplo, `mi-imagen.png`.
+- Comprueba que los archivos existan y que los nombres y extensiones coincidan exactamente.
+- Al publicar un sitio en una subcarpeta, recuerda que una ruta que comienza por `/` apunta a la raíz del dominio y puede omitir esa subcarpeta.
+
+## 7. Practica
+
+Utiliza la estructura del comienzo de la página para responder:
+
+1. Desde `index.html`, ¿qué ruta lleva a `preguntas.html`?
+2. Desde `contacto.html`, ¿qué ruta lleva a `estilos.css`?
+3. Desde `preguntas.html`, ¿qué ruta lleva a `contacto.html`?
+
+### Soluciones
+
+1. `paginas/ayuda/preguntas.html`.
+2. `../css/estilos.css`: sube a `proyecto` y entra en `css`.
+3. `../contacto.html`: sube de `ayuda` a `paginas`.

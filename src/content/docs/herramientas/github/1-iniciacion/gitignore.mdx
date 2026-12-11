@@ -1,0 +1,92 @@
+---
+title: El archivo .gitignore
+description: Para qué sirve .gitignore, cómo crear sus reglas y cómo comprobar qué archivos ignora Git.
+sidebar:
+  label: El archivo .gitignore
+  order: 3
+---
+
+## ¿Qué es .gitignore?
+
+El archivo **`.gitignore`** contiene reglas que indican a Git qué archivos y carpetas **no rastreados** debe ignorar. Así se evita añadirlos por accidente al repositorio al preparar cambios con comandos como `git add .`.
+
+Por ejemplo, puedes ignorar archivos temporales, dependencias que se pueden volver a instalar o configuraciones locales. Cada proyecto necesita reglas adaptadas a sus herramientas.
+
+`.gitignore` no borra los archivos de tu equipo. Tampoco impide que alguien los añada a la fuerza ni deja de seguir automáticamente archivos que Git ya está rastreando.
+
+## Crear el archivo
+
+1. Abre la carpeta raíz de tu proyecto en tu editor.
+2. Crea un archivo llamado exactamente `.gitignore`, con el punto inicial y sin otra extensión, como `.txt`.
+3. Escribe una regla por línea y guarda el archivo.
+4. Añade el propio `.gitignore` al repositorio para compartir las reglas con quienes trabajen en el proyecto.
+
+También se pueden crear archivos `.gitignore` en subcarpetas; sus reglas se aplican desde la carpeta que los contiene hacia abajo. Para empezar, suele ser suficiente uno en la raíz.
+
+## Ejemplo de reglas
+
+El siguiente ejemplo combina patrones habituales. Utiliza solo los que tengan sentido para tu proyecto:
+
+```gitignore
+# Variables y configuración local
+.env
+.env.*
+!.env.example
+
+# Dependencias y archivos generados
+node_modules/
+dist/
+
+# Archivos temporales
+*.log
+```
+
+| Regla | Significado |
+| :--- | :--- |
+| `# ...` | Comentario; Git lo ignora. |
+| `.env` | Ignora archivos o carpetas con ese nombre. |
+| `.env.*` | Ignora nombres que comienzan por `.env.`, como `.env.local`. |
+| `!.env.example` | Hace una excepción para el archivo `.env.example`, siempre que su carpeta no esté ignorada. |
+| `node_modules/` | Ignora carpetas llamadas `node_modules` y su contenido. |
+| `dist/` | Ignora carpetas llamadas `dist` y su contenido. |
+| `*.log` | Ignora archivos o carpetas cuyo nombre termina en `.log`. |
+
+El símbolo `*` representa una secuencia de caracteres dentro de un nombre. La barra final `/` limita la regla a carpetas; una barra inicial fija la regla respecto a la carpeta que contiene el `.gitignore`. Por ejemplo, `/dist/` ignora la carpeta `dist` de esa ubicación, pero no otra llamada `dist` dentro de una subcarpeta.
+
+El signo `!` anula una regla anterior para una coincidencia. Para que funcione, Git debe poder recorrer las carpetas que contienen el archivo: no basta con añadir una excepción para un archivo si alguna de sus carpetas padre está completamente ignorada.
+
+Puedes compartir un `.env.example` con los nombres de las variables y valores de ejemplo **sin secretos**. Cada persona puede usarlo como referencia para crear su propio `.env` local.
+
+## Comprobar si una regla funciona
+
+Desde la carpeta del proyecto, consulta el estado:
+
+```text
+git status
+```
+
+Los archivos no rastreados e ignorados normalmente no aparecen en la lista habitual. Para comprobar qué regla ignora un archivo concreto, ejecuta:
+
+```text
+git check-ignore -v .env.local
+```
+
+Si una regla lo ignora, Git muestra el archivo de reglas y la línea correspondiente. Si no aparece ningún resultado, comprueba el nombre, la ubicación y si el archivo ya estaba rastreado. Puedes consultar los archivos ignorados con `git status --ignored`.
+
+## ¿Y si Git ya sigue el archivo?
+
+Añadir una regla a `.gitignore` **no deja de rastrear** un archivo que ya se había añadido a Git. Si necesitas dejar de seguir un archivo concreto, primero añade la regla correspondiente y, después de comprobar que es el archivo correcto, ejecuta:
+
+```text
+git rm --cached -- archivo-local.txt
+```
+
+Sustituye `archivo-local.txt` por la ruta del archivo. `--cached` lo retira del índice de Git, pero conserva la copia de tu equipo. Revisa el resultado con `git status` y confirma el cambio cuando corresponda. En el siguiente commit quedará registrada su eliminación del repositorio, lo que puede afectar a otras copias al actualizarse.
+
+Esto **no elimina el archivo de los commits anteriores**. Si subiste una contraseña o clave, considérala comprometida, revócala o cámbiala y sigue la [guía de GitHub para eliminar datos sensibles](https://docs.github.com/es/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
+
+## Más información
+
+- [Ignorar archivos en GitHub](https://docs.github.com/es/get-started/git-basics/ignoring-files).
+- [Documentación de los patrones de Git](https://git-scm.com/docs/gitignore).
+- [Plantillas de .gitignore para distintos proyectos](https://github.com/github/gitignore).

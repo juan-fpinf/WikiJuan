@@ -1,0 +1,91 @@
+---
+title: Instalación de Docker
+description: Cómo instalar Docker Desktop o Docker Engine y comprobar que Docker funciona.
+sidebar:
+  label: Instalación de Docker
+  order: 1
+---
+
+Docker permite ejecutar aplicaciones en contenedores. Si aún no conoces sus conceptos básicos, consulta la [introducción a Docker](/WikiJuan/herramientas/docker/).
+
+## Antes de empezar
+
+Necesitas conexión a Internet, un sistema compatible y permisos para instalar software. Docker Desktop requiere aceptar sus condiciones de uso: es gratuito para educación y uso personal, entre otros casos, pero algunas organizaciones y usos profesionales necesitan una suscripción. Consulta la [licencia de Docker Desktop](https://docs.docker.com/subscription-billing/desktop-license/).
+
+En Windows y macOS utilizaremos **Docker Desktop**. En Linux puedes instalar Docker Desktop o **Docker Engine** directamente. Comprueba los requisitos actuales de tu sistema y arquitectura en la documentación oficial antes de empezar.
+
+## Instalación en Windows
+
+Docker Desktop utiliza normalmente **WSL 2** para ejecutar contenedores Linux. Comprueba que tu versión de Windows sea compatible, que la virtualización esté habilitada y que tu equipo cumpla los [requisitos oficiales](https://docs.docker.com/desktop/setup/install/windows-install/). Es posible que necesites permisos de administrador y reiniciar el equipo.
+
+1. Abre PowerShell y comprueba si WSL está disponible:
+
+   ```powershell
+   wsl --version
+   ```
+
+2. Si WSL no está instalado, sigue la [guía de instalación de Microsoft](https://learn.microsoft.com/es-es/windows/wsl/install). Una opción habitual es ejecutar `wsl --install` en PowerShell como administrador y reiniciar cuando se indique. Este comando puede instalar también una distribución Linux.
+3. Si WSL ya está instalado, consulta la guía oficial de Docker para comprobar si necesita actualizarse.
+4. Descarga el instalador adecuado para la arquitectura de tu equipo desde [Docker Desktop para Windows](https://docs.docker.com/desktop/setup/install/windows-install/).
+5. Abre el instalador, sigue sus indicaciones y selecciona WSL 2 si se ofrece esa opción. Reinicia o cierra la sesión si el instalador lo solicita.
+6. Abre **Docker Desktop** desde el menú Inicio, revisa y acepta las condiciones de uso y espera a que el motor termine de iniciarse.
+
+Si quieres utilizar Docker desde una distribución WSL, revisa en Docker Desktop la configuración **Settings → Resources → WSL Integration** y habilita la integración para esa distribución si está disponible.
+
+## Instalación en macOS
+
+1. Descarga Docker Desktop desde la [página oficial para Mac](https://docs.docker.com/desktop/setup/install/mac-install/). Elige la versión correspondiente a un procesador **Apple silicon** o **Intel**.
+2. Abre el archivo `.dmg` descargado y arrastra **Docker** a la carpeta **Aplicaciones**.
+3. Abre Docker desde **Aplicaciones**, revisa las condiciones de uso y acéptalas para continuar.
+4. Sigue las indicaciones que aparezcan y espera a que Docker Desktop termine de iniciarse.
+
+## Instalación en Linux
+
+### Opción 1: Docker Desktop
+
+1. Comprueba que tu distribución, versión y arquitectura estén admitidas en la [guía de Docker Desktop para Linux](https://docs.docker.com/desktop/setup/install/linux/).
+2. Sigue el enlace de tu distribución, instala los requisitos indicados y descarga el paquete oficial correspondiente.
+3. Instálalo según las instrucciones de esa distribución, inicia **Docker Desktop** y acepta las condiciones de uso.
+
+### Opción 2: Docker Engine
+
+1. Abre la [guía de instalación de Docker Engine](https://docs.docker.com/engine/install/) y selecciona tu distribución, por ejemplo Ubuntu, Debian o Fedora.
+2. Comprueba los requisitos y posibles conflictos con paquetes instalados previamente. No elimines paquetes o datos sin revisar las consecuencias.
+3. Configura el repositorio oficial de Docker e instala Docker Engine y el complemento de Docker Compose siguiendo los pasos específicos de tu distribución.
+4. Comprueba que el servicio de Docker esté activo. En sistemas con `systemd`, puedes consultar su estado con:
+
+   ```bash
+   sudo systemctl status docker
+   ```
+
+Para administrar Docker Engine puede ser necesario utilizar `sudo`. La pertenencia al grupo `docker` concede privilegios equivalentes a los de administrador; no la actives sin comprender sus implicaciones. Consulta los [pasos posteriores para Linux](https://docs.docker.com/engine/install/linux-postinstall/).
+
+## Comprobar la instalación
+
+Con Docker Desktop iniciado o Docker Engine en ejecución, abre una terminal y ejecuta:
+
+```text
+docker --version
+docker compose version
+docker info
+```
+
+Los dos primeros comandos muestran las versiones del cliente y de Compose; `docker info` permite comprobar que el cliente puede comunicarse con el motor.
+
+Después, ejecuta un contenedor de prueba:
+
+```text
+docker run --rm hello-world
+```
+
+En una instalación de Docker Engine en Linux, puede ser necesario ejecutar `sudo docker info` y `sudo docker run --rm hello-world`. La primera ejecución descarga la imagen si no está disponible localmente. Si todo funciona, el contenedor mostrará un mensaje de bienvenida y finalizará; `--rm` elimina el contenedor de prueba, no la imagen descargada.
+
+## Problemas frecuentes
+
+- **El comando `docker` no se reconoce:** comprueba la instalación y vuelve a abrir la terminal.
+- **No se puede conectar con el motor:** espera a que Docker Desktop se inicie o comprueba el estado del servicio Docker en Linux.
+- **Error de permisos en Linux:** revisa las indicaciones sobre `sudo` y permisos; no cambies la configuración de seguridad sin entender sus efectos.
+- **Errores de WSL o virtualización en Windows:** comprueba los requisitos y sigue la documentación oficial de WSL y Docker Desktop.
+- **La imagen de prueba no se descarga:** comprueba la conexión a Internet y lee el mensaje de error.
+
+Para más información, consulta la [documentación oficial de instalación](https://docs.docker.com/get-started/get-docker/).
