@@ -88,6 +88,7 @@ export default defineConfig({
           label: "Lenguajes de marcas",
           items: [
             { label: "Presentación del módulo", slug: "fpsuperior/lmsgi" },
+            { label: "Temporalización", slug: "fpsuperior/lmsgi/temporalizacion" },
             {
               label: "Introducción a los Lenguajes de Marcas",
               items: [{ autogenerate: { directory: "fpsuperior/lmsgi/0-introduccion" } }],

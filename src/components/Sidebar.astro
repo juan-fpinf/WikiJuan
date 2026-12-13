@@ -81,7 +81,11 @@ function containsCurrentPage(entry: SidebarEntry): boolean {
 }
 
 const visibleItems = isMarcas || isPython
-  ? rawItems.filter((entry, index) => index < 3 || containsCurrentPage(entry))
+  ? rawItems.filter((entry, index) =>
+      index < 3 ||
+      (entry.type === 'link' && entry.label === 'Áreas del módulo') ||
+      containsCurrentPage(entry)
+    )
   : rawItems;
 
 // Recorre los grupos y los marca como recogidos (collapsed: true) por defecto
