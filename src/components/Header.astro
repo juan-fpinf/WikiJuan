@@ -7,6 +7,11 @@ import Default from '@astrojs/starlight/components/Header.astro';
 </div>
 
 <script>
+  import vscodeIcon from '../assets/iconos/vscode.png?url';
+  import gitIcon from '../assets/iconos/git.svg?url';
+  import containerIcon from '../assets/iconos/contenedor.svg?url';
+  import obsIcon from '../assets/iconos/obsstudio.svg?url';
+
   function injectHomeLinks() {
     const searchWrapper = document.querySelector('site-search');
     if (!searchWrapper || document.querySelector('.home-nav-links')) return;
@@ -39,10 +44,10 @@ import Default from '@astrojs/starlight/components/Header.astro';
         label: 'Herramientas',
         section: 'herramientas',
         links: [
-          ['Visual Studio Code', 'herramientas/vscode/'],
-          ['Git y GitHub', 'herramientas/git-y-github/'],
-          ['Docker', 'herramientas/docker/'],
-          ['OBS Studio', 'herramientas/osbstudio/'],
+          ['Visual Studio Code', 'herramientas/vscode/', vscodeIcon],
+          ['Git y GitHub', 'herramientas/git-y-github/', gitIcon],
+          ['Docker', 'herramientas/docker/', containerIcon],
+          ['OBS Studio', 'herramientas/osbstudio/', obsIcon],
           ['Otras herramientas', 'herramientas/otros/'],
         ],
       },
@@ -70,11 +75,18 @@ import Default from '@astrojs/starlight/components/Header.astro';
       menu.className = 'home-nav-menu';
       menu.id = `home-nav-${menuId}`;
       menu.hidden = true;
-      for (const [text, path] of links) {
+      for (const [text, path, icon] of links) {
         const item = document.createElement('li');
         const itemLink = document.createElement('a');
         itemLink.href = `${base}${path}`;
         itemLink.textContent = text;
+        if (icon) {
+          const image = document.createElement('img');
+          image.src = icon;
+          image.alt = '';
+          image.className = 'navigation-tool-icon';
+          itemLink.prepend(image);
+        }
         item.appendChild(itemLink);
         menu.appendChild(item);
       }

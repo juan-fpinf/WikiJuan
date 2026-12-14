@@ -243,6 +243,24 @@ body:has(.home-layout) .hero .tagline {
   box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 0.14);
 }
 
+.navigation-tool-icon {
+  display: inline-block;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0.2rem;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+  border-radius: 0.3rem;
+  background: #fff;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.home-tool-label {
+  display: inline-flex;
+  align-items: center;
+}
+
 .home-tool-links .sl-link-button {
   display: flex;
   align-items: center;
