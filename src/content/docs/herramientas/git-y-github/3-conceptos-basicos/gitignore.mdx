@@ -1,0 +1,84 @@
+---
+title: El archivo .gitignore
+description: Cómo excluir archivos no rastreados de un repositorio Git y comprobar las reglas.
+---
+
+## ¿Qué es .gitignore?
+
+**`.gitignore`** es un archivo de texto que indica a Git qué archivos y carpetas **no rastreados** debe ignorar. Resulta útil para excluir dependencias descargadas, archivos temporales, resultados de compilación o configuración local que no se necesita compartir.
+
+Las reglas no afectan automáticamente a los archivos que Git ya sigue. Además, ignorar un archivo no lo elimina del equipo ni del historial del repositorio.
+
+## Crear el archivo
+
+1. Crea un archivo llamado `.gitignore` en la raíz del proyecto, junto a la carpeta `.git`.
+2. Escribe una regla por línea y guarda el archivo.
+3. Usa `git status` para revisar los cambios. Puedes añadir y confirmar `.gitignore` para compartir las reglas con el equipo.
+
+Por ejemplo, adapta estas reglas a las herramientas y necesidades de tu proyecto:
+
+```text
+# Dependencias y archivos generados
+node_modules/
+__pycache__/
+dist/
+
+# Configuración local y registros
+.env
+.env.local
+*.log
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+```
+
+No todos los proyectos deben ignorar las mismas carpetas: comprueba si el equipo necesita compartir un archivo antes de excluirlo.
+
+## Reglas y patrones básicos
+
+| Patrón | Significado |
+| --- | --- |
+| `# comentario` | Una línea que comienza por `#` es un comentario. |
+| `*.log` | Ignora archivos o carpetas cuyo nombre termina en `.log`. |
+| `node_modules/` | Ignora carpetas con ese nombre, también en subdirectorios. |
+| `/dist/` | Ignora la carpeta `dist` situada junto a ese `.gitignore`. |
+| `!importante.log` | Deja de ignorar ese nombre si una regla anterior lo excluía. |
+
+El orden importa: la última regla que coincide determina el resultado. Una excepción no puede recuperar un archivo si una carpeta que lo contiene está ignorada; para ello, primero hay que dejar de ignorar esa carpeta.
+
+Un proyecto también puede tener archivos `.gitignore` en subdirectorios. Sus patrones se interpretan con respecto a la carpeta donde están y pueden complementar o modificar las reglas de carpetas superiores.
+
+## Comprobar qué se ignora
+
+Para ver el estado del repositorio, incluidos los archivos ignorados, ejecuta:
+
+```bash
+git status --short --ignored
+```
+
+Para saber qué regla ignora un archivo concreto, indica su ruta relativa al directorio actual:
+
+```bash
+git check-ignore -v ruta/al/archivo.log
+```
+
+Si existe una regla aplicable, el comando muestra el archivo de reglas, el número de línea y el patrón correspondiente.
+
+## Si Git ya sigue el archivo
+
+Añadir una regla a `.gitignore` no deja de rastrear archivos que ya están en el repositorio. Si quieres que Git deje de seguir un archivo concreto, comprueba primero que no sea necesario compartirlo y que la regla de exclusión ya exista. Después ejecuta:
+
+```bash
+git rm --cached -- ruta/al/archivo
+git status
+```
+
+Esto conserva el archivo en tu equipo y prepara su eliminación del repositorio para el siguiente commit. Al compartir ese commit, el archivo también se eliminará de las copias de otras personas al actualizar; avisa al equipo y revisa el cambio antes de confirmarlo. El archivo seguirá presente en los commits anteriores.
+
+**No confíes en `.gitignore` para proteger secretos ya publicados.** No subas contraseñas ni tokens y, si alguno se ha publicado, revócalo o cámbialo. Dejar de rastrear un archivo no lo elimina del historial.
+
+## Más información
+
+- [Documentación oficial de gitignore](https://git-scm.com/docs/gitignore)
+- [Documentación oficial de git check-ignore](https://git-scm.com/docs/git-check-ignore)

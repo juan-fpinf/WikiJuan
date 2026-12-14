@@ -16,11 +16,11 @@ El proceso habitual tiene tres pasos:
 2. **Confirmar** los cambios localmente con `git commit`.
 3. **Enviar** los commits con `git push`.
 
-`git push` no envía automáticamente los cambios que todavía no forman parte de un commit. Para recibir cambios del remoto se utiliza [`git pull`](/WikiJuan/herramientas/github/2-trabajando/pull/).
+`git push` no envía automáticamente los cambios que todavía no forman parte de un commit. Para recibir cambios del remoto se utiliza [`git pull`](/WikiJuan/herramientas/git-y-github/3-conceptos-basicos/pull/).
 
 ## Antes de empezar
 
-Necesitas Git instalado, un proyecto local vinculado a un repositorio de GitHub y permiso de escritura en el repositorio de destino. Si aún no tienes el proyecto vinculado, consulta [cómo vincular un proyecto local](/WikiJuan/herramientas/github/1-iniciacion/vincular-proyecto/).
+Necesitas Git instalado, un proyecto local vinculado a un repositorio de GitHub y permiso de escritura en el repositorio de destino. Si aún no tienes el proyecto vinculado, consulta [cómo vincular un proyecto local](/WikiJuan/herramientas/git-y-github/2-github/4-vincular-proyecto/).
 
 En Visual Studio Code, selecciona **Archivo → Abrir carpeta** y abre el proyecto. Después, abre la terminal integrada desde **Ver → Terminal** y comprueba que está situada en la carpeta del proyecto.
 
@@ -35,7 +35,7 @@ git branch -vv
 
 Revisa que la rama actual sea la que quieres enviar y que el remoto —habitualmente `origin`— apunte al repositorio correcto. `git branch -vv` también muestra la rama de seguimiento si está configurada.
 
-No incluyas contraseñas, tokens ni otros datos sensibles, tampoco en repositorios privados. Revisa las reglas de [`.gitignore`](/WikiJuan/herramientas/github/1-iniciacion/gitignore/) antes de preparar los archivos.
+No incluyas contraseñas, tokens ni otros datos sensibles, tampoco en repositorios privados. Revisa las reglas de [`.gitignore`](/WikiJuan/herramientas/git-y-github/3-conceptos-basicos/gitignore/) antes de preparar los archivos.
 
 ## 1. Revisar y preparar los cambios
 
@@ -121,7 +121,7 @@ También puedes utilizar la interfaz gráfica:
 
 ## Problemas frecuentes
 
-- **El envío se rechaza porque la rama remota tiene cambios nuevos:** revisa e incorpora esos cambios antes de volver a enviar. Consulta la [guía de `git pull`](/WikiJuan/herramientas/github/2-trabajando/pull/). No uses `push --force` para evitar el rechazo.
+- **El envío se rechaza porque la rama remota tiene cambios nuevos:** revisa e incorpora esos cambios antes de volver a enviar. Consulta la [guía de `git pull`](/WikiJuan/herramientas/git-y-github/3-conceptos-basicos/pull/). No uses `push --force` para evitar el rechazo.
 - **Sin permisos o error de autenticación:** comprueba la cuenta, la dirección remota y que tengas permiso de escritura.
 - **La rama está protegida:** el proyecto puede exigir una rama separada y una *pull request* en lugar de permitir el envío directo.
 - **No hay rama de seguimiento:** comprueba la rama y el remoto; si corresponde, configura el seguimiento con `git push -u origin nombre-rama`.

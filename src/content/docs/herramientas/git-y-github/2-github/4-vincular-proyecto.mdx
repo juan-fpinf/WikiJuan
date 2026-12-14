@@ -2,8 +2,8 @@
 title: Vincular un proyecto local con GitHub
 description: Cómo conectar por primera vez un proyecto del equipo con un repositorio de GitHub y subir sus archivos.
 sidebar:
-  label: Vincular un proyecto
-  order: 2
+  label: 5. Vincular un proyecto
+  order: 5
 ---
 
 Vincular un proyecto permite conectar una carpeta de tu equipo con un repositorio remoto de GitHub. Git guarda los cambios en el repositorio local y después puedes enviarlos a GitHub mediante un **push**.
@@ -14,8 +14,8 @@ Esta guía utiliza la terminal y parte de un proyecto que ya tienes en el equipo
 
 Necesitas:
 
-- Una [cuenta de GitHub](/WikiJuan/herramientas/github/0-instalacion-github/2-crear-cuenta/).
-- Git instalado y el nombre y correo del autor configurados. Consulta la [guía de instalación y configuración](/WikiJuan/herramientas/github/0-instalacion-github/1-instalacion-github/).
+- Una [cuenta de GitHub](/WikiJuan/herramientas/git-y-github/2-github/1-crear-cuenta/).
+- Git instalado y el nombre y correo del autor configurados. Consulta las guías de [instalación de Git](/WikiJuan/herramientas/git-y-github/1-git/1-instalacion-git/) y [configuración de identidad](/WikiJuan/herramientas/git-y-github/1-git/2-configuracion-identidad/).
 - Una carpeta con los archivos del proyecto.
 - Permisos para escribir en el repositorio de GitHub.
 
@@ -29,7 +29,7 @@ No incluyas contraseñas, claves de acceso ni datos sensibles, tampoco en reposi
 4. Pulsa **Create repository**.
 5. En la página del repositorio, selecciona **HTTPS** y copia la dirección. Tendrá una forma similar a `https://github.com/tu-usuario/mi-proyecto.git`.
 
-Encontrarás más detalles en la [guía para crear un repositorio](/WikiJuan/herramientas/github/1-iniciacion/crear-repositorio/).
+Encontrarás más detalles en la [guía para crear un repositorio](/WikiJuan/herramientas/git-y-github/2-github/2-crear-repositorio/).
 
 Si el repositorio de GitHub ya contiene archivos o confirmaciones, no sigas estos pasos directamente: primero hay que integrar su historial con el del proyecto local. No uses `push --force` para evitar el aviso, ya que podrías sobrescribir cambios remotos.
 
@@ -66,7 +66,7 @@ node_modules/
 
 El archivo `.gitignore` no deja de seguir automáticamente archivos que Git ya estuviera siguiendo. Comprueba también el historial si el proyecto ya tenía commits.
 
-Consulta la [guía de .gitignore](/WikiJuan/herramientas/github/1-iniciacion/gitignore/) para conocer sus reglas y comprobar qué archivos se ignoran.
+Consulta la [guía de .gitignore](/WikiJuan/herramientas/git-y-github/3-conceptos-basicos/gitignore/) para conocer sus reglas.
 
 Revisa el estado, prepara los archivos y vuelve a comprobar lo que se va a confirmar:
 

@@ -1,0 +1,73 @@
+---
+title: Instalación de Git
+description: Cómo instalar Git en Windows, macOS y Linux y comprobar que funciona.
+---
+
+## Antes de empezar
+
+Git permite registrar los cambios de un proyecto desde tu equipo. Para instalarlo necesitas conexión a Internet y, según el sistema, permisos de administrador. Git no requiere una cuenta de GitHub para funcionar.
+
+Puede que ya esté instalado. Abre una terminal y ejecuta:
+
+```bash
+git --version
+```
+
+Si aparece una versión, puedes pasar a la [comprobación de la instalación](#comprobar-la-instalación). Si el sistema no encuentra el comando, sigue las instrucciones de tu sistema operativo.
+
+## Descargar e instalar Git
+
+Elige una de las siguientes opciones según tu sistema operativo.
+
+### Linux (Ubuntu y Debian)
+
+Abre una terminal y ejecuta:
+
+```bash
+sudo apt-get update
+sudo apt-get install git
+```
+
+El primer comando actualiza la lista de paquetes; el segundo instala Git. Es posible que `sudo` solicite tu contraseña y que el gestor de paquetes pida confirmación antes de continuar.
+
+En otras distribuciones de Linux, consulta su documentación para instalar Git con el gestor de paquetes correspondiente.
+
+### macOS
+
+Si tienes [Homebrew](https://brew.sh/) instalado, abre una terminal y ejecuta:
+
+```bash
+brew install git
+```
+
+Como alternativa a Homebrew, puedes instalar las herramientas de línea de comandos de Xcode, que incluyen Git:
+
+```bash
+xcode-select --install
+```
+
+Sigue las indicaciones que aparecen en pantalla. Elige la opción que prefieras; no es necesario instalar ambas para empezar. Puedes consultar otras alternativas en la [guía oficial para macOS](https://git-scm.com/install/mac).
+
+### Windows
+
+1. Abre la página oficial de [Git for Windows](https://git-scm.com/download/win) y descarga el instalador adecuado para tu equipo.
+2. Ejecuta el archivo descargado y sigue los pasos del asistente. Para empezar, puedes conservar las opciones predeterminadas.
+3. Al finalizar, abre una nueva ventana de PowerShell, Símbolo del sistema o **Git Bash**, la terminal incluida con Git for Windows.
+
+Si el asistente ofrece opciones que no conoces, revisa su descripción antes de cambiarlas. La instalación no crea una cuenta de GitHub ni sube automáticamente tus proyectos.
+
+## Comprobar la instalación
+
+Abre una terminal y ejecuta:
+
+```bash
+git --version
+```
+
+La terminal debe mostrar la versión instalada de Git, por ejemplo `git version 2.40.0`. El número dependerá de la versión instalada.
+
+Si aparece un mensaje indicando que no se encuentra `git`, cierra y vuelve a abrir la terminal y repite la comprobación. En Windows, comprueba también que el instalador terminó correctamente y que Git está disponible en el `PATH` del sistema. En macOS y Linux, revisa si la instalación mostró algún error y consulta la documentación del método utilizado.
+
+## Siguiente paso
+
+Una vez instalado, [configura tu identidad en Git](/WikiJuan/herramientas/git-y-github/1-git/2-configuracion-identidad/) para que el nombre y el correo adecuados se incluyan en tus commits.

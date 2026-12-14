@@ -12,7 +12,7 @@ const isPython = path.includes('/curs-esp/adp');
 const isMarcas = path.includes('/fpsuperior/lmsgi');
 const isDigitalizacion = path.includes('/fpsuperior/dasp');
 const isBigData = path.includes('/curs-esp/sbd');
-const isGithub = path.includes('/herramientas/github');
+const isGit = path.includes('/herramientas/git-y-github');
 const isVscode = path.includes('/herramientas/vscode');
 const isDocker = path.includes('/herramientas/docker');
 const isObs = path.includes('/herramientas/osbstudio');
@@ -38,9 +38,9 @@ if (isPython) {
   moduleTitle = 'Visual Studio Code';
   moduleHome = '/WikiJuan/herramientas/vscode/';
   sectionLabel = 'Herramienta activa';
-} else if (isGithub) {
-  moduleTitle = 'GitHub';
-  moduleHome = '/WikiJuan/herramientas/github/';
+} else if (isGit) {
+  moduleTitle = 'Git y GitHub';
+  moduleHome = '/WikiJuan/herramientas/git-y-github/';
   sectionLabel = 'Herramienta activa';
 } else if (isDocker) {
   moduleTitle = 'Docker';
@@ -62,7 +62,7 @@ const filteredSidebar = sidebar.filter((entry) => {
   if (isDigitalizacion) return entry.label === 'Digitalización aplicada a los sectores productivos';
   if (isBigData) return entry.label === 'Sistemas de Big Data';
   if (isVscode) return entry.label === 'Visual Studio Code';
-  if (isGithub) return entry.label === 'GitHub';
+  if (isGit) return entry.label === 'Git y GitHub';
   if (isDocker) return entry.label === 'Docker';
   if (isObs) return entry.label === 'OBS Studio';
   if (isOtros) return entry.label === 'Otras herramientas';

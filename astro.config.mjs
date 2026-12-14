@@ -14,6 +14,10 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "WikiJuan",
+      logo: {
+        src: "./src/assets/iconos/WikiFP.png",
+        alt: "WikiFP",
+      },
       favicon: "/WikiFP.png",
       locales: {
         root: {
@@ -33,24 +37,6 @@ export default defineConfig({
       customCss: ["katex/dist/katex.min.css", "./src/styles/paper-dark.css"],
       sidebar: [
         {
-          label: "GitHub",
-          items: [
-            { label: "Introducción", slug: "herramientas/github" },
-            {
-              label: "Instalación",
-              items: [{ autogenerate: { directory: "herramientas/github/0-instalacion-github" } }],
-            },
-            {
-              label: "Iniciación",
-              items: [{ autogenerate: { directory: "herramientas/github/1-iniciacion" } }],
-            },
-            {
-              label: "Trabajando con GitHub",
-              items: [{ autogenerate: { directory: "herramientas/github/2-trabajando" } }],
-            },
-          ],
-        },
-        {
           label: "Visual Studio Code",
           items: [
             { label: "Introducción", slug: "herramientas/vscode" },
@@ -58,6 +44,41 @@ export default defineConfig({
               label: "Instalación",
               items: [{ autogenerate: { directory: "herramientas/vscode/0-instalacion-vscode" } }],
             },
+          ],
+        },
+        {
+          label: "Git y GitHub",
+          items: [
+            { label: "Introducción", slug: "herramientas/git-y-github" },
+            {
+              label: "Git",
+              items: [
+                { label: "Instalación de Git", slug: "herramientas/git-y-github/1-git/1-instalacion-git" },
+                { label: "Configuración de identidad", slug: "herramientas/git-y-github/1-git/2-configuracion-identidad" },
+              ],
+            },
+            {
+              label: "GitHub",
+              items: [
+                { label: "Crear una cuenta", slug: "herramientas/git-y-github/2-github/1-crear-cuenta" },
+                { label: "Crear un repositorio", slug: "herramientas/git-y-github/2-github/2-crear-repositorio" },
+                { label: "GitHub Desktop (opcional)", slug: "herramientas/git-y-github/2-github/3-github-desktop" },
+                { label: "Vincular un proyecto", slug: "herramientas/git-y-github/2-github/4-vincular-proyecto" },
+                { label: "Descargar un repositorio", slug: "herramientas/git-y-github/2-github/5-descargar-repositorio" },
+                { label: "Esquemas de repositorios", slug: "herramientas/git-y-github/2-github/6-esquemas-repositorio" },
+              ],
+            },
+            {
+              label: "Conceptos básicos",
+              items: [
+                { label: "Conceptos básicos de Git", slug: "herramientas/git-y-github/3-conceptos-basicos/3-conceptos-basicos" },
+                { label: "El archivo .gitignore", slug: "herramientas/git-y-github/3-conceptos-basicos/gitignore" },
+                { label: "Git pull", slug: "herramientas/git-y-github/3-conceptos-basicos/pull" },
+                { label: "Git push", slug: "herramientas/git-y-github/3-conceptos-basicos/push" },
+              ],
+            },
+            { label: "Ejercicios", slug: "herramientas/git-y-github/ejercicios-github" },
+            { label: "Ejercicios resueltos", slug: "herramientas/git-y-github/ejercicios-github-resueltos" },
           ],
         },
         {

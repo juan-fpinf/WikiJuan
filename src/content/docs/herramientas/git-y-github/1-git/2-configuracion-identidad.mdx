@@ -1,0 +1,82 @@
+---
+title: Configuración de identidad en Git
+description: Cómo configurar tu identidad y personalizar Git en tu equipo.
+---
+## Antes de empezar
+
+Abre una terminal y ejecuta para confirmar que este funcionando:
+
+```bash
+git --version
+```
+
+## Configuración esencial: tu identidad
+
+Antes de crear *commits*, asegúrate de que Git tiene configurados el nombre y el correo que guardará como autor. Si aún no lo están, sustituye los valores de ejemplo por los tuyos y ejecuta:
+
+```bash
+git config --global user.name "Tu nombre"
+git config --global user.email "tu-correo@example.com"
+```
+
+Puedes comprobar la configuración con:
+
+```bash
+git config user.name
+git config user.email
+```
+
+Este comando muestra la configuración disponible, incluidos los valores globales y los específicos del repositorio actual, si lo hay.
+
+### Corregir el nombre o el correo
+
+Si el nombre o el correo global no son correctos, vuelve a ejecutar los comandos con los valores adecuados:
+
+```bash
+git config --global user.name "Nombre correcto"
+git config --global user.email "correo-correcto@example.com"
+```
+
+## Configuración adicional: .gitconfig
+
+Las siguientes opciones son **opcionales**: no necesitas configurarlas para empezar a usar Git. La configuración global suele guardarse en `~/.gitconfig`, dentro de tu directorio personal.
+
+Puedes consultar los valores globales o abrirlos en el editor:
+
+```bash
+# Consultar la configuración global
+git config --global --list
+
+# Editar la configuración global
+git config --global --edit
+```
+
+En sistemas con `cat`, también puedes consultar el archivo con `cat ~/.gitconfig`, si existe. Antes de compartir la salida, revisa que no contenga información sensible.
+
+Para personalizar el editor y los colores:
+
+```bash
+# Usar Visual Studio Code como editor; requiere el comando code
+git config --global core.editor "code --wait"
+
+# Colorear la salida cuando sea apropiado
+git config --global color.ui auto
+```
+
+También puedes crear **alias** para abreviar comandos frecuentes:
+
+```bash
+git config --global alias.st status
+git config --global alias.co checkout
+git config --global alias.br branch
+git config --global alias.ci commit
+git config --global alias.unstage 'reset HEAD --'
+```
+
+Por ejemplo, después de configurar el alias puedes escribir `git st` en lugar de `git status`. Para quitar un archivo del área de preparación sin borrar sus cambios locales, puedes usar `git unstage archivo.txt` después de crear ese alias y cuando ya exista un primer commit.
+
+Para más detalles sobre GitHub Desktop, consulta la [guía de GitHub Desktop](/WikiJuan/herramientas/git-y-github/2-github/3-github-desktop/).
+
+Por ejemplo, después de configurar el alias puedes escribir `git st` en lugar de `git status`. Para quitar un archivo del área de preparación sin borrar sus cambios locales, puedes usar `git unstage archivo.txt` después de crear ese alias y cuando ya exista un primer commit.
+
+Para más detalles sobre GitHub Desktop, consulta la [guía de GitHub Desktop](/WikiJuan/herramientas/git-y-github/2-github/3-github-desktop/).

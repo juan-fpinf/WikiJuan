@@ -1,0 +1,73 @@
+---
+title: Ejercicios de Git y GitHub
+description: Actividades prácticas para aprender a utilizar Git y GitHub.
+slug: herramientas/git-y-github/ejercicios-github
+---
+
+Estos ejercicios son progresivos: utiliza el mismo proyecto en los ejercicios 2 a 7. Trabaja en una carpeta nueva y no incluyas contraseñas, tokens ni datos personales en los archivos.
+
+Necesitas Git instalado, una terminal, un editor de texto y una cuenta de GitHub. Los ejercicios 5 a 8 requieren conexión a Internet y acceso a tu cuenta.
+
+## 1. Git y GitHub
+
+Responde con tus palabras:
+
+1. ¿Qué diferencia hay entre Git y GitHub?
+2. ¿Puedes crear commits sin conexión a Internet? ¿Y enviar esos commits a GitHub?
+3. ¿Qué diferencia hay entre un repositorio local y uno remoto?
+
+## 2. Crear un repositorio local
+
+1. Crea una carpeta nueva llamada `practica-git` e inicialízala como repositorio Git con la rama inicial `main`.
+2. Configura tu nombre y correo de autor para este repositorio, sin modificar la configuración global.
+3. Crea un archivo `README.md` con un título y una breve descripción del proyecto.
+4. Comprueba el estado, prepara el archivo y crea un commit con el mensaje `Añade README inicial`.
+5. Comprueba que el commit aparece en el historial.
+
+## 3. Modificar y revisar cambios
+
+1. Añade al `README.md` una sección titulada «Objetivos» con al menos un objetivo.
+2. Consulta el estado y las diferencias antes de preparar el archivo.
+3. Prepara el cambio, revisa las diferencias preparadas y crea un segundo commit.
+4. Muestra el historial resumido.
+
+## 4. Ignorar archivos
+
+1. En la raíz del proyecto, crea `.gitignore` para ignorar la carpeta `node_modules/` y los archivos terminados en `.log`.
+2. Crea un archivo de prueba vacío llamado `prueba.log`.
+3. Comprueba qué regla ignora ese archivo y verifica el estado, incluidos los archivos ignorados.
+4. Confirma `.gitignore` en un nuevo commit sin añadir `prueba.log`.
+
+## 5. Publicar el proyecto en GitHub
+
+1. En GitHub, crea un repositorio llamado `practica-git` **vacío**, sin README, licencia ni `.gitignore`.
+2. Conecta el repositorio local con el remoto mediante la URL que ofrece GitHub.
+3. Envía la rama `main` y configura su seguimiento remoto.
+4. Comprueba en el navegador que aparecen los archivos y los commits, pero no `prueba.log`.
+
+Si GitHub solicita autenticación, sigue las indicaciones del método configurado. No escribas contraseñas ni tokens dentro de los comandos o archivos del proyecto.
+
+## 6. Recibir cambios remotos
+
+1. Desde GitHub, edita `README.md` y añade una línea al final. Confirma el cambio directamente en `main`.
+2. En tu equipo, comprueba que no tienes cambios pendientes en los archivos rastreados.
+3. Descarga e integra el cambio remoto en tu rama local `main`.
+4. Comprueba que la nueva línea está en el archivo y en el historial.
+
+## 7. Trabajar con una rama y una pull request
+
+1. Crea una rama llamada `mejora-readme` desde `main`.
+2. Añade al `README.md` una sección titulada «Aprendizajes» y confirma el cambio.
+3. Envía la rama a GitHub y abre una *pull request* para integrarla en `main`.
+4. Revisa los cambios y completa la integración en GitHub.
+5. Vuelve a `main` en tu equipo y actualízala con el cambio integrado.
+
+## 8. Clonar un repositorio
+
+1. Fuera de la carpeta `practica-git`, clona tu repositorio de GitHub en una nueva carpeta llamada `copia-practica`.
+2. En la copia, comprueba la URL del remoto y el historial.
+3. Comprueba que el README contiene la sección «Aprendizajes».
+
+## Soluciones
+
+Cuando hayas terminado, compara tus resultados con las [soluciones propuestas](/WikiJuan/herramientas/git-y-github/ejercicios-github-resueltos/). Los mensajes y el contenido de los archivos pueden variar.

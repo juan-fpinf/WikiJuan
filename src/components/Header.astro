@@ -39,8 +39,8 @@ import Default from '@astrojs/starlight/components/Header.astro';
         label: 'Herramientas',
         section: 'herramientas',
         links: [
-          ['GitHub', 'herramientas/github/'],
-          ['Visual Studio Code', 'herramientas/vscode/'],          
+          ['Visual Studio Code', 'herramientas/vscode/'],
+          ['Git y GitHub', 'herramientas/git-y-github/'],
           ['Docker', 'herramientas/docker/'],
           ['OBS Studio', 'herramientas/osbstudio/'],
           ['Otras herramientas', 'herramientas/otros/'],
@@ -163,6 +163,11 @@ import Default from '@astrojs/starlight/components/Header.astro';
   @media (min-width: 50rem) {
     .custom-header-wrapper .header {
       grid-template-columns: max-content minmax(0, 1fr) auto;
+    }
+
+    .custom-header-wrapper site-search > button[data-open-modal] {
+      width: clamp(9rem, 17vw, 17rem);
+      max-width: none;
     }
   }
 

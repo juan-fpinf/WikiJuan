@@ -1,0 +1,151 @@
+---
+title: Ejercicios de Git y GitHub resueltos
+description: Soluciones propuestas para los ejercicios prácticos de Git y GitHub.
+slug: herramientas/git-y-github/ejercicios-github-resueltos
+---
+
+Estas son soluciones posibles para los [ejercicios de Git y GitHub](/WikiJuan/herramientas/git-y-github/ejercicios-github/). Se supone que sigues los ejercicios en orden.
+
+## 1. Git y GitHub
+
+1. **Git** es un sistema de control de versiones; **GitHub** es una plataforma para alojar repositorios Git y colaborar.
+2. Puedes crear commits localmente sin conexión. Para enviarlos a GitHub necesitas conexión y acceso al repositorio remoto.
+3. El repositorio **local** está en tu equipo; el **remoto** está alojado en otro lugar, como GitHub, y permite compartir cambios.
+
+## 2. Crear un repositorio local
+
+En una carpeta donde quieras guardar el proyecto:
+
+```bash
+mkdir practica-git
+cd practica-git
+git init -b main
+git config --local user.name "Tu nombre"
+git config --local user.email "tu-correo@example.com"
+```
+
+Sustituye el nombre y el correo de ejemplo por los que quieras usar como autor. Crea `README.md` con el editor, por ejemplo:
+
+```markdown
+# Práctica de Git
+
+Proyecto para aprender Git y GitHub.
+```
+
+Después, revisa y guarda la primera versión:
+
+```bash
+git status
+git add README.md
+git commit -m "Añade README inicial"
+git log --oneline
+```
+
+El historial debe mostrar el commit recién creado.
+
+## 3. Modificar y revisar cambios
+
+Añade al `README.md`, por ejemplo:
+
+```markdown
+## Objetivos
+
+- Aprender a registrar cambios con Git.
+```
+
+Revisa y confirma el cambio:
+
+```bash
+git status
+git diff
+git add README.md
+git diff --staged
+git commit -m "Añade objetivos"
+git log --oneline
+```
+
+`git diff` muestra los cambios aún no preparados; `git diff --staged` muestra los preparados para el siguiente commit.
+
+## 4. Ignorar archivos
+
+Crea `.gitignore` en la raíz con este contenido:
+
+```text
+node_modules/
+*.log
+```
+
+Crea también un archivo vacío `prueba.log` con tu editor. Después ejecuta:
+
+```bash
+git check-ignore -v prueba.log
+git status --short --ignored
+git add .gitignore
+git commit -m "Añade reglas de exclusión"
+```
+
+La primera orden debe mostrar la regla `*.log`; en el estado, `prueba.log` aparece como ignorado. Solo se añade `.gitignore` al commit. Estas reglas no dejan de rastrear archivos que ya estuvieran registrados.
+
+## 5. Publicar el proyecto en GitHub
+
+Crea en GitHub el repositorio `practica-git` sin archivos iniciales. Desde el repositorio local, sustituye la URL de ejemplo por la que muestra GitHub:
+
+```bash
+git remote add origin https://github.com/TU-USUARIO/practica-git.git
+git remote -v
+git push -u origin main
+```
+
+El parámetro `-u` configura el seguimiento de la rama remota. En GitHub deben aparecer `README.md`, `.gitignore` y los commits, pero no `prueba.log`. Autentícate siguiendo las indicaciones de Git o GitHub sin incluir credenciales en la URL.
+
+## 6. Recibir cambios remotos
+
+Edita `README.md` en GitHub y confirma directamente en `main` una línea como `Cambio realizado desde GitHub.`. En el repositorio local:
+
+```bash
+git status
+git switch main
+git pull --ff-only
+git log --oneline
+```
+
+Abre el README para comprobar la línea. `--ff-only` solo integra el cambio si es posible avanzar sin crear un commit de fusión; si falla, revisa el estado y el historial antes de continuar.
+
+## 7. Trabajar con una rama y una pull request
+
+Desde `main` actualizada, crea la rama:
+
+```bash
+git switch -c mejora-readme
+```
+
+Añade al `README.md` la sección `## Aprendizajes` con un ejemplo de lo aprendido. Después:
+
+```bash
+git add README.md
+git commit -m "Añade aprendizajes"
+git push -u origin mejora-readme
+```
+
+En GitHub, abre una *pull request* desde `mejora-readme` hacia `main`, revisa la diferencia y selecciona la opción para fusionarla. A continuación, actualiza tu rama local:
+
+```bash
+git switch main
+git pull --ff-only
+```
+
+El README local debe incluir la sección «Aprendizajes».
+
+## 8. Clonar un repositorio
+
+Sal de `practica-git` a su carpeta contenedora y sustituye la URL de ejemplo por la de tu repositorio:
+
+```bash
+cd ..
+git clone https://github.com/TU-USUARIO/practica-git.git copia-practica
+cd copia-practica
+git remote -v
+git log --oneline
+```
+
+Abre `README.md` y comprueba que contiene «Aprendizajes». La copia tiene su propio repositorio local y el mismo remoto de GitHub.

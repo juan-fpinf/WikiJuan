@@ -1,0 +1,164 @@
+---
+title: Conceptos básicos de Git
+description: Repositorios, commits, comandos esenciales y configuración inicial de Git.
+---
+
+## Conceptos básicos
+
+### Repositorio
+
+Un **repositorio** es un proyecto gestionado por Git junto con su historial de cambios. En un repositorio local habitual, la carpeta `.git` almacena el historial y los datos necesarios para gestionarlo, mientras que los archivos que editas se encuentran en el **área de trabajo**. Git permite elegir qué cambios preparar antes de guardarlos en el historial.
+
+### Commit
+
+Un **commit** registra una instantánea del contenido preparado del proyecto en un momento determinado. Cada commit tiene un identificador o *hash*, un mensaje, información sobre su autor y la fecha. Su contenido puede compararse con otros commits para ver los cambios realizados.
+
+### Área de preparación
+
+El **área de preparación** (*staging area*) es un espacio intermedio donde seleccionas qué cambios incluir en el siguiente commit:
+
+```text
+Área de trabajo --git add--> Área de preparación --git commit--> Historial del repositorio
+```
+
+Si editas un archivo después de prepararlo, tendrás que volver a utilizar `git add` para incluir también esas últimas ediciones.
+
+Un flujo habitual para preparar y confirmar un cambio es:
+
+```text
+git status
+git add archivo.txt
+git commit -m "Describe el cambio"
+```
+
+`git status` muestra el estado de los archivos, `git add` prepara los cambios indicados y `git commit` los registra en el historial local.
+
+### Ramas y repositorios remotos
+
+Una **rama** permite trabajar en una línea de cambios independiente antes de integrarla en otra rama. Un **repositorio remoto** es una copia alojada en otro equipo o servicio, como GitHub, que permite compartir los cambios con otras personas.
+
+Git funciona localmente y no necesita conexión a GitHub para registrar commits. Para colaborar con un repositorio remoto, `git push` envía commits y `git pull` obtiene e integra cambios del remoto en la rama actual.
+
+## Comandos esencialescuta los comandos siguientes desde una terminal.
+
+### git init
+
+Crea un repositorio Git en el directorio actual:
+
+```bash
+mkdir mi-proyecto
+cd mi-proyecto
+git init
+```
+
+Git muestra un mensaje indicando que ha inicializado un repositorio vacío en la carpeta `.git`.
+
+### git status
+
+Muestra el estado del repositorio, incluidos los archivos modificados, preparados y no rastreados:
+
+```bash
+git status
+```
+
+### git add
+
+Añade cambios al área de preparación:
+
+```bash
+# Añadir un archivo específico
+git add archivo.txt
+
+# Añadir los cambios del directorio actual y sus subdirectorios
+git add .
+
+# Añadir archivos cuyo nombre termina en .txt
+git add '*.txt'
+```
+
+Antes de usar `git add .`, revisa los archivos con `git status` para no preparar contenido que no quieras compartir.
+
+### git commit
+
+Guarda los cambios preparados en el historial:
+
+```bash
+# Crear un commit con un mensaje
+git commit -m "Añade funcionalidad de login"
+
+# Abrir el editor configurado para escribir el mensaje
+git commit
+```
+
+Por ejemplo, dentro de un repositorio recién creado:
+
+```bash
+# Crear un archivo
+echo "# Mi Proyecto" > README.md
+
+# Revisar, preparar y confirmar los cambios
+git status
+git add README.md
+git commit -m "Añade README inicial"
+```
+
+### git log
+
+Muestra el historial de commits de la rama actual:
+
+```bash
+# Ver el historial
+git log
+
+# Mostrar una línea por commit
+git log --oneline
+
+# Ver los últimos cinco commits
+git log -n 5
+
+# Mostrar un gráfico de las referencias disponibles
+git log --oneline --graph --all
+```
+
+## El archivo .gitignore
+
+El archivo **`.gitignore`** contiene patrones para que Git ignore archivos no rastreados, como dependencias, archivos temporales o configuración local. Crea el archivo en la raíz del proyecto y adapta sus reglas a lo que necesites:
+
+```text
+# Dependencias
+node_modules/
+venv/
+__pycache__/
+
+# Configuración local
+.env
+.env.local
+config.local.js
+
+# Archivos del editor
+.vscode/
+.idea/
+*.swp
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Registros
+*.log
+```
+
+Ignora `.vscode/` o `.idea/` solo si no necesitas compartir su configuración con el equipo. Las reglas no afectan automáticamente a archivos que Git ya rastrea, y no garantizan la protección de contraseñas o claves. No subas secretos al repositorio; si ya has publicado alguno, revócalo o cámbialo.
+
+Consulta la [guía de `.gitignore`](/WikiJuan/herramientas/git-y-github/3-conceptos-basicos/gitignore/) para conocer sus reglas y comprobar qué archivos se ignoran.
+
+## Clientes visuales
+
+También puedes utilizar aplicaciones gráficas para consultar el historial y gestionar los cambios:
+
+- **GitKraken:** cliente multiplataforma con interfaz visual.
+- **Sourcetree:** cliente gratuito de Atlassian para Windows y macOS.
+- **GitHub Desktop:** cliente para Windows y macOS, integrado con GitHub.
+- **Git GUI:** interfaz gráfica incluida con algunas distribuciones de Git.
+
+Las funciones, licencias y requisitos pueden variar; consulta la documentación oficial antes de instalar cada aplicación.
