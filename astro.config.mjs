@@ -40,10 +40,9 @@ export default defineConfig({
           label: "Visual Studio Code",
           items: [
             { label: "Introducción", slug: "herramientas/vscode" },
-            {
-              label: "Instalación",
-              items: [{ autogenerate: { directory: "herramientas/vscode/0-instalacion-vscode" } }],
-            },
+            { slug: "herramientas/vscode/1_instalacion_vscode" },
+            { slug: "herramientas/vscode/2_instalacion-extensiones" },
+            { slug: "herramientas/vscode/3_crear_proyecto_vscode" },
           ],
         },
         {

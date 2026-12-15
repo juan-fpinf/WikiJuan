@@ -10,7 +10,7 @@ sidebar:
 
 Las **extensiones** añaden funciones a Visual Studio Code, como soporte para lenguajes, herramientas de depuración, formateadores o nuevos temas. Instala solo las que necesites para tus proyectos: muchas funciones, como el soporte básico de HTML, CSS, JavaScript y Git, ya vienen integradas.
 
-Para seguir esta guía necesitas tener [VS Code instalado](/WikiJuan/herramientas/vscode/0-instalacion-vscode/1-instalacion-vscode/). Algunas extensiones también requieren instalar por separado el lenguaje o la herramienta con la que trabajan.
+Para seguir esta guía necesitas tener [VS Code instalado](/WikiJuan/herramientas/vscode/1_instalacion_vscode/). Algunas extensiones también requieren instalar por separado el lenguaje o la herramienta con la que trabajan.
 
 ## Instalar una extensión
 
@@ -38,6 +38,7 @@ No es necesario instalarlas todas. Elige las que correspondan a los lenguajes y 
 | :--- | :--- | :--- |
 | **Python** | Microsoft · `ms-python.python` | Selección de intérprete, ejecución, depuración y pruebas de código Python. |
 | **Pylance** | Microsoft · `ms-python.vscode-pylance` | Autocompletado, navegación y análisis de tipos para Python; puede instalarse junto con la extensión Python. |
+| **Python Debugger** | Microsoft · `ms-python.debugpy` | Depuración de programas Python con puntos de ruptura e inspección de variables. |
 | **Jupyter** | Microsoft · `ms-toolsai.jupyter` | Apertura y ejecución de cuadernos `.ipynb` desde VS Code. |
 | **Ruff** | Astral Software · `charliermarsh.ruff` | Revisión y formato de código Python. |
 
@@ -49,16 +50,27 @@ La extensión Python no instala por sí sola el intérprete: debes [instalar Pyt
 | :--- | :--- | :--- |
 | **XML** | Red Hat · `redhat.vscode-xml` | Autocompletado, validación y otras ayudas para documentos XML. |
 | **Prettier - Code formatter** | Esben Petersen · `esbenp.prettier-vscode` | Formatea código y documentos compatibles, como HTML, CSS, JavaScript y JSON. |
+| **HTML CSS Support** | ecmel · `ecmel.vscode-html-css` | Sugiere clases, identificadores y propiedades CSS al editar HTML. |
+| **Auto Rename Tag** | Jun Han · `formulahendry.auto-rename-tag` | Actualiza la etiqueta de apertura o cierre correspondiente al cambiar su pareja. |
+| **JavaScript (ES6) code snippets** | charalampos karypidis · `xabikos.JavaScriptSnippets` | Añade fragmentos de código para escribir JavaScript más rápido. |
 | **Live Server** | Ritwick Dey · `ritwickdey.LiveServer` | Abre páginas web locales mediante un servidor de desarrollo y actualiza la vista al guardar. |
 | **Astro** | Astro · `astro-build.astro-vscode` | Soporte de edición para archivos `.astro`. |
 
 Prettier puede necesitar configuración como formateador predeterminado y no admite todos los lenguajes. Live Server está pensado para desarrollo local: no sustituye un servidor de producción ni ejecuta código de servidor como PHP por sí solo.
 
+### Archivos y bases de datos
+
+| Extensión | Editor e identificador | Para qué sirve |
+| :--- | :--- | :--- |
+| **Rainbow CSV** | mechatroner · `mechatroner.rainbow-csv` | Colorea las columnas de archivos CSV y otros formatos de datos delimitados. |
+| **Office Viewer** | Database Client · `cweijan.vscode-office` | Permite visualizar hojas de cálculo `.xlsx` y otros documentos de oficina. |
+| **SQLite Viewer** | Florian Klampfer · `qwtel.sqlite-viewer` | Permite consultar bases de datos SQLite, incluidos archivos `.db`, en modo de solo lectura. |
+
 ### Herramientas generales
 
 | Extensión | Editor e identificador | Para qué sirve |
 | :--- | :--- | :--- |
-| **Spanish Language Pack** | Microsoft · `MS-CEINTL.vscode-language-pack-es` | Traduce la interfaz de VS Code al español; puede requerir reiniciar el editor. |
+| **Spanish Language Pack for Visual Studio Code** | Microsoft · `MS-CEINTL.vscode-language-pack-es` | Traduce la interfaz de VS Code al español; puede requerir reiniciar el editor. |
 | **GitLens** | GitKraken · `eamodio.gitlens` | Amplía la información de Git con historial y autoría de cambios. |
 | **Container Tools** | Microsoft · `ms-azuretools.vscode-containers` | Facilita el trabajo con contenedores y archivos relacionados desde VS Code. |
 | **Markdown All in One** | Yu Zhang · `yzhang.markdown-all-in-one` | Añade atajos y utilidades para editar Markdown. |
