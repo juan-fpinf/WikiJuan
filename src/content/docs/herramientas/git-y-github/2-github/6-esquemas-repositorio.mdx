@@ -1,22 +1,40 @@
 ---
 title: Visualizar la estructura de un repositorio
-description: Cómo consultar archivos y diagramas de repositorios públicos con GitIngest y GitDiagram.
+description: Cómo explorar y editar repositorios con github.dev, GitIngest y GitDiagram.
 sidebar:
   label: Esquemas de repositorios
   order: 3
 ---
 
-Al estudiar un proyecto en GitHub puede resultar útil obtener una visión general de sus carpetas, archivos y componentes. **GitIngest** y **GitDiagram** son servicios externos que permiten analizar un repositorio desde el navegador.
+Al estudiar un proyecto en GitHub puede resultar útil explorar sus carpetas, archivos y componentes. **github.dev** permite editar archivos desde el navegador, mientras que **GitIngest** y **GitDiagram** son servicios externos para analizar repositorios.
 
-Para acceder rápidamente a cada servicio, cambia la parte `hub` de `github.com`: conserva `git` y sustitúyela por `ingest` o `diagram`.
+Para acceder rápidamente, cambia `github.com` por la dirección del servicio correspondiente, conservando el usuario y el nombre del repositorio:
 
 | Servicio | Dirección del repositorio |
 | :--- | :--- |
 | GitHub | `https://github.com/usuario/repositorio` |
+| github.dev | `https://github.dev/usuario/repositorio` |
 | GitIngest | `https://gitingest.com/usuario/repositorio` |
 | GitDiagram | `https://gitdiagram.com/usuario/repositorio` |
 
-No modificas el repositorio al cambiar la dirección en tu navegador: estás abriendo una página de otro servicio.
+Cambiar la dirección no modifica el repositorio por sí solo.
+
+## github.dev: editar desde el navegador
+
+Para abrir un repositorio en **Visual Studio Code para la Web**:
+
+1. Abre el repositorio en GitHub e inicia sesión.
+2. En la barra de direcciones, cambia `github.com` por `github.dev`, conservando el resto de la dirección, y pulsa **Intro**.
+3. Explora y edita los archivos. Para guardar los cambios en GitHub, crea un **commit** desde la vista de control de código fuente; necesitarás los permisos adecuados o trabajar en un fork.
+
+Por ejemplo:
+
+```text
+https://github.com/octocat/Hello-World
+https://github.dev/octocat/Hello-World
+```
+
+También puedes pulsar la tecla **.** mientras visitas un repositorio en GitHub. Los cambios sin commit se guardan en el almacenamiento local del navegador. El editor no dispone de terminal ni de un entorno de ejecución; para ejecutar el proyecto puedes utilizar GitHub Codespaces o un entorno local. Consulta la [documentación de GitHub](https://docs.github.com/es/codespaces/the-githubdev-web-based-editor).
 
 ## GitIngest: estructura y contenido en texto
 
