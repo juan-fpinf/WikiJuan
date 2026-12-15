@@ -3,25 +3,23 @@ title: Análisis de datos con Python
 description: Programación científica, tratamiento de datos y visualización estadística.
 ---
 
-## Presentación del módulo
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+import adpButton from "../../../../assets/iconos/boton_adp.svg";
 
-El módulo de **Análisis de datos con Python** introduce el uso de Python como herramienta para obtener, limpiar, transformar y analizar información. Python es hoy uno de los lenguajes más utilizados en ciencia de datos gracias a su sintaxis clara y a su amplio ecosistema de bibliotecas.
+<img
+  src={adpButton.src}
+  alt="Análisis de datos con Python, módulo 5101"
+  width="520"
+  height="160"
+  style="display: block; width: min(100%, 520px); height: auto; margin: 1.5rem auto 2rem;"
+/>
 
-El aprendizaje combina teoría y práctica: partirás de los fundamentos del lenguaje y avanzarás hacia el tratamiento de datos tabulares y la presentación de resultados mediante gráficos, con ejemplos y ejercicios en cada bloque.
+## Áreas temáticas
 
-## ¿Qué aprenderás?
-
-- Escribir programas en Python usando variables, estructuras de datos, control de flujo y funciones.
-- Trabajar con arreglos numéricos y cálculo vectorizado mediante **NumPy**.
-- Cargar, limpiar, filtrar y agrupar datos tabulares con **Pandas**.
-- Realizar análisis estadístico descriptivo sobre conjuntos de datos.
-- Representar y comunicar resultados con gráficos claros.
-
-## Herramientas
-
-- **Python 3** como lenguaje base.
-- **NumPy** y **Pandas** para computación y manejo de datos.
-- **Matplotlib** para visualización.
-- **Jupyter Notebook** o **Visual Studio Code** como entorno de trabajo.
-
-Consulta las [áreas del módulo](/WikiJuan/curs-esp/adp/areas-adp/) para explorar los contenidos y la ruta recomendada.
+<CardGrid>
+  <LinkCard
+    title="pathlib"
+    description="Rutas, carpetas y archivos con la biblioteca estándar pathlib."
+    href="/WikiJuan/curs-esp/adp/1_pathlib/1-introduccion-pathlib/"
+  />
+</CardGrid>

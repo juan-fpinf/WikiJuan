@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 160" width="520" height="160">
+  <defs>
+    
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#061A26" />
+      <stop offset="100%" stop-color="#0D3147" />
+    </linearGradient>
+
+    
+    <linearGradient id="digCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+
+    
+    <linearGradient id="digAmber" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect x="4" y="4" width="512" height="152" rx="20" fill="url(#bgGrad)" stroke="#164E63" stroke-width="2" />
+
+  
+  <g transform="translate(30, 26)">
+    <rect x="0" y="0" width="108" height="108" rx="16" fill="#04121B" stroke="#06B6D4" stroke-width="2.5" />
+
+    
+    <circle cx="16" cy="14" r="3" fill="#EF4444" />
+    <circle cx="26" cy="14" r="3" fill="#FBBF24" />
+    <circle cx="36" cy="14" r="3" fill="#22C55E" />
+
+    
+    <path d="M 38 48 H 72 A 9 9 0 0 0 70 30 A 13 13 0 0 0 45 28 A 10 10 0 0 0 38 48 Z" fill="#0C2D42" stroke="url(#digCyan)" stroke-width="2.5" stroke-linejoin="round" />
+
+    
+    <g stroke="#22D3EE" stroke-width="1.8" stroke-opacity="0.75" stroke-linecap="round">
+      <line x1="54" y1="48" x2="54" y2="62" />
+      <line x1="40" y1="48" x2="28" y2="64" />
+      <line x1="68" y1="48" x2="80" y2="64" />
+    </g>
+
+    
+    
+    <rect x="18" y="64" width="20" height="20" rx="5" fill="#0C2D42" stroke="url(#digAmber)" stroke-width="2" />
+    <circle cx="28" cy="74" r="3.5" fill="url(#digAmber)" />
+
+    
+    <circle cx="54" cy="74" r="12" fill="#04121B" stroke="url(#digCyan)" stroke-width="2.5" />
+    <circle cx="54" cy="74" r="5" fill="url(#digAmber)" />
+
+    
+    <rect x="70" y="64" width="20" height="20" rx="5" fill="#0C2D42" stroke="url(#digAmber)" stroke-width="2" />
+    <circle cx="80" cy="74" r="3.5" fill="url(#digAmber)" />
+
+    
+    <line x1="24" y1="93" x2="84" y2="93" stroke="#155E75" stroke-width="2" stroke-linecap="round" />
+    <circle cx="28" cy="93" r="2.5" fill="#22D3EE" />
+    <circle cx="54" cy="93" r="3" fill="#FBBF24" />
+    <circle cx="80" cy="93" r="2.5" fill="#22D3EE" />
+  </g>
+
+  
+  <g transform="translate(162, 42)">
+    
+    <rect x="0" y="-12" width="118" height="22" rx="6" fill="#06B6D4" fill-opacity="0.2" stroke="#22D3EE" stroke-width="1" />
+    <text x="59" y="3" font-family="monospace, &#39;Courier New&#39;" font-size="12" font-weight="bold" fill="#67E8F9" text-anchor="middle" letter-spacing="1">MÓDULO 1665</text>
+
+    
+    <text x="0" y="36" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="25" font-weight="800" fill="#F8FAFC" letter-spacing="-0.5">
+      Digitalización Aplicada
+    </text>
+
+    
+    <text x="0" y="65" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#FBBF24">
+      a los Sectores Productivos
+    </text>
+
+    
+    <text x="0" y="88" font-family="monospace, &#39;Courier New&#39;" font-size="11.5" fill="#BAE6FD" letter-spacing="0.5">
+      it/ot · thd · cloud · edge · ia
+    </text>
+  </g>
+</svg>

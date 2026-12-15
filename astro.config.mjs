@@ -101,6 +101,20 @@ export default defineConfig({
           ],
         },
         {
+          label: "Python",
+          items: [
+            { label: "1. Instalación", slug: "herramientas/python/1-instalacion" },
+            { label: "2. Extensiones de VS Code", slug: "herramientas/python/2-extensiones-vscode" },
+            { label: "3. Entorno virtual y proyecto", slug: "herramientas/python/3-crear-entorno" },
+            { label: "4. Bibliotecas", slug: "herramientas/python/4-bibliotecas" },
+            { label: "5. Estructura de un archivo .py", slug: "herramientas/python/5-estructura" },
+            { label: "6. Sintaxis", slug: "herramientas/python/6-sintaxis" },
+            { label: "7. Ejercicios", slug: "herramientas/python/7-ejercicios" },
+            { label: "8. Soluciones", slug: "herramientas/python/8-soluciones" },
+            { label: "9. Tabla resumen", slug: "herramientas/python/9-tabla-resumen" },
+          ],
+        },
+        {
           label: "Otras herramientas",
           items: [
             { label: "Introducción a otras herramientas", slug: "herramientas/otros" },
@@ -115,13 +129,13 @@ export default defineConfig({
         {
           label: "Lenguajes de marcas",
           items: [
-            { label: "Presentación del módulo", slug: "fpsuperior/lmsgi" },
-            { label: "Temporalización", slug: "fpsuperior/lmsgi/temporalizacion" },
+            { label: "Presentación del módulo", slug: "fpsuperior/lmsgi/1_presentacion_lmsgi" },
+            { label: "Temporalización", slug: "fpsuperior/lmsgi/2_temporalizacion_lmsgi" },
             {
               label: "Introducción a los Lenguajes de Marcas",
               items: [{ autogenerate: { directory: "fpsuperior/lmsgi/0-introduccion" } }],
             },
-            { label: "Áreas del módulo", slug: "fpsuperior/lmsgi/areas" },
+            { label: "Áreas del módulo", slug: "fpsuperior/lmsgi" },
             {
               label: "XML",
               items: [{ autogenerate: { directory: "fpsuperior/lmsgi/1-xml" } }],
@@ -155,48 +169,41 @@ export default defineConfig({
         {
           label: "Digitalización aplicada a los sectores productivos",
           items: [
-            { label: "Presentación del módulo", slug: "fpsuperior/dasp" },
+            { label: "Presentación del módulo", slug: "fpsuperior/dasp/1_presentacion_dasp" },
+            { label: "Temporalización", slug: "fpsuperior/dasp/2_temporalizacion_dasp" },
             {
-              label: "Fundamentos del módulo",
-              items: [{ autogenerate: { directory: "fpsuperior/dasp/0-fundamentos" } }],
+              label: "Introducción a la digitalización",
+              items: [{ autogenerate: { directory: "fpsuperior/dasp/introduccion_dasp" } }],
             },
-            {
-              label: "Áreas del módulo",
-              items: [{ autogenerate: { directory: "fpsuperior/dasp/1-areas" } }],
-            },
+            { label: "Áreas del módulo", slug: "fpsuperior/dasp" },
           ],
         },
         {
           label: "Análisis de datos con Python",
           items: [
-            { label: "Presentación del módulo", slug: "curs-esp/adp" },
+            { label: "Presentación del módulo", slug: "curs-esp/adp/1_presentacion_adp" },
+            { label: "Temporalización", slug: "curs-esp/adp/2_temporalizacion_adp" },
             {
-              label: "Fundamentos básicos",
-              items: [{ autogenerate: { directory: "curs-esp/adp/0-fundamentos-python" } }],
+              label: "Introducción a Python",
+              items: [{ autogenerate: { directory: "curs-esp/adp/introduccion_adp" } }],
             },
-            { label: "Áreas del módulo", slug: "curs-esp/adp/areas-adp" },
-            {
-              label: "Python",
-              items: [{ autogenerate: { directory: "curs-esp/adp/1-python" } }],
-            },
+            { label: "Áreas del módulo", slug: "curs-esp/adp" },
             {
               label: "pathlib",
-              items: [{ autogenerate: { directory: "curs-esp/adp/2-pathlib" } }],
+              items: [{ autogenerate: { directory: "curs-esp/adp/1_pathlib" } }],
             },
           ],
         },
         {
           label: "Sistemas de Big Data",
           items: [
-            { label: "Presentación del módulo", slug: "curs-esp/sbd" },
+            { label: "Presentación del módulo", slug: "curs-esp/sbd/1_presentacion_sbd" },
+            { label: "Temporalización", slug: "curs-esp/sbd/2_temporalizacion_sbd" },
             {
-              label: "Fundamentos del módulo",
-              items: [{ autogenerate: { directory: "curs-esp/sbd/0-fundamentos" } }],
+              label: "Introducción a Big Data",
+              items: [{ autogenerate: { directory: "curs-esp/sbd/introduccion_sbd" } }],
             },
-            {
-              label: "Áreas del módulo",
-              items: [{ autogenerate: { directory: "curs-esp/sbd/1-areas" } }],
-            },
+            { label: "Áreas del módulo", slug: "curs-esp/sbd" },
           ],
         },
       ],

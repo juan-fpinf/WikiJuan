@@ -1,22 +1,55 @@
 ---
-title: Lenguajes de marcas y sistemas de gestión de información
-description: Presentación del módulo, sus objetivos y sus contenidos principales.
+title: Lenguajes de marcas
+description: Documentación técnica, lenguajes de marcado y estándares web.
 ---
 
-## Presentación del módulo
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+import lmsgiButton from "../../../../assets/iconos/boton_lmsgi.svg";
 
-El módulo de **Lenguajes de marcas y sistemas de gestión de información** proporciona las bases para organizar, presentar y compartir información mediante documentos estructurados. Estos conocimientos se aplican en ámbitos como el desarrollo web, la documentación técnica y el intercambio de datos entre aplicaciones.
+<img
+  src={lmsgiButton.src}
+  alt="Lenguajes de marcas y sistemas de gestión de información, módulo 0373"
+  width="520"
+  height="160"
+  style="display: block; width: min(100%, 520px); height: auto; margin: 1.5rem auto 2rem;"
+/>
 
-El aprendizaje combina conceptos y práctica: trabajarás con ejemplos y ejercicios para crear documentos, comprobar su estructura y utilizar herramientas habituales de edición. El objetivo es que comprendas cómo se representa la información y puedas elegir la tecnología adecuada según su uso.
+## Áreas temáticas
 
-## ¿Qué aprenderás?
-
-- Identificar las características y los usos de los lenguajes de marcas.
-- Estructurar páginas web con HTML y aplicarles estilos con CSS.
-- Crear documentos XML bien formados y validar su estructura con DTD.
-- Consultar información en documentos XML mediante XPath.
-- Reconocer las aplicaciones de XHTML y SVG en la web.
-
-Puedes consultar las [áreas del módulo](/WikiJuan/fpsuperior/lmsgi/areas/) para explorar los contenidos y la ruta recomendada.
-
-También puedes consultar la [temporalización orientativa del curso](/WikiJuan/fpsuperior/lmsgi/temporalizacion/) para conocer qué se trabajará cada semana.
+<CardGrid>
+  <LinkCard
+    title="XML"
+    description="Sintaxis, estructura e intercambio de datos estructurados."
+    href="/WikiJuan/fpsuperior/lmsgi/1-xml/1-introduccion/"
+  />
+  <LinkCard
+    title="DTD"
+    description="Definición de estructuras y validación de documentos XML."
+    href="/WikiJuan/fpsuperior/lmsgi/2-dtd/1-xml_bien_formados_validos/"
+  />
+  <LinkCard
+    title="CSS"
+    description="Selectores, cascada, modelo de caja y diseño adaptable."
+    href="/WikiJuan/fpsuperior/lmsgi/3-css/1-introduccion-css/"
+  />
+  <LinkCard
+    title="HTML"
+    description="Estructura semántica, elementos, atributos y documentos web."
+    href="/WikiJuan/fpsuperior/lmsgi/4-html/1-introduccion-html/"
+  />
+  <LinkCard
+    title="XHTML"
+    description="HTML con sintaxis XML estricta y documentos bien formados."
+    href="/WikiJuan/fpsuperior/lmsgi/5-xhtml/1-introduccion-xhtml/"
+  />
+  <LinkCard
+    title="SVG"
+    description="Gráficos vectoriales escalables descritos mediante XML."
+    href="/WikiJuan/fpsuperior/lmsgi/6-svg/1-introduccion-svg/"
+  />
+  <LinkCard
+    title="XPath"
+    description="Selección y consulta de nodos en documentos XML."
+    href="/WikiJuan/fpsuperior/lmsgi/7-xpath/1-xpath-introduccion/"
+  />
+</CardGrid>

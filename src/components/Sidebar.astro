@@ -16,6 +16,7 @@ const isGit = path.includes('/herramientas/git-y-github');
 const isVscode = path.includes('/herramientas/vscode');
 const isDocker = path.includes('/herramientas/docker');
 const isObs = path.includes('/herramientas/osbstudio');
+const isPythonTool = path.includes('/herramientas/python');
 const isOtros = path.includes('/herramientas/otros');
 
 let moduleTitle = '';
@@ -24,10 +25,10 @@ let sectionLabel = 'Módulo activo';
 
 if (isPython) {
   moduleTitle = 'Análisis de datos con Python';
-  moduleHome = '/WikiJuan/curs-esp/adp/areas-adp/';
+  moduleHome = '/WikiJuan/curs-esp/adp/';
 } else if (isMarcas) {
   moduleTitle = 'Lenguajes de marcas';
-  moduleHome = '/WikiJuan/fpsuperior/lmsgi/areas/';
+  moduleHome = '/WikiJuan/fpsuperior/lmsgi/';
 } else if (isDigitalizacion) {
   moduleTitle = 'Digitalización aplicada a los sectores productivos';
   moduleHome = '/WikiJuan/fpsuperior/dasp/';
@@ -50,6 +51,10 @@ if (isPython) {
   moduleTitle = 'OBS Studio';
   moduleHome = '/WikiJuan/herramientas/osbstudio/';
   sectionLabel = 'Herramienta activa';
+} else if (isPythonTool) {
+  moduleTitle = 'Python';
+  moduleHome = '/WikiJuan/herramientas/python/1-instalacion/';
+  sectionLabel = 'Herramienta activa';
 } else if (isOtros) {
   moduleTitle = 'Otras herramientas';
   moduleHome = '/WikiJuan/herramientas/otros/';
@@ -65,6 +70,7 @@ const filteredSidebar = sidebar.filter((entry) => {
   if (isGit) return entry.label === 'Git y GitHub';
   if (isDocker) return entry.label === 'Docker';
   if (isObs) return entry.label === 'OBS Studio';
+  if (isPythonTool) return entry.label === 'Python';
   if (isOtros) return entry.label === 'Otras herramientas';
   return false;
 });
