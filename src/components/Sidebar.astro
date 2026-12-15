@@ -17,7 +17,7 @@ const isVscode = path.includes('/herramientas/vscode');
 const isDocker = path.includes('/herramientas/docker');
 const isObs = path.includes('/herramientas/osbstudio');
 const isPythonTool = path.includes('/herramientas/python');
-const isOtros = path.includes('/herramientas/otros');
+const isOtros = path.includes('/herramientas/otras_herramientas');
 
 let moduleTitle = '';
 let moduleHome = '/WikiJuan/';
@@ -57,7 +57,7 @@ if (isPython) {
   sectionLabel = 'Herramienta activa';
 } else if (isOtros) {
   moduleTitle = 'Otras herramientas';
-  moduleHome = '/WikiJuan/herramientas/otros/';
+  moduleHome = '/WikiJuan/herramientas/otras_herramientas/';
   sectionLabel = 'Herramienta activa';
 }
 

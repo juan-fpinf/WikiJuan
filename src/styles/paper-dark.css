@@ -227,9 +227,13 @@ body:has(.home-layout) .hero .tagline {
 }
 
 .home-tool-links {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.85rem;
+}
+
+.home-tool-links > :nth-child(-n + 2) {
+  grid-column: span 2;
 }
 
 .home-card-stack .sl-link-card {
@@ -334,7 +338,7 @@ body:has(.home-layout) .hero .tagline {
 .home-tool-links .sl-link-button {
   display: flex;
   align-items: center;
-  flex: 1 1 12rem;
+  min-width: 0;
   min-height: 3rem;
   padding: 0.7rem 1rem;
   border: 1px solid var(--sl-color-hairline);
@@ -383,6 +387,20 @@ body:has(.home-layout) .hero .tagline {
 
 @media (max-width: 50rem) {
   .home-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .home-tool-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-tool-links > :nth-child(-n + 2) {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 30rem) {
+  .home-tool-links {
     grid-template-columns: 1fr;
   }
 }

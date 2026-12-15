@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title>Python</title>
+  <path fill="#3776ab" d="M32 3c-12 0-17 3-17 11v7h18v3H12C6 24 3 28 3 34s3 10 9 10h5v-8c0-6 4-10 10-10h11c6 0 10-4 10-10v-2C48 6 43 3 32 3Z"/>
+  <circle cx="23" cy="13" r="2.5" fill="#fff"/>
+  <path fill="#ffd43b" d="M32 61c12 0 17-3 17-11v-7H31v-3h21c6 0 9-4 9-10s-3-10-9-10h-1c-1 6-6 9-13 9H27c-4 0-7 3-7 7v14c0 8 5 11 12 11Z"/>
+  <circle cx="41" cy="51" r="2.5" fill="#fff"/>
+</svg>

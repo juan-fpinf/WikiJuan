@@ -117,13 +117,14 @@ export default defineConfig({
         {
           label: "Otras herramientas",
           items: [
-            { label: "Introducción a otras herramientas", slug: "herramientas/otros" },
-            { label: "Suites ofimáticas", slug: "herramientas/otros/suites-ofimaticas" },
-            { label: "Editores de texto", slug: "herramientas/otros/editores-texto" },
-            { label: "Navegadores web", slug: "herramientas/otros/navegadores" },
-            { label: "Compresores de archivos", slug: "herramientas/otros/compresores" },
-            { label: "Multimedia y audio", slug: "herramientas/otros/multimedia" },
-            { label: "Edición de imágenes", slug: "herramientas/otros/imagen" },
+            { label: "Introducción a otras herramientas", slug: "herramientas/otras_herramientas" },
+            { label: "Sistemas operativos libres", slug: "herramientas/otras_herramientas/0_sistemas_operativos" },
+            { label: "Suites ofimáticas", slug: "herramientas/otras_herramientas/suites-ofimaticas" },
+            { label: "Editores de texto", slug: "herramientas/otras_herramientas/editores-texto" },
+            { label: "Navegadores web", slug: "herramientas/otras_herramientas/navegadores" },
+            { label: "Compresores de archivos", slug: "herramientas/otras_herramientas/compresores" },
+            { label: "Multimedia y audio", slug: "herramientas/otras_herramientas/multimedia" },
+            { label: "Edición de imágenes", slug: "herramientas/otras_herramientas/imagen" },
           ],
         },
         {
