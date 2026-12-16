@@ -1,6 +1,10 @@
 ---
 import DefaultSidebar from '@astrojs/starlight/components/Sidebar.astro';
 import type { StarlightRouteData } from '@astrojs/starlight/route-data';
+import adpButton from '../assets/icono-modulos/boton_adp.svg';
+import daspButton from '../assets/icono-modulos/boton_dasp.svg';
+import lmsgiButton from '../assets/icono-modulos/boton_lmsgi.svg';
+import sbgButton from '../assets/icono-modulos/boton_sbg.svg';
 
 const starlightRoute: StarlightRouteData = Astro.locals.starlightRoute;
 const { sidebar } = starlightRoute;
@@ -22,19 +26,24 @@ const isOtros = path.includes('/herramientas/otras_herramientas');
 let moduleTitle = '';
 let moduleHome = '/WikiJuan/';
 let sectionLabel = 'Módulo activo';
+let moduleButton: typeof lmsgiButton | undefined;
 
 if (isPython) {
   moduleTitle = 'Análisis de datos con Python';
   moduleHome = '/WikiJuan/curs-esp/adp/';
+  moduleButton = adpButton;
 } else if (isMarcas) {
   moduleTitle = 'Lenguajes de marcas';
   moduleHome = '/WikiJuan/fpsuperior/lmsgi/';
+  moduleButton = lmsgiButton;
 } else if (isDigitalizacion) {
   moduleTitle = 'Digitalización aplicada a los sectores productivos';
   moduleHome = '/WikiJuan/fpsuperior/dasp/';
+  moduleButton = daspButton;
 } else if (isBigData) {
   moduleTitle = 'Sistemas de Big Data';
   moduleHome = '/WikiJuan/curs-esp/sbd/';
+  moduleButton = sbgButton;
 } else if (isVscode) {
   moduleTitle = 'Visual Studio Code';
   moduleHome = '/WikiJuan/herramientas/vscode/';
@@ -111,7 +120,11 @@ function collapseGroups(items: SidebarEntry[]): SidebarEntry[] {
 Astro.locals.starlightRoute.sidebar = collapseGroups(visibleItems);
 ---
 
-{moduleTitle && (
+{moduleButton ? (
+  <a href={moduleHome} class="sidebar-module-button">
+    <img src={moduleButton.src} alt={moduleTitle} width="520" height="160" />
+  </a>
+) : moduleTitle && (
   <div class="sidebar-module-banner">
     <span class="module-kicker">{sectionLabel}</span>
     <a href={moduleHome} class="module-name">{moduleTitle}</a>
@@ -121,6 +134,17 @@ Astro.locals.starlightRoute.sidebar = collapseGroups(visibleItems);
 <DefaultSidebar />
 
 <style>
+  .sidebar-module-button {
+    display: block;
+    margin: 0.25rem 0 1rem;
+  }
+
+  .sidebar-module-button img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
   .sidebar-module-banner {
     margin: 0.25rem 0 1rem 0;
     padding: 0.75rem 0.9rem;
