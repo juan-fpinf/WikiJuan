@@ -9,6 +9,7 @@ import Default from '@astrojs/starlight/components/Header.astro';
 <script>
   import vscodeIcon from '../assets/iconos-recursos/vscode.svg?url';
   import gitIcon from '../assets/iconos-recursos/git.svg?url';
+  import githubIcon from '../assets/iconos-recursos/github.svg?url';
   import containerIcon from '../assets/iconos-recursos/contenedor.svg?url';
   import obsIcon from '../assets/iconos-recursos/obsstudio.svg?url';
   import pythonIcon from '../assets/iconos-recursos/python.svg?url';
@@ -86,6 +87,15 @@ import Default from '@astrojs/starlight/components/Header.astro';
         const itemLink = document.createElement('a');
         itemLink.href = `${base}${path}`;
         itemLink.textContent = text;
+        if (path === 'herramientas/git-y-github/') {
+          itemLink.textContent = 'Git    ';
+          const image = document.createElement('img');
+          image.src = githubIcon;
+          image.alt = '';
+          image.className = 'navigation-tool-icon';
+          image.style.marginLeft = '1rem';
+          itemLink.append(image, 'GitHub');
+        }
         if (icon) {
           const image = document.createElement('img');
           image.src = icon;
