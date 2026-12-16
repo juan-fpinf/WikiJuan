@@ -1,0 +1,11 @@
+---
+const { head } = Astro.locals.starlightRoute;
+const faviconHref = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}Wiki.webp`;
+---
+
+{head
+  .filter(({ tag, attrs }) => !(tag === 'link' && attrs.rel === 'icon'))
+  .map(({ tag: Tag, attrs, content }) => (
+    <Tag {...attrs} set:html={content} />
+  ))}
+<link rel="icon" type="image/webp" href={faviconHref} />

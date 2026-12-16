@@ -14,11 +14,6 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "WikiJuan",
-      logo: {
-        src: "./src/assets/iconos/WikiFP.png",
-        alt: "WikiFP",
-      },
-      favicon: "/WikiFP.png",
       locales: {
         root: {
           label: "Español",
@@ -27,7 +22,9 @@ export default defineConfig({
       },
 
       components: {
+        Head: "./src/components/Head.astro",
         Header: "./src/components/Header.astro",
+        SiteTitle: "./src/components/SiteTitle.astro",
         Footer: "./src/components/Footer.astro",
         Sidebar: "./src/components/Sidebar.astro",
         ThemeSelect: "./src/components/ThemeSelect.astro",

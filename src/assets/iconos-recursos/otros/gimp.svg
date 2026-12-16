@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360" role="img" aria-label="Logo de GIMP - Wilber">
+  <title>Wilber (Mascota de GIMP)</title>
+
+  
+  <path fill="#7B7468" d="M 93.5 68.5 C 95.5 68.5 98 73.5 103 80 C 122 103 148 115 182 115 C 238 115 294 82 336 30 C 343 21 350 22 352 33 C 357 62 361 112 361 155 C 361 235 288 292 185 292 C 102 292 52 252 35 207 C 55 210 73 196 76 172 C 81 132 88 84 91 71 C 91.5 69 92.5 68.5 93.5 68.5 Z" />
+
+  
+  <ellipse cx="35" cy="166" rx="34" ry="43" transform="rotate(-8 35 166)" fill="#000000" />
+  
+  <circle cx="31" cy="144" r="18" fill="#FFFFFF" />
+
+  
+  <ellipse cx="131" cy="164" rx="40" ry="47" fill="#FFFFFF" />
+  
+  <ellipse cx="140" cy="167" rx="23" ry="31" fill="#000000" />
+  
+  <circle cx="140" cy="148" r="11" fill="#FFFFFF" />
+
+  
+  <ellipse cx="220" cy="164" rx="52" ry="56" fill="#FFFFFF" />
+  
+  <ellipse cx="229" cy="166" rx="30" ry="37" fill="#000000" />
+  
+  <circle cx="229" cy="143" r="14" fill="#FFFFFF" />
+
+  
+  <path d="M 152 246 C 195 256 248 242 269 216" fill="none" stroke="#000000" stroke-width="11" stroke-linecap="round" />
+  
+  <path d="M 255 212 C 266 210 276 215 280 223" fill="none" stroke="#000000" stroke-width="9" stroke-linecap="round" />
+
+  
+  <g>
+    
+    <path d="M 252 246 C 248 250 248 257 254 261 L 288 283 C 294 287 300 284 303 278 L 306 271 C 309 265 306 259 300 256 L 265 240 C 260 238 255 241 252 246 Z" fill="#F57900" />
+
+    
+    <path d="M 297 279 C 295 283 298 288 303 290 L 313 294 C 316 286 320 279 325 273 L 315 268 C 310 266 305 268 302 272 Z" fill="#B5B7B4" />
+
+    
+    <path d="M 312 293 C 308 307 315 322 333 326 C 350 329 354 337 355 341 C 362 325 362 296 347 283 C 338 275 327 274 320 277 Z" fill="#6E675F" />
+
+    
+    <path d="M 313 307 C 316 320 324 325 337 328 C 349 330 353 337 355 341 C 362 325 362 296 347 283 C 342 279 337 277 332 277 C 338 283 343 292 339 296 C 335 300 330 291 325 294 C 321 297 324 307 319 309 C 316 310 314 308 313 307 Z" fill="#000000" />
+  </g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360" role="img" aria-label="Logo de OBS Studio">
+  <title>Logo de OBS Studio</title>
+
+  <defs>
+    
+    <radialGradient id="obsBg" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#2E2E2E" />
+      <stop offset="70%" stop-color="#1C1C1C" />
+      <stop offset="100%" stop-color="#111111" />
+    </radialGradient>
+
+    
+    <linearGradient id="obsBlades" x1="20%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="55%" stop-color="#E6E6E6" />
+      <stop offset="100%" stop-color="#CCCCCC" />
+    </linearGradient>
+
+    
+    <filter id="outerShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#000000" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  
+  <circle cx="180" cy="180" r="168" fill="#FFFFFF" stroke="#DCDCDC" stroke-width="1.5" filter="url(#outerShadow)" />
+
+  
+  <circle cx="180" cy="180" r="153" fill="url(#obsBg)" />
+
+  
+  <g transform="translate(12, 12) scale(14)">
+    <path fill="url(#obsBlades)" d="M6.182,5.99c0.352-1.698,1.503-3.229,3.05-3.996c-0.269,0.273-0.595,0.483-0.844,0.78c-1.02,1.1-1.48,2.692-1.199,4.156 c0.355,2.235,2.455,4.06,4.732,4.028c1.765,0.079,3.485-0.937,4.348-2.468c1.848,0.063,3.645,1.017,4.7,2.548 c0.54,0.799,0.962,1.736,0.991,2.711c-0.342-1.295-1.202-2.446-2.375-3.095c-1.135-0.639-2.529-0.802-3.772-0.425 c-1.56,0.448-2.849,1.723-3.293,3.293c-0.377,1.25-0.216,2.628,0.377,3.772c-0.825,1.429-2.315,2.449-3.932,2.756 c-1.244,0.261-2.551,0.059-3.709-0.464c1.036,0.302,2.161,0.355,3.191-0.011c1.381-0.457,2.522-1.567,3.024-2.935 c0.556-1.49,0.345-3.261-0.591-4.54c-0.7-1.007-1.803-1.717-3.002-1.969c-0.38-0.068-0.764-0.098-1.148-0.134 c-0.611-1.231-0.834-2.66-0.528-3.996L6.182,5.99z" />
+  </g>
+</svg>

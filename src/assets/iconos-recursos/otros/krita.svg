@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360" role="img" aria-label="Logo de Krita">
+  <title>Logo de Krita</title>
+
+  <defs>
+    
+    <clipPath id="circleClip">
+      <circle cx="180" cy="184" r="142" />
+    </clipPath>
+
+    
+    <linearGradient id="gradTop" x1="20%" y1="0%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#FF00FF" />
+      <stop offset="45%" stop-color="#FF47B6" />
+      <stop offset="78%" stop-color="#FFA54F" />
+      <stop offset="100%" stop-color="#FFFF00" />
+    </linearGradient>
+
+    
+    <linearGradient id="gradBottom" x1="0%" y1="50%" x2="100%" y2="90%">
+      <stop offset="0%" stop-color="#22A7FF" />
+      <stop offset="40%" stop-color="#00FFFF" />
+      <stop offset="75%" stop-color="#55FF7F" />
+      <stop offset="100%" stop-color="#EAFF00" />
+    </linearGradient>
+
+    
+    <filter id="colorBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="24" />
+    </filter>
+
+    
+    <linearGradient id="brushStrokeGrad" x1="15%" y1="30%" x2="90%" y2="75%">
+      <stop offset="0%" stop-color="#2C99FF" stop-opacity="0" />
+      <stop offset="45%" stop-color="#3595EB" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#368FE0" stop-opacity="0.95" />
+    </linearGradient>
+
+    
+    <linearGradient id="ferruleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C8C8C8" />
+      <stop offset="50%" stop-color="#B0B0B0" />
+      <stop offset="100%" stop-color="#8C8C8C" />
+    </linearGradient>
+  </defs>
+
+  
+  <circle cx="179" cy="191" r="142" fill="#7D7D7D" />
+
+  
+  <g clip-path="url(#circleClip)">
+    
+    <circle cx="180" cy="184" r="150" fill="url(#gradTop)" />
+    
+    <g filter="url(#colorBlur)">
+      <circle cx="95" cy="235" r="115" fill="#00FFFF" />
+      <circle cx="215" cy="295" r="110" fill="#80FF00" />
+      <circle cx="285" cy="245" r="95" fill="#FFEE00" />
+      <circle cx="165" cy="70" r="115" fill="#FF00FF" />
+      <circle cx="90" cy="135" r="85" fill="#7A68FF" />
+    </g>
+
+    
+    <path d="M 75 215 C 122 252 178 242 222 214 L 245 276 C 175 318 98 282 75 215 Z" fill="url(#brushStrokeGrad)" />
+
+    
+    <path d="M 52 96 C 95 142 142 194 184 202 L 194 186 C 145 155 96 115 58 88 Z" fill="#221844" fill-opacity="0.32" />
+  </g>
+
+  
+  <g>
+    
+    <path d="M 16 40 C 20 35 28 36 37 42 C 78 69 138 106 168 130 C 188 146 198 164 200 176 L 180 198 C 165 196 146 184 128 162 C 102 130 56 80 22 52 C 15 46 13 43 16 40 Z" fill="#353535" />
+
+    
+    <path d="M 178 196 C 176 186 185 173 197 172 L 235 198 L 222 222 Z" fill="url(#ferruleGrad)" />
+    
+    <path d="M 179 196 L 222 222" stroke="#5A5A5A" stroke-width="2" stroke-linecap="round" />
+
+    
+    <path d="M 224 206 C 234 198 252 202 262 218 C 272 234 266 256 248 272 C 242 278 236 282 234 282 C 242 268 242 254 231 242 C 221 231 214 215 224 206 Z" fill="#1F1F1F" />
+  </g>
+</svg>

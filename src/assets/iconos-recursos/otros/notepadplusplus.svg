@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360" role="img" aria-label="Logo de Notepad++ - Camaleón con lápiz">
+  <title>Camaleón con lápiz (Icono de Notepad++)</title>
+
+  
+  <path d="M 55 212 C 53 268 78 320 132 325 C 166 328 190 302 186 270 C 183 244 162 232 140 236 C 122 240 112 256 116 272 C 119 284 130 290 140 286 C 148 283 150 274 146 268" fill="none" stroke="#1A1A1A" stroke-width="17" stroke-linecap="round" />
+  <path d="M 55 212 C 53 268 78 320 132 325 C 166 328 190 302 186 270 C 183 244 162 232 140 236 C 122 240 112 256 116 272 C 119 284 130 290 140 286 C 148 283 150 274 146 268" fill="none" stroke="#8EE06C" stroke-width="7.5" stroke-linecap="round" />
+
+  
+  <path d="M 54 205 C 55 155 75 95 125 80 C 155 72 178 82 192 92 L 265 118 C 288 126 302 142 308 160 C 292 176 262 184 225 186 C 175 189 125 184 95 170 C 78 188 68 205 64 218 Z" fill="#98EE76" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" />
+
+  
+  <path d="M 70 154 C 76 122 98 94 132 86 C 154 81 174 88 186 98 C 182 108 172 104 165 110 C 158 116 164 124 154 126 C 144 128 140 116 130 120 C 120 124 122 135 112 136 C 102 137 100 126 92 132 C 84 138 86 152 76 156 Z" fill="#66C658" />
+  <path d="M 105 118 C 115 104 135 95 156 98 C 166 100 172 106 164 114 C 156 122 144 115 135 122 C 126 129 114 126 105 118 Z" fill="#53B346" />
+  <path d="M 110 155 C 128 148 152 146 172 154 C 184 159 194 168 184 174 C 172 180 150 176 130 172 C 116 169 102 160 110 155 Z" fill="#7AD664" />
+  <path d="M 248 164 L 266 156 L 274 168 L 284 154 L 296 162 C 282 172 264 176 248 176 Z" fill="#66C658" />
+
+  
+  <path d="M 134 182 L 128 208 L 146 208 L 148 184 Z" fill="#66C658" stroke="#1A1A1A" stroke-width="6.5" stroke-linejoin="round" />
+
+  
+  <g>
+    
+    <path d="M 22 208 L 6 213 L 6 232 L 24 234 Z" fill="#D47A7A" stroke="#1A1A1A" stroke-width="7" stroke-linejoin="round" />
+    
+    <rect x="23" y="208" width="22" height="26" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="7" stroke-linejoin="round" />
+    <line x1="33" y1="208" x2="31" y2="234" stroke="#1A1A1A" stroke-width="5" />
+    
+    
+    <polygon points="45,208 298,210 298,233 45,234" fill="#E3C778" stroke="#1A1A1A" stroke-width="7" stroke-linejoin="round" />
+    
+    <line x1="45" y1="216" x2="296" y2="217" stroke="#1A1A1A" stroke-width="4.5" stroke-linecap="round" />
+    <line x1="45" y1="226" x2="296" y2="226" stroke="#1A1A1A" stroke-width="4.5" stroke-linecap="round" />
+
+    
+    <polygon points="298,210 353,221 298,233" fill="#F2F2F2" stroke="#1A1A1A" stroke-width="7" stroke-linejoin="round" />
+    
+    <polygon points="329,216 353,221 329,227" fill="#1A1A1A" />
+  </g>
+
+  
+  <path d="M 96 172 C 92 190 94 205 104 214 L 94 226 L 114 234 L 122 222 C 114 214 110 198 112 178" fill="#8EE06C" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+
+  
+  <path d="M 182 176 C 178 194 182 208 192 216 L 188 232 L 208 234 L 212 220 C 202 214 196 200 198 178" fill="#8EE06C" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+
+  
+  <path d="M 228 184 L 238 208 C 248 202 264 204 268 214 L 244 216" fill="#8EE06C" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 244 234 C 248 244 264 246 272 234" fill="#8EE06C" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+
+  
+  <g>
+    <path d="M 262 75 C 282 54 316 50 328 66 C 340 82 336 112 316 130 C 304 140 288 144 274 142 C 260 140 250 124 252 104 C 253 90 256 81 262 75 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="8.5" stroke-linejoin="round" />
+    
+    <ellipse cx="313" cy="92" rx="7.5" ry="9.5" transform="rotate(15 313 92)" fill="#1A1A1A" />
+  </g>
+
+  
+  <g>
+    <path d="M 215 38 C 242 36 264 62 266 94 C 268 126 248 148 222 146 C 196 144 184 118 186 86 C 188 54 198 39 215 38 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="8.5" stroke-linejoin="round" />
+    
+    <ellipse cx="215" cy="99" rx="10" ry="11" transform="rotate(-10 215 99)" fill="#1A1A1A" />
+  </g>
+</svg>
